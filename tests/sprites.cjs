@@ -22,7 +22,7 @@ async function check(){
     return orig.apply(this,[img,...args])
    }
  })
- await p.goto(pathToFileURL(path.resolve('dist/Smug-Cats.html')).href)
+ await p.goto(pathToFileURL(path.resolve('dist/Smug-Cats.html')).href+'#authoring')
  const click=async cmd=>p.locator('[data-act="'+cmd+'"]').first().click()
  const shot=async n=>{if(process.env.EVIDENCE)await p.screenshot({path:path.join(process.env.EVIDENCE,n+'.jpg'),quality:88})}
  await p.waitForSelector('[data-act="duels"]')

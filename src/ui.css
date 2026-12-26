@@ -52,3 +52,4 @@ select{font:22px sans;border:1px solid var(--edge);color:var(--iv);background:va
 .queue:has(button:nth-of-type(10)) button{width:53px;min-width:53px;height:53px}
 .queue:has(button:nth-of-type(10)) button canvas{width:47px;height:47px}
 .stats{font-size:19px}
+.dev{position:absolute;bottom:0;left:0;background:#4b112c;font-size:14px}button:disabled{opacity:.58}

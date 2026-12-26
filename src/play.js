@@ -1,13 +1,18 @@
 const $=id=>document.getElementById(id), ui=$('ui'), world=$('world'), ctx=world.getContext('2d',{alpha:false})
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),pad=n=>String(n).padStart(2,'0')
 const scoreText=n=>n.toLocaleString('en-US'),chapterOf=n=>Math.floor(Math.min(n,207)/16)+1
-let profile=new Profile(1),data=profile.data,pref=data.settings
+// Authoring is a separate, volatile game. A normal profile never sees its writes.
+const authoring=location.hash==='#authoring'
+function activeSlot(){try{return [1,2,3].includes(+localStorage.getItem('smug.slot'))?+localStorage.getItem('smug.slot'):1}catch{return 1}}
+const scratchSave=new Map()
+let profile=authoring?new Profile(1,{getItem:k=>scratchSave.get(k)??null,setItem:(k,v)=>scratchSave.set(k,v)}):new Profile(activeSlot())
+let data=profile.data,pref=data.settings
 if(!profile._seen&&matchMedia('(prefers-reduced-motion:reduce)').matches)Object.assign(pref,{shake:false,flash:false,motion:false})
 const G={scene:'home',chapter:12,time:0,anim:0,sim:null,angle:25,power:.94,mode:'campaign',map:1,focus:0,step:0,camera:{x:640,y:360,z:1},aiming:false,queuePage:0,fail:{},seq:0,run:0}
 const frontier=()=>{let n=levels.findIndex(l=>!data.records[l.id]);return n<0?208:n}
 const total=(arr=levels)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
 const dateKey=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-const unlocked=i=>unlocks[i]<=frontier(), beat=i=>!!data.records[levels[i].id]
+const unlocked=i=>authoring||unlocks[i]<=frontier(), beat=i=>!!data.records[levels[i].id]
 const badges=[
  ['First dent','Win a campaign stage',()=>frontier()>0],
  ['Quiet paws','Leave two heads in reserve',()=>Object.values(data.records).some(r=>r.remaining>=2)],
@@ -29,7 +34,18 @@ function choose(i){
  if(G.sim.status!=='ready'||G.sim.level.fixed||!G.sim.squad.includes(i)||G.replay)return
  G.selected=i;G.aiming=false;hud()
 }
+function available(l){
+ if(!l)return false
+ if(authoring)return true
+ if(!l.squad.every(unlocked))return false
+ if(l.id==='practice')return true
+ if(extras.includes(l))return frontier()>=(10+extras.indexOf(l))*16
+ if(trials.includes(l))return unlocked(trials.indexOf(l))
+ const n=levels.indexOf(l)
+ return n>=0&&n<=frontier()
+}
 function enter(l,mode='campaign',preview=false,replay=null){
+ if(!available(l))return toast("Finish the earlier stages first.")
  G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=levels.indexOf(l)
  Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
  G.camera={x:640,y:360,z:1};pointers.clear();toast('')
@@ -50,7 +66,7 @@ function activate(x=null,y=null){
 }
 function finish(){
  let l=G.level,s=G.sim,won=s.status==='won'
- G.finish=.76;G.won=won;G.earned=[];G.newHero=-1
+ G.finish=.76;G.moons=0;G.old=data.records[l.id];G.won=won;G.earned=[];G.newHero=-1
  if(G.replay)return
  if(!won){G.fail[l.id]=(G.fail[l.id]||0)+1;return}
  if(G.mode==='practice')return
@@ -72,7 +88,7 @@ function finish(){
   for(const [k,v] of [[G.mode,G.run],[G.mode+'Count',G.seq+1]])data.challenges[k]=Math.max(data.challenges[k]||0,v)
  }
  for(const m of G.moves)if(m.actions.length)data.mastery[m.i]+=1
- if(G.mode==='trial')data.mastery[l.squad[0]]+=5
+ if(G.mode==='trial'&&!G.old)data.mastery[l.squad[0]]+=5
  for(const [n,,check] of badges)if(check()&&!data.rewards.includes(n)){G.earned.push(n);data.rewards.push(n)}
  save()
 }

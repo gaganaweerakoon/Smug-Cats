@@ -1,5 +1,7 @@
-// Checkpoint interface. Direct encounter selection is intentionally available.
+// Keep disabled controls and the simulation gate in agreement.
 const button=(label,cmd,cls='br')=>'<button class="'+cls+'" data-act="'+cmd+'">'+label+'</button>'
+const gated=(allowed,...args)=>allowed?button(...args):button(...args).replace('<button ','<button disabled ')
+const duelLevel=i=>i>=14?extras[i-14]:levels[(i===13?6:i)*16+15]
 const portrait=(i,size=90,k='boss')=>'<canvas width="'+size+'" height="'+size+'" data-head="'+k+'" data-index="'+i+'" aria-label="'+(k==='hero'?heroes[i][0]:foes[i])+'"></canvas>'
 function paintHeads(){
  for(const cv of ui.querySelectorAll('[data-head]')){
@@ -10,7 +12,7 @@ function paintHeads(){
 }
 window.addEventListener('portraitschange',paintHeads)
 function screen(scene,s){
- G.scene=scene;ui.innerHTML=s;paintHeads()
+ G.scene=scene;ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');paintHeads()
  sound.tune(scene==='home'?0:G.level?.boss&&scene==='play'?1:[0,2,3][G.chapter%3],pref)
 }
 function home(){
@@ -23,12 +25,13 @@ function home(){
 }
 function selectStage(ch=G.map){
  G.map=G.chapter=ch
+ if(!available(levels[(ch-1)*16]))return selectStage(chapterOf(frontier()))
  const a=(ch-1)*16,l=levels.slice(a,a+16)
  screen('select','<div class="veil"><div class="panel large"><div class="spread">'+button('‹ Prev','map:'+(ch===1?13:ch-1))+
  '<div><div class="cap">Chapter '+pad(ch)+' · '+total(l)+' / 48 moons</div><h3>'+chapters[ch-1].name+'</h3></div>'+button('Next ›','map:'+(ch%13+1))+
- '</div><div class="stageList">'+l.map((v,i)=>button((v.boss?portrait(ch-1,64)+(ch===7?portrait(13,64):''):'<b>'+pad(i+1)+'</b>')+
+ '</div><div class="stageList">'+l.map((v,i)=>gated(available(v),(v.boss?portrait(ch-1,64)+(ch===7?portrait(13,64):''):'<b>'+pad(i+1)+'</b>')+
  '<span>'+v.name+(data.records[v.id]?' · '+data.records[v.id].moons+'★':'')+'</span>','start:'+(a+i),'stageEntry')).join('')+
- '</div><div class="spread">'+button('Home','home')+'<small>'+chapters[ch-1].boss+' · Open stage select</small>'+button('Duels','duels')+'</div></div></div>')
+ '</div><div class="spread">'+button('Home','home')+'<small>'+chapters[ch-1].boss+' · Campaign</small>'+button('Duels','duels')+'</div></div></div>')
 }
 function pickDuel(i){
  const l=i>=14?extras[i-14]:levels[(i===13?6:i)*16+15]
@@ -37,11 +40,11 @@ function pickDuel(i){
 function duels(){
  G.chapter=12
  screen('duels','<div class="veil"><div class="panel large"><div class="spread">'+button('Home','home')+'<h2>The moon court</h2>'+button('Chapters','map')+'</div>'+
- '<div class="duelGrid">'+[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15].map(i=>button(portrait(i,103)+'<span>'+foes[i]+'</span>','duel:'+i,'duel')).join('')+
+ '<div class="duelGrid">'+[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15].map(i=>gated(available(duelLevel(i)),portrait(i,103)+'<span>'+foes[i]+'</span>','duel:'+i,'duel')).join('')+
  '</div><small>Daki and Gyutaro share one duel. Kaigaku and Nakime are special encounters.</small></div></div>')
 }
 function mastery(){
- screen('trials','<div class="veil"><div class="panel large"><div class="spread">'+button('Home','home')+'<h2>Mastery trials</h2>'+button('Portraits','studio')+'</div><div class="galleryGrid" style="width:100%;margin:40px 0">'+heroes.map(([name],i)=>button(portrait(i,95,'hero')+name,'trial:'+i,'portrait')).join('')+'</div><small>Select a hero for a solo challenge.</small></div></div>')
+ screen('trials','<div class="veil"><div class="panel large"><div class="spread">'+button('Home','home')+'<h2>Mastery trials</h2>'+button('Portraits','studio')+'</div><div class="galleryGrid" style="width:100%;margin:40px 0">'+heroes.map(([name],i)=>gated(unlocked(i),portrait(i,95,'hero')+name,'trial:'+i,'portrait')).join('')+'</div><small>Select a hero for a solo challenge.</small></div></div>')
 }
 function options(){
  screen('options','<div class="veil"><div class="panel"><h2>Options</h2><div class="form">'+Object.entries({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',low:'Low detail',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Slower abilities'}).map(([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(typeof pref[k]==='boolean'?'type="checkbox" '+(pref[k]?'checked':''):'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"')+'></label>').join('')+'</div><div class="row">'+button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Portraits','studio')+button('Home','home')+'</div></div></div>')
