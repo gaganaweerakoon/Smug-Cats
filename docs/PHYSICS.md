@@ -1,5 +1,9 @@
 # Physics, authoring and reproducibility
 
+## Armor rules
+
+The active campaign uses src/keeps.js. Ground posts stay fixed until destroyed. Upper posts weld to a supporting deck. Each beam pivots at its two supporting joints. Removing either body removes its joints. Barrels use an 89-pixel blast with distance and mass falloff. Glass does not broadcast shatter damage to other panes on this road. The 28-tick rest check also considers moving guards. Frost and summon guards fire at the approaching hero. See CONTROLS.md for tier caps. Classic-specific examples below use the earlier rules.
+
 ## Runtime
 
 Planck.js 1.4.2 provides continuous collision detection on bullet bodies, rigid-body stacks, sleep, adjustable friction and restitution, and joints for load-bearing ropes and springs. The browser and Node harness run the same code in src/sim.js. The editor loads the UMD build installed by npm ci. The deterministic input unit is one simulation tick at 60 Hz, with 8 velocity and 4 position iterations. Coordinates use pixels in a 1280 × 720 arena, y down, and 40 pixels per Planck metre. Gravity is 680 px/s². The ground surface is at y = 600.

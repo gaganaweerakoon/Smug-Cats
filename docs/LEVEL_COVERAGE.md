@@ -1,10 +1,14 @@
 # The Thirteen Moons · encounter coverage
 
-The campaign contains 13 chapters with 15 ordinary encounters and a multi-phase finale in each. The first twelve finales contain three arenas each. First Light contains four. Thirteen solo trials and two special encounters are tracked separately.
+The active armor campaign has 13 chapters of six stages. See TEST_REPORT.md and evidence/fortress.json for all 78 results.
+
+## Classic road
+
+The Classic road contains 13 chapters with 15 ordinary encounters and a multi-phase finale in each. The first twelve finales contain three arenas each. First Light contains four. Thirteen solo trials and two special encounters are tracked separately.
 
 | Check | Current result |
 | --- | --- |
-| Scenarios authored and simulated | 208 campaign, 13 trials and 2 special |
+| Scenarios authored and simulated | 208 Classic, 13 trials and 2 special |
 | Initial state checks | 250 phase starts, no objective loss or spontaneous break on deliberately missed vertical shots |
 | Geometry comparison | 223 exact layouts, no duplicates after sorting dimensions, shape, locomotion and target flags while dropping position, material and AI |
 | Distinct aim, strength and tap sequences | 223 across all scenarios |
@@ -47,8 +51,8 @@ The replay file solutions.json is keyed by stage ID. A move uses a zero-based he
 
 The simulation uses Planck 1.4.2. These SHA-256 identifiers bind this report to the exact source and inputs.
 
-- src/sim.js · b174b412969154b48f0f3e278b13303ab19fda4b08bddc781bbbbbb04af27964
-- src/levels.js · 15cd85e51a73f8e1ff06a3bab4a03681cd9d49d7a463597e7ea60997b3708a29
+- src/sim.js · 070a22dc3f4bf839f09a19b9260d8c16f27cd8111a02541445d0cf23a6eafca7
+- src/levels.js · 9ab0071d6f093538df9c9d71a1368d3d6de84724fc35594b448068582da0f130
 - src/ratings.js · 4ba5a85d7ca3433940fb1b5a719d66a03afed5402c1bee4560e057a858d9d480
 - docs/solutions.json · 93664fb146ffec7b9b3bfb9b6a575a84c555bf4f9d8d52853548e386936294a8
 - node_modules/planck/dist/planck.min.js · c16edf1b6f0b74526a6da9db3241f8a0cc7b174acbfea058e660a6e270ab693f

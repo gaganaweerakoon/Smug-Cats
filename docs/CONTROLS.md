@@ -23,15 +23,15 @@ The red prompt and target ring appear only on the first launch of a new cat in e
 
 ## Moon road armor
 
-Clear every guard to finish the wave. The opening room teaches single-hit defeats. In the second encounter, two normal hits or one ultimate defeat a guard. Flying debris takes a quarter of a full health bar and lights one blue eye. From the third encounter onward, guards start with both eyes blue. Helmets on some guards break at half health.
+Clear every guard in each wave. An attack can upgrade an earlier glancing hit on the same throw. Repeated debris, fire and ricochets cannot stack beyond that strongest hit. Debris takes one quarter of an armored guard’s full health per launch. A medium guard lights one eye after debris damage. Large and elite guards have two lit eyes. A helmet breaks at half health. Exposed, wounded ground guards can fire back.
 
-| Enemy | Direct | Ultimate | Debris |
-|---|---:|---:|---:|
-| First encounter | 100% | 100% | 100% |
-| Second encounter | 50% | 100% | 25% |
-| Heavy guard | 34% | 66% | 25% |
-| Boss or elite | 25% | 50% | 25% |
+| Guard | Normal hits | Ultimate route | Score |
+|---|---:|---|---:|
+| Small | 1 | One cast | 400 |
+| Medium | 2 | One cast | 800 |
+| Large | 3 | One cast and one normal hit | 1,200 |
+| Elite | 4 | Two casts | 2,000 |
 
-Each enemy takes the strongest hit per throw. A later ultimate on the same throw can top up a debris hit. Percentages refer to maximum health.
+Only defeated guards pay out during play. Each unused cat adds 1,500 points on victory. One moon requires a clear, and the other thresholds reward unused cats. Structures and wave transitions give no points on this road. The Classic scorebook retains its original scoring.
 
-Nearby block hits add up in gold. A piece pays up to 100 points across its lifetime. Defeating a guard earns 600 points or 1,000 for a boss. Each cleared wave adds 1,000 points. A Moon road win earns 1,500 more for every unused cat. Reach the marked scores and win to keep the moons.
+The foot of each grounded post sits in a destructible socket. Knock out a pillar to tip a beam or break the deck below the next floor. Cut bamboo and timber with Water Arc or Beast Spiral. Use lightning on iron and steel, heat on hardened ice, and a dive or sticky bombs on stone and granite. Barrels have short range. Look for adjacent supports and clustered guards.

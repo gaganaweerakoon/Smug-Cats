@@ -1,3 +1,10 @@
+# Mobile armor campaign from aee734c
+
+- Added independent supported bays and stepped arches, dynamic load-bearing joints, localized blasts, material counters and 103 phase layouts across the 78 encounters.
+- Kept the supplied cast. Added breakable plates, material damage, chapter-specific obstacles and survivor attacks. Removed unused flying-imp rendering and simulation.
+- Replaced structure and phase credit with four defeat payouts and the 1,500-point reserve bonus. Replayed and regraded the A road. Kept original Classic paths and the H scorebook.
+- Added a split static build, bounded scenery loading, larger mobile controls, limited reserve stacks, channel checks, audio recovery and new browser evidence.
+
 # Private build changes from 84e2bca
 
 - Enforced progression in both the interface and arena creation. Added an isolated authoring fragment, three save slots and backup controls.

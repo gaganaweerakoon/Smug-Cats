@@ -44,3 +44,26 @@ The last two tests optionally accept a path to a separate copy of the offline fi
 ## Development
 
 Open tools/editor.html after npm ci. Append #authoring to the game URL and reload to inspect any stage. A temporary profile keeps authoring progression separate. The workshop uses a separate device-wide store shared across slots, including in authoring. Reopen without the fragment to return to normal play. Run the full verification sequence after physics, content or balance changes. Never package node_modules, personal portraits or player saves.
+
+## Mobile armor builds and verification
+
+The build also emits dist/site/index.html and relative assets. Copy the complete dist/site directory to static hosting. Only the standalone file embeds its own artwork and score. Do not put the repository, evidence, recovery archive or dependencies in the hosted directory.
+
+Run these commands from the root after setting CHROMIUM_PATH as above. Use a separate output file for new searches so a stale high score cannot hide a changed route. The example searches only Chapter 1. Verify and merge the chosen records into docs/hunts.json before grading.
+
+~~~sh
+RUNS=dist/candidates.json node tests/hunts.cjs search 0 6 3 16
+node tests/grade-hunts.cjs
+npm run build
+npm test
+node tests/fortress.cjs > docs/evidence/fortress.json
+node tests/moon-scores.cjs > docs/evidence/moon-scores.json
+npm run test:hunts
+node tests/village.cjs
+node tests/site-mobile.cjs
+node tests/road-touch.cjs
+node tests/sound-check.cjs > docs/evidence/audio-offline.json
+CHROMIUM_PATH=/usr/bin/chromium node tests/sound-check.cjs dist/site/index.html > docs/evidence/audio-site.json
+~~~
+
+Use an installed Chromium with tab support for the last command. Tests of split files intercept requests and read the local files. village.cjs writes JPEG captures under dist/village. The fortress and score sweeps complement the browser journey. See TEST_REPORT.md for limits.
