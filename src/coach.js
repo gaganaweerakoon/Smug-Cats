@@ -95,8 +95,7 @@ function demoFrame(){
   x=turns[n-1][0]*(1-f)+turns[n][0]*f;y=turns[n-1][1]*(1-f)+turns[n][1]*f
  }
  const hit=clamp((u-.62)*3,0,1)
- if(hit<1)drawImp(c,targetX+hit*72,129-68*hit,23,2,t,false)
- if(i===1)for(let j=0;j<2;j++)drawImp(c,440+100*j,64-hit*106,17,j,t,false)
+ if(hit<1)drawHead(c,'enemy',2,targetX+hit*72,129-68*hit,23,t)
  if(u>0){
   if(i===5)for(let j=-3;j<=3;j++)line(x,78,x+330*u,78+u*(56+16*j),col,2)
   if(i===7)for(let j=-1;j<=1;j++)dot(300+Math.min(1,u*2)*(169+j*52),65+Math.min(1,u*2)**2*80,a.pressed>1?32:9,a.pressed>1?'#ff9352':'#ebc7c9')

@@ -89,7 +89,7 @@ function options(){
  row(button('Aim · '+['Off','Short','Long'][pref.aim],'aim'),button('How to play','guide'),button('Portraits','studio')),'large'))
 }
 function guide(){
- screen('guide',wrap(cap('Field notes')+'<h1>The art of flying</h1><p>Pull left and release. Drag back to cancel. Dots predict open air. Strike gold marks, spare cyan shields. Hit the required number of winged imps. Each spare cat adds 1,500 points on the Moon road.</p><p>Tap a cat to swap. When time slows, tap the ring to aim your ability. The skill button fires forward. Pinch or scroll to zoom. Drag empty space to inspect.</p><p>Arrows set angle and power. Shift makes fine changes. Enter fires, Space casts, 1–9 select, R retries. Escape cancels or pauses.</p><small>Controller · D-pad to aim or navigate, A to launch or select, X to cast, B to cancel, Start to pause.</small>'+
+ screen('guide',wrap(cap('Field notes')+'<h1>The art of flying</h1><p>Pull left and release. Drag back to cancel. Dots predict open air. Strike gold marks, spare cyan shields. Break the guards inside the towers. Each spare cat adds 1,500 points on the Moon road.</p><p>Tap a cat to swap. When time slows, tap the ring to aim your ability. Space fires forward. Pinch or scroll to zoom. Drag empty space to inspect.</p><p>Arrows set angle and power. Shift makes fine changes. Enter fires, Space casts, 1–9 select, R retries. Escape cancels or pauses.</p><small>Controller · D-pad to aim or navigate, A to launch or select, X to cast, B to cancel, Start to pause.</small>'+
  row(button('Options','options'),button('Tutorial','lesson'),button('Practice','practice','prime')),'large'))
 }
 function saves(){

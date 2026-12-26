@@ -151,3 +151,16 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .queue:has(#castHint){max-width:787px}
 #castHint{line-height:1.24}
 .hudtop .goal .cap{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+.hud svg{display:block;width:100%;height:100%;font-family:sans;pointer-events:none;user-select:none}
+.hud text{fill:#fff2cf;font-weight:800;font-variant-numeric:tabular-nums}
+.hud .heavy{font-family:brush;font-weight:400}.hud .small{letter-spacing:1.4px;font-size:14px}.hud .gold{fill:#ffcf7b}
+.hud .shadow{filter:drop-shadow(0 3px 2px #0c0319cc)}.hud .strong{paint-order:stroke;stroke:#140d20;stroke-width:5px;stroke-linejoin:round}
+.hud .hudControl{position:absolute;top:18px;width:66px;height:66px;border-radius:50%;pointer-events:auto;background:transparent;border:none}
+.hud .hudControl:hover{background:#ffce7229}
+.hud .queue{left:23px;bottom:11px;padding:8px 8px 10px;gap:12px;max-width:820px}
+.hud .queue button{border:3px solid #e8b563;box-shadow:0 0 0 3px #140e1a,inset 0 0 0 3px #403339,0 5px 8px #0f0719aa;background:linear-gradient(#29364a,#0e1423)}
+.hud .queue button.on{border-color:#ffe8a0;background:linear-gradient(#d54e27,#701225);box-shadow:0 0 0 3px #cf783d,0 0 15px #ffb82e99}
+.hud .queue button.on:after{content:"LEAD";position:absolute;bottom:-9px;left:4px;right:4px;background:#9b2222;color:#fff0bf;font:14px sans;letter-spacing:1px;border:1px solid gold}
+.hud .queue b{bottom:auto;top:-5px;background:#201629;color:#ffe3a2;border:1px solid #dcaa63}
+.hud .reserves,.hud .reserves button{pointer-events:none;opacity:1}

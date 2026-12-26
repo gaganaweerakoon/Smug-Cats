@@ -41,7 +41,7 @@ globalThis.Sim=class Sim{
   static materials=mats;
   constructor(level){
     this.level=level; this.sling=level.sling||[190,455]; this.squad=[...level.squad];
-    this.events=[]; this.phase=1; this.time=0; this.score=0; this.serial=0; this.reason='';
+    this.turn=0;this.events=[]; this.phase=1; this.time=0; this.score=0; this.serial=0; this.reason='';
     this.load();
   }
   load(){
@@ -72,6 +72,7 @@ globalThis.Sim=class Sim{
     const o={...data,id:++this.serial,kind:en?(boss?'boss':'enemy'):data.shot?mat:'block',
       x,y,w,h,r,vx:0,vy:0,spawnX:x,spawnY:y,angle:data.angle||0,body:b,hp,maxHp:hp,
       state:'idle',timer:0,burn:0,poison:0,cd:0,shield:false};
+    if(o.tier){b.setAngularDamping(4);b.setLinearDamping(.9)}
     b.setUserData(o);
     b.createFixture(r?P.Circle(r/S):P.Box(w/(S*2),h/(S*2)),{
       density:mat==='hero'?densities[index]:density,friction,restitution:mat==='hero'&&index===3?.46:restitution,
@@ -104,7 +105,7 @@ globalThis.Sim=class Sim{
   launch(index,a,p){
     const slot=this.squad.indexOf(index);
     if(this.status!=='ready'||slot<0||this.level.fixed&&slot!==0||!Number.isFinite(a)||!Number.isFinite(p)||p<=0)return false;
-    this.squad.splice(slot,1); this.status='flight'; this.tick=0; this.quiet=0;
+    this.turn++;this.rest=0;this.squad.splice(slot,1); this.status='flight'; this.tick=0; this.quiet=0;
     const [x,y]=this.sling;
     const hero=this.hero=this.add({mat:'hero',shot:true,x,y,r:22,index,active:0,uses:index===12?3:1,radiusFX:0});
     vel(hero,...velocity(a,p)); this.emit('launch',hero); return true;
@@ -129,17 +130,41 @@ globalThis.Sim=class Sim{
     const speed=((va.x-vb.x)*m.normal.x+(va.y-vb.y)*m.normal.y)*S;
     if(speed>65||a.shot||b.shot)c.strike=[a,b,speed];
   }
-  damage(o,n){
+  award(o,points){
+    if(points<=0)return;
+    this.score+=points;
+    this.emit('points',o,{points,object:o.id});
+  }
+  // A throw can upgrade a glancing debris hit to a direct or ultimate hit.
+  // Repeated contacts, burn ticks and ricochets cannot stack past the strongest one.
+  hitArmor(o,kind){
+    const t=o.tier;
+    const amount=t===1?100:kind==='ultimate'?[0,100,100,66,50][t]:
+      kind==='direct'?[0,100,50,34,25][t]:25;
+    if(o.turnHit!==this.turn){o.turnHit=this.turn;o.taken=0}
+    const extra=Math.min(o.hp,amount-o.taken);
+    if(extra<=0)return;
+    o.hp-=extra;o.taken+=extra;o.flash=24;
+    if(t===2&&kind==='debris')o.blueEye=true;
+    o.state='stagger';o.timer=30;
+    this.emit('wound',o,{object:o.id,hurt:extra,kind,hp:o.hp});
+  }
+  damage(o,n,kind='debris'){
     if(o.dead||o.hp<=0||o.maxHp===Infinity||n<=0)return;
+    if(o.tier){this.hitArmor(o,kind);return}
     if(o.shield&&!o.burn&&!o.poison)n*=.44;
     if(o.poison)n*=1.55;
     o.hp-=n;
+    if(this.level.armor&&o.kind==='block'&&!o.shot&&o.mat!=='ground'){
+      const points=o.hp<=0?100:Math.min(90,10*Math.ceil(10*(1-o.hp/o.maxHp)));
+      if(points>(o.paid||0)){this.award(o,points-(o.paid||0));o.paid=points;}
+    }
     if(o.ai&&n>17&&!o.shield){o.state='stagger';o.timer=30;}
   }
   collide(a,b,speed,impulse){
     if(a.dead||b.dead||a.hp<=0||b.hp<=0)return;
     if(b.shot&&b.mat!=='hero')return;
-    if(a.mat==='needle'){ b.poison=(b.poison||0)+136;this.damage(b,24);a.hp=0;return; }
+    if(a.mat==='needle'){ b.poison=(b.poison||0)+136;this.damage(b,24,'ultimate');a.hp=0;return; }
     if(a.mat==='shot'){ if(b.mat==='hero')push(b,-125,72);a.hp=0;return; }
     if(a.mat==='charge'){
       if(!a.stuck){
@@ -147,8 +172,12 @@ globalThis.Sim=class Sim{
         a.body.setType('kinematic');a.body.getFixtureList().setSensor(true);vel(a,0,0);
       }return;
     }
-    if(speed<85||impulse<.6)return;
+    if(speed<85||impulse<.6){
+      if(b.tier&&a.mat==='hero'&&speed>30&&impulse>.18)this.damage(b,1,a.active?'ultimate':'direct');
+      return;
+    }
     const hit=a.mat==='hero';
+    const ultimate=hit&&a.active>0;
     // Planck's solved impulse incorporates relative normal speed, lever arm and effective mass.
     let power= Math.sqrt(impulse*speed)*.74;
     if(hit){
@@ -164,7 +193,7 @@ globalThis.Sim=class Sim{
     }
     if(b.mat==='ground'&&!b.kind){if(hit&&power>18)this.emit('impact',a,{mat:'ground',power:Math.min(1,power/130)});return;}
     if(b.mat==='enemy'&&!hit)power*=1.32;
-    this.damage(b,power);
+    this.damage(b,power,hit?(ultimate?'ultimate':'direct'):'debris');
     if(power>18&&(hit||!a.shot&&a.id<b.id))this.emit('impact',b,{power:Math.min(1,power/130),index:hit?a.index:undefined});
   }
   blast(src,radius,power,filter=()=>true){
@@ -174,24 +203,24 @@ globalThis.Sim=class Sim{
       if(k<=0)continue;
       const [dx,dy]=along(o.x-src.x,o.y-src.y);
       push(o,dx*k*power*4,(dy-.25)*k*power*4);
-      this.damage(o,power*k);
+      this.damage(o,power*k,src.shot?'ultimate':'debris');
     }
   }
   arc(src,allow,power){
     let from=src;
     const seen=new Set([src]);
-    for(let step=0;step<5;step++){
+    for(let step=0;step<(this.level.armor?3:5);step++){
       const to=this.items.filter(o=>!seen.has(o)&&!o.dead&&o.hp>0&&(allow.includes(o.mat)||o.mat==='enemy')&&distance(o,from)<165).sort((a,b)=>distance(from,a)-distance(from,b))[0];
       if(!to)break;
       this.emit('chain',from,{tx:to.x,ty:to.y});seen.add(to);
       if(allow===magic)to.burn=84;
-      this.damage(to,power);from=to;power*=.88;
+      this.damage(to,power,'ultimate');from=to;power*=.88;
     }
   }
   wave(h){
     this.emit('pulse',h,{radius:285});
     for(const o of this.items)if(!o.shot&&Math.abs(o.x-h.x)<285&&o.y>=h.y-100){
-      push(o,Math.sign(o.x-h.x)*240,-320);this.damage(o,['stone','iron'].includes(o.mat)?245:67);
+      push(o,Math.sign(o.x-h.x)*240,-320);this.damage(o,['stone','iron'].includes(o.mat)?245:67,'ultimate');
     }
   }
   solid(h){
@@ -236,7 +265,7 @@ globalThis.Sim=class Sim{
         const aim=Number.isFinite(x)&&Number.isFinite(y)?{x,y}:{x:h.x+dx*210,y:h.y+dy*210};
         const t=this.items.filter(o=>!o.shot&&o.mat!=='portal'&&distance(h,o)<410).sort((a,b)=>distance(a,aim)-distance(b,aim))[0];
         if(!t){h.uses++;this.events.pop();return false;}
-        h.link=t;h.active=43;
+        h.link=t;h.active=43;if(t.tier)this.damage(t,1,'ultimate');
         h.joint=this.world.createJoint(new P.DistanceJoint({length:1.4,frequencyHz:2.6,dampingRatio:.47},h.body,t.body,h.body.getPosition(),t.body.getPosition()));
         break;
       }
@@ -266,6 +295,8 @@ globalThis.Sim=class Sim{
     for(const o of this.items){
       if(o===h||o.dead||gap(o,h)>h.radiusFX)continue;
       const dx=o.x-h.x,dy=o.y-h.y;
+      // Contact with an active attack, including a swept blade or wave.
+      if(o.tier&&([0,1,3,6].includes(i)||end&&[4,11].includes(i)))this.damage(o,1,'ultimate');
       switch(i){
         case 0:
           o.burn=0;
@@ -345,7 +376,7 @@ globalThis.Sim=class Sim{
     if((ai==='counter'||ai==='mirror')&&d<130&&h.x<o.x&&h.vx>0&&o.timer>9){
       push(h,-182,-100);o.timer=9;this.emit('pulse',o,{radius:130});
     }
-    if(ai==='regen'&&!o.burn&&this.items.some(a=>a.mat==='crystal'||a.mat==='flesh'))o.hp=Math.min(o.maxHp,o.hp+.42);
+    if(!o.tier&&ai==='regen'&&!o.burn&&this.items.some(a=>a.mat==='crystal'||a.mat==='flesh'))o.hp=Math.min(o.maxHp,o.hp+.42);
   }
   // The arena and simulation read the same moving hazards. Windup uses live
   // physics ticks, so a player can inspect a corridor for as long as needed.
@@ -400,7 +431,7 @@ globalThis.Sim=class Sim{
     if(c===10&&p===3)for(const b of this.items)if(!b.shot&&b!==o&&distance(o,b)<180)push(b,-150,-120);
     if(c===11&&p===2&&d<380)push(h,-.13*h.vx,-.12*h.vy);
     if(c===12||c===13&&p===3)for(const a of [-.42,0,.42])this.bolt(o,h,a);
-    if(c===13&&p===4&&!o.burn)o.hp=Math.min(o.hp+20,o.maxHp);
+    if(!o.tier&&c===13&&p===4&&!o.burn)o.hp=Math.min(o.hp+20,o.maxHp);
   }
   upkeep(o,h){
     if(o.move){
@@ -409,8 +440,9 @@ globalThis.Sim=class Sim{
       vel(o,(o.spawnX+dx*f-o.x)*60,(o.spawnY+dy*f-o.y)*60);
     }
     if(o.life&&!--o.life)o.hp=0;
-    if(o.burn){o.burn--;this.damage(o,.82);}
-    if(o.poison){o.poison--;this.damage(o,.41);}
+    if(o.flash)o.flash--;
+    if(o.burn){o.burn--;if(!o.tier)this.damage(o,.82);}
+    if(o.poison){o.poison--;if(!o.tier)this.damage(o,.41);}
     if(o.mat==='flesh'&&!o.burn&&o.hp>0&&o.hp<o.maxHp&&this.items.some(b=>b.mat==='crystal'))o.hp=Math.min(o.hp+.24,o.maxHp);
     if(o.mat==='enemy'&&o.hp>0)this.brain(o,h);
     if(o.mat==='charge'){
@@ -446,7 +478,8 @@ globalThis.Sim=class Sim{
     this.world.destroyBody(o.body);
     if(o===this.hero)this.hero=null;
     if(!broken||o.shot)return;
-    this.emit('break',o);this.score+=o.boss?1000:o.mat==='enemy'?600:100;
+    this.emit('break',o);
+    this.award(o,o.boss?1000:o.mat==='enemy'?600:100-(o.paid||0));
     if(o.mat==='barrel'||o.ai==='bomb')this.blast(o,166,145);
     if(o.mat==='glass')for(const b of this.items)if(b.mat==='glass'&&gap(b,o)<58)this.damage(b,24);
     if(o.mat==='crystal')for(const b of this.items)if(b.shield)b.shield=false;
@@ -482,6 +515,15 @@ globalThis.Sim=class Sim{
     if(this.level.boss)this.crossFields(this.hero);
     this.world.step(1/60,8,4);
     for(const o of this.items)sync(o);
+    // Keep armored survivors within reach, including after barrel explosions.
+    for(const o of this.items)if(o.tier&&o.hp>0){
+      if(o.x<655||o.x>1254){
+        o.body.setPosition(vec(clamp(o.x,655,1254),o.y));
+        vel(o,-o.vx*.21,o.vy);sync(o);
+      }
+      if(Math.abs(o.vx)>310||o.vy< -460)vel(o,clamp(o.vx,-310,310),Math.max(-460,o.vy));
+      if(o.y<115){o.body.setPosition(vec(o.x,115));vel(o,o.vx,Math.abs(o.vy)*.24);sync(o)}
+    }
     this.sweep();
     for(const [a,b,s,j] of this.contacts){this.collide(a,b,s,j);this.collide(b,a,s,j);}
     this.contacts.length=0;
@@ -500,7 +542,8 @@ globalThis.Sim=class Sim{
     }
     const moving=this.items.some(o=>o.mat==='charge'||o.mat==='needle'||o.body.isDynamic()&&Math.hypot(o.vx,o.vy)>48);
     if(moving)this.quiet=0;else this.quiet++;
-    if(this.tick>=224||this.quiet>=22){
+    if(this.level.armor&&(!this.hero||Math.hypot(this.hero.vx,this.hero.vy)<60)&&!this.items.some(o=>['charge','needle'].includes(o.mat)||o.kind==='block'&&o.body.isDynamic()&&Math.hypot(o.vx,o.vy)>55))this.rest=(this.rest||0)+1;else this.rest=0;
+    if(this.tick>=224||this.quiet>=22||this.rest>=28){
       for(const o of this.items)if(o.shot)this.remove(o,false);
       this.items=this.items.filter(o=>!o.dead);
       if(this.squad.length)this.status='ready';else this.finish(false,'Out of heads');

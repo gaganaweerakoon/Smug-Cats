@@ -36,7 +36,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await click('resume')
  // Three honest near-vertical misses.
  for(let j=0;j<3;j++){
-  await click('plan');await p.fill('#angle','89');await p.fill('#strength','20');await click('fire')
+  await click('pause');await click('plan');await p.fill('#angle','89');await p.fill('#strength','20');await click('fire')
   await p.waitForFunction(()=>G.sim.status!=='flight')
  }
  await scene('results');assert.equal(await p.evaluate(()=>G.won),false)
@@ -49,9 +49,9 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.keyboard.press('r');if(await p.evaluate(()=>G.scene==='play'&&G.finish>0))await scene('results')
  if(await p.evaluate(()=>G.scene!=='play'))await click('retry')
  const solveFirst=async()=>{
-  for(const m of require('../docs/hunts.json')['H01-01'].moves){
+  for(const m of require('../docs/hunts.json')['A01-01'].moves){
    await click('choose:'+m.hero)
-   await click('plan')
+   await click('pause');await click('plan')
    const [tick,tx,ty]=m.taps[0]
    for(const [k,v] of Object.entries({angle:m.angle,strength:m.power*100,tick,tx,ty}))await p.fill('#'+k,String(v))
    await click('fire');await p.waitForFunction(()=>G.sim.status!=='flight',null,{timeout:20000})
@@ -61,7 +61,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await solveFirst()
  assert(await p.evaluate(()=>G.won&&frontier()===1&&!profile.warning))
  const before=await p.evaluate(()=>profile.export())
- await click('watch:H01-01');await scene('results');assert(await p.evaluate(()=>G.won))
+ await click('watch:A01-01');await scene('results');assert(await p.evaluate(()=>G.won))
  assert.equal(before,await p.evaluate(()=>profile.export()))
  await click('home');await click('saves')
  const [dl]=await Promise.all([p.waitForEvent('download'),click('export')])
@@ -80,7 +80,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.setViewportSize({width:390,height:844});await p.setViewportSize({width:1280,height:720})
  await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await scene('pause');await click('leave');await scene('practice')
  await click('home');await click('modes');await click('daily');await click('run:0');await solveFirst()
- assert(await p.evaluate(()=>data.daily[G.date]===8500&&frontier()===1))
+ assert(await p.evaluate(score=>data.daily[G.date]===score&&frontier()===1,require('../docs/hunts.json')['A01-01'].score))
  await click('home')
  const saved=await p.evaluate(()=>profile.export())
  await p.goto(url+'#authoring');await p.reload();await cmd('map').waitFor();await click('modes');await click('duels');await click('duel:12')

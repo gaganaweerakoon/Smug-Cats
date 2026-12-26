@@ -1,8 +1,10 @@
 # Smug Cats · private playable handoff
 
-## Six-encounter campaign
+## Armor preview from 4a68e6c
 
-The current Moon road uses src/hunts.js, src/hunt-ratings.js and docs/hunts.json. Each of the 13 chapters has five fights and a multi-wave boss. The H prefix keeps saves separate from the original 208 stages in Challenges → Classic road. Chapter 1 was designed and solved first. Chapters 2–13 use selected tower layouts with new teams, airborne targets and sentries. The original simulation inputs and trial IDs still work. The gameplay and art changes requested for this release supersede older roster and campaign notes. The boar mask and floating blades in src/heads.js adapt the supplied reference over the existing cat photo.
+This is a separate offline playtest. The live Site and earlier checkpoint are unchanged. The A prefix starts a fresh campaign scorebook. H records and original Classic progress remain in the profile. The six first-chapter layouts are individually arranged. Chapters 2–13 use tower patterns with different materials, rosters and multi-wave bosses. See src/keeps.js for the maps, src/sim.js for damage, src/arena.js for visual feedback and docs/CONTROLS.md for armor and scoring. Earlier reports and images in docs describe prior checkpoints.
+
+The portraits use the existing boar-mask adaptation and unmodified left-facing demon PNGs. Blue eyes and helmets are drawn during combat. docs/hunts.json contains the updated launch and tap records for the 78 encounters. Regenerate medals with node tests/grade-hunts.cjs after changing the records, then rebuild.
 
 npm test covers the two scorebooks. With CHROMIUM_PATH set as in docs/BUILD.md, npm run test:hunts checks touch tutorials, full progression and client interactions. See docs/evidence/hunt-journey.json. The game was tested with automated input in Chromium. Physical-device performance and perceived difficulty need human evaluation.
 

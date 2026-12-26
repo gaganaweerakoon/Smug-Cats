@@ -43,7 +43,7 @@ const records={...require('../docs/solutions.json'),...require('../docs/hunts.js
     }
     if(!phases.includes(G.sim.phase))phases.push(G.sim.phase)
     for(let o of G.sim.items)if(o.boss)enemies.add(o.spawnX)
-    clickAction('plan')
+    clickAction('pause');clickAction('plan')
     const [tick,tx,ty]=m.taps[0]||[]
     for(const [field,val] of Object.entries({angle:m.angle,strength:m.power*100,tick,tx,ty}))if(val!=null){
      const el=document.getElementById(field);el.value=String(val);el.dispatchEvent(new Event('input',{bubbles:true}))
@@ -55,7 +55,7 @@ const records={...require('../docs/solutions.json'),...require('../docs/hunts.js
    }
    if(G.scene!=='results'||!G.won||G.sim.time!==r.ticks||G.sim.score!==r.score||G.sim.squad.length!==r.remaining||G.moons!==3||frontier()!==progress||profile.warning||phases.length!==G.level.phases.length)
     throw Error(JSON.stringify([id,G.scene,G.won,G.sim.time,r.ticks,G.sim.score,r.score,frontier(),profile.warning,phases]))
-   if(G.level.id==='H07-06'&&G.level.phases[2].objects.filter(o=>o.boss).length!==2)throw Error('Twin fight')
+   if(G.level.id==='A07-06'&&G.level.phases[2].objects.filter(o=>o.boss).length!==2)throw Error('Twin fight')
    const count=heroes.filter((_,i)=>unlocked(i)).length
    if(count!==joins.filter(v=>v<=progress).length)throw Error('Unlock mismatch')
    return {id,phases:phases.length,ticks:G.sim.time,score:G.sim.score,remaining:G.sim.squad.length,roster:count,casts:[...casting]}
@@ -64,7 +64,7 @@ const records={...require('../docs/solutions.json'),...require('../docs/hunts.js
   if(log.length%8===0||log.length===1)console.log(log.length,id,Date.now()-start)
  }
  for(let n=0;n<(+process.env.LIMIT||78);n++){
-  const id='H'+String(Math.floor(n/6)+1).padStart(2,0)+'-'+String(n%6+1).padStart(2,0)
+  const id='A'+String(Math.floor(n/6)+1).padStart(2,0)+'-'+String(n%6+1).padStart(2,0)
   await play(id,'start:'+n,n+1)
   if(n===0||n===5||n===77){await p.waitForTimeout(730);await shot('result-'+id)}
   if([4,16,111,199].includes(n)){await p.reload();await ready();assert.equal(await p.evaluate(()=>frontier()),n+1)}
@@ -79,7 +79,7 @@ const records={...require('../docs/solutions.json'),...require('../docs/hunts.js
  }
  await click('heroes');await click('stars:0');await click('home')
  await click('modes');await click('rush')
- for(let n=1;n<=13;n++)await play('H'+String(n).padStart(2,'0')+'-06',n===1?'run:1':'nextRun',78,true)
+ for(let n=1;n<=13;n++)await play('A'+String(n).padStart(2,'0')+'-06',n===1?'run:1':'nextRun',78,true)
  await click('home');await click('modes');await click('endless');await click('run:0')
  for(let n=0;n<18;n++){
   if(n)await click('nextRun')

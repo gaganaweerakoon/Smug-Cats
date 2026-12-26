@@ -337,6 +337,69 @@ function target(o,t,opt){
  }
  if(o.boss)for(let j=0;j<4;j++){const a=.7+j*PI*.5;star(x+s*cos(a),y+s*sin(a),7,ivory)}
 }
+// Eye locations in a 200-unit square, in the portrait archive's display order.
+const eyes=[[45,106,98,110],[41,106,90,110],[34,106,84,110],[33,106,83,110],
+ [45,106,99,110],[40,106,92,110],[36,107,88,111],[46,105,98,109],
+ [39,103,92,109],[39,104,92,109],[34,103,87,108],[49,104,101,109],
+ [41,105,95,109],[35,106,86,110],[37,105,89,108],[34,106,86,110]]
+function armor(o,i,t){
+ if(o.tier<2)return
+ const {x,y,r}=o
+ if(o.tier>=3||o.blueEye){
+  const pts=eyes[i]
+  for(const side of (o.blueEye?[2]:[0,2])){
+   deco(x+(pts[side]-100)*r*.0113,y+(pts[side+1]-100)*r*.0113,side?-.30:.45,()=>{
+    halo(0,0,11+sin(t*4),'#007affe0')
+    path('M-5 0 Q-2 -4 6 -1 Q1 4 -5 0','#1eabff','#052451',1)
+    line(-3,0,3,-.5,'#7bffff',1.7);dot(-1,0,1.2,'#ffffff')
+   },r/22)
+  }
+ }
+ if(o.helmet&&o.hp>50)deco(x,y,0,()=>{
+  path('M-22 -6L-18 -13Q-5 -26 13 -17L21 -6 15 -8 21 1 12 -2 8 -9 -7 -11Z','#243656',ink,1.5)
+  path('M-20 -8Q-10 -15 8 -11L20 -6 13 -12Q-7 -19 -20 -8','#7e9fc0','#b2d4dd',.8)
+  path('M-16 -21L-7 -16 1 -23 -5 -11 -9 -10Z','#f9cd72','#4e3022',1)
+  dot(-7,-14,2.1,o.boss?ruby:'#67f5ff',ink,.8)
+  if(o.hp<100)poly([7,-18,3,-14,8,-14,5,-10],null,ink,1.2)
+ },r/22)
+ if(o.hp<100||o.boss){
+  const top=y+r+2
+  line(x-17,top,x+17,top,'#100e20',7)
+  line(x-16,top,x-16+32*o.hp/100,top,o.hp<=34?'#ff6557':'#66defe',4)
+  for(let j=-8;j<=8;j+=8)line(x+j,top-2,x+j,top+2,ink,1)
+ }
+}
+function floatScore(labels,e){
+ if(e.type==='wound'&&!e.hp)return
+ const damage=e.type==='wound',amount=damage?e.hurt:e.points
+ const block=!damage&&e.mat!=='enemy'
+ const last=labels.find(a=>a.damage===damage&&a.age<.32&&(
+  a.object===e.object||block&&a.block&&Math.hypot(a.hitX-e.x,a.hitY-e.y)<80))
+ if(last){last.amount+=amount;last.age=0;return}
+ const x=max(50,min(1230,e.x)),base=max(185,min(570,e.y-25))
+ // Reserve a lane for each independent hit, including adjacent break events.
+ let y=base
+ for(let j=1;j<=32&&labels.some(a=>Math.abs(a.x-x)<74&&Math.abs(a.y-32*a.age-y)<30);j++){
+  y=base-32*j
+  if(y<156)y=base+32*(j-Math.floor((base-156)/32))
+ }
+ labels.push({x,y,age:0,damage,block,amount,object:e.object,hitX:e.x,hitY:e.y})
+}
+function drawScores(labels,dt,motion){
+ c.save();c.textAlign='center';c.textBaseline='middle';c.lineWidth=4
+ for(const a of labels){
+  a.age+=dt
+  c.globalAlpha=max(0,min(1,(1.15-a.age)*4))
+  const text=a.damage?'−'+a.amount+'%':'+'+a.amount.toLocaleString('en-US')
+  const y=a.y-(motion?32*a.age:0)
+  c.font='900 '+(!a.block&&!a.damage?26:21)+'px sans'
+  c.strokeStyle='#160e20';c.strokeText(text,a.x,y+1)
+  c.fillStyle=a.damage?'#8eefff':!a.block?'#ffefe2':'#ffda63'
+  c.fillText(text,a.x,y)
+ }
+ c.restore()
+ return labels.filter(a=>a.age<1.15)
+}
 function telegraph(o,sim,t){
  const {x,y,r,ai,state,timer}=o
  if(o.destination){
@@ -409,7 +472,7 @@ function telegraph(o,sim,t){
    const a=-PI*.5
    arc(x,y,r+11,a,a+TAU*timer/90,'#cbffd2',2)
  }
- if(o.hp<o.maxHp&&o.hp>0){
+ if(!o.tier&&o.hp<o.maxHp&&o.hp>0){
    const k=o.hp/o.maxHp
    line(x-r,y+r+9,x+r,y+r+9,ink,6)
    line(x-r,y+r+9,x-r+2*r*k,y+r+9,k>.4?gold:ruby,3.6)
@@ -571,10 +634,11 @@ function burn(o,t){
 }
 globalThis.Arena=class Arena{
  constructor(){
-   this.bursts=[];this.fx=[];this.bits=[];this.trail=[];this.rand=rand(2123);this.opts={}
+   this.labels=[];this.bursts=[];this.fx=[];this.bits=[];this.trail=[];this.rand=rand(2123);this.opts={}
  }
  event(e){
    const {type,x,y,mat,index}=e
+   if(type==='points'||type==='wound'){floatScore(this.labels,e);return}
    if(type==='imp'){this.fx.push({...e,age:0,end:.64});return}
    if(type==='phase'||type==='launch'){this.trail.length=0;this.bends=[]}
    if(type==='phase'){this.fx.length=this.bits.length=this.bursts.length=0}
@@ -663,12 +727,12 @@ globalThis.Arena=class Arena{
      const {x,y,r,mat}=o
      if(mat==='enemy'){
        let i=o.index??sim.level.foeIndex??(ch-1)
-       if(ch===7&&o.boss&&(sim.phase>=2&&o.spawnX>900))i=13
+       if(!o.tier&&ch===7&&o.boss&&(sim.phase>=2&&o.spawnX>900))i=13
        if(sim.level.id==='extra-0')i=14
        if(sim.level.id==='extra-1')i=15
        if(o.boss&&!opt.low)halo(x,y,70,'#dd3079ad')
-       if(!o.boss&&sim.level.spare)drawImp(c,x,y,r,({bomb:0,poison:2,shield:1,fear:3})[o.ai]??o.id%4,t,true)
-       else renderHead(opt,o.kind,i,x,y,r,t,.17*sin(o.angle)+(o.state==='alert'?.06*sin(29*t):0))
+       renderHead(opt,o.kind,i,x,y,r,t,o.tier?0:.17*sin(o.angle)+(o.state==='alert'?.06*sin(29*t):0))
+       if(o.tier)armor(o,i,t)
        if(o.burn)burn(o,t)
        telegraph(o,sim,t)
      }else if(mat==='needle'){
@@ -680,7 +744,7 @@ globalThis.Arena=class Arena{
        halo(x,y,21,'#f44572dc')
        deco(x,y,Math.atan2(o.vy,o.vx),()=>path('M -10 -12 Q 23 0 -10 12 Q 5 0 -10 -12Z',ruby,ivory,1.4))
      }
-     if(o.target||o.protect)target(o,t,opt)
+     if(!o.tier&&(o.target||o.protect))target(o,t,opt)
    }
    for(let n=this.fx.length-1;n>=0;n--){
      const a=this.fx[n];a.age+=dt
@@ -711,6 +775,7 @@ globalThis.Arena=class Arena{
      renderHead(opt,'hero',h.index,h.x,h.y,h.r,t,min(.6,max(-.6,Math.atan2(h.vy,Math.abs(h.vx))*.4))+.19*sin(h.angle))
      c.restore()
    }
+   this.labels=drawScores(this.labels,dt,opt.motion!==false)
    c.restore();c=null
  }
 }

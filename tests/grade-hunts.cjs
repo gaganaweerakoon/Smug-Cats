@@ -1,5 +1,6 @@
 require('../src/levels.js')
 require('../src/hunts.js')
+require('../src/keeps.js')
 const runs=require('../docs/hunts.json'),ratings={}
 for(const l of hunts){
  const min=l.medals[0],r=runs[l.id]

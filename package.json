@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node build.cjs",
     "gallery": "node tools/gallery.cjs dist",
-    "test": "node tests/physics.cjs && node tests/content.cjs && node tests/solve.cjs verify && node tests/profile.cjs && node tests/hunts.cjs && node tests/hunt-balance.cjs",
+    "test": "node tests/armor.cjs && node tests/physics.cjs && node tests/content.cjs && node tests/solve.cjs verify && node tests/profile.cjs && node tests/hunts.cjs && node tests/hunt-balance.cjs",
     "test:browser": "node tests/browser-replays.cjs && node tests/sprites.cjs",
     "test:hunts": "node tests/coaching.cjs && node tests/journey.cjs && node tests/client.cjs"
   },

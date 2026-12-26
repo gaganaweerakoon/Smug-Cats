@@ -120,7 +120,7 @@ function intro(){
  screen('intro',wrap(cap((kind?'Chapter '+pad(l.chapter)+'   /   ':'')+l.name)+'<h1>'+(l.boss?ch.boss:kind&&l.stage===1?ch.name:heroes[i][1])+'</h1>'+
  (l.boss?row(portrait(l.chapter-1,126),l.chapter===7?portrait(13,126):'',heroIcon(i,134))+'<p>“'+ch.taunt+'” &nbsp; “'+ch.retort+'”</p>':
  lessonCanvas(i)+(n===0?'<p>Pull left and release. Tap in flight when the ring appears.</p>':''))+
- '<p class="gold">'+l.phases[0].objective+(l.phases[0].quota?' · Hit '+l.phases[0].quota+' flying imps':'')+'</p><p>'+(l.boss?l.hint:heroes[i][1]+' · '+lessons[i][0]+' · '+lessons[i][1])+'</p>'+
+ '<p class="gold">'+(l.armor?l.hint:l.phases[0].objective)+'</p><p>'+(l.boss?l.phases[0].objective:heroes[i][1]+' · '+lessons[i][0]+' · '+lessons[i][1])+'</p>'+
  '<small>'+(l.fixed?'Fixed order':'Choose any queued head before each throw')+' · Three moons at '+scoreText(l.medals[2])+'</small>'+
  row(button('Home','home'),button('Prepare','prepare'),button('Skip to sling','begin','prime')),'large'))
 }
@@ -160,6 +160,6 @@ function classic(ch=1){
 
 function lessonScreen(i){
  screen('timing',wrap(cap(heroes[i][0])+'<h1>'+heroes[i][1]+'</h1>'+lessonCanvas(i)+
- '<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p><small>Tap a target in flight to aim, or use the skill button to cast forward.</small>'+
+ '<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p><small>Tap a target in flight to aim, or press Space to cast forward.</small>'+
  row(button('Squad','prepare'),button('To sling','begin','prime')),'large'))
 }

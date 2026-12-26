@@ -130,7 +130,6 @@ function simulation(dt){
  if(s.status==='ready'){G.hop={start:G.anim,x:117,y:562};G.queuePage=0;G.selected=s.squad[0];G.replayDelay=.84;G.step=0;hud()}
  else if(s.status==='won'||s.status==='lost'){
   finish();updateDock()
-  if($('castHint'))$('castHint').textContent=G.won&&s.squad.length?'Reserve bonus  +'+scoreText(s.squad.length*(s.level.spare||1000)):''
   for(const b of ui.querySelectorAll('button'))b.disabled=true
  }
  else updateDock()
@@ -179,7 +178,7 @@ function drawPlay(c,dt){
   c.fillStyle='#0a1327e8';c.fillRect(sx-105,sy-175,210,42)
   c.font='23px sans';c.textAlign='center';c.fillStyle=p===1?'#ffd276':'#fff4db';c.fillText(G.angle.toFixed(1)+'°    '+(100*p).toFixed(1)+'%',sx,sy-146)
  }
- if(ready&&!G.aiming&&G.mode==='campaign'&&G.index===0&&!data.records['H01-01']){
+ if(ready&&!G.aiming&&G.mode==='campaign'&&G.index===0&&!data.records['A01-01']){
   c.strokeStyle='#fff1b4';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';c.shadowColor='#241321';c.shadowBlur=5
   let k=15*Math.sin(t*4);c.beginPath();c.moveTo(sx-42+k,sy+22);c.lineTo(sx-106+k,sy+56);c.lineTo(sx-96+k,sy+33);c.moveTo(sx-106+k,sy+56);c.lineTo(sx-81+k,sy+60);c.stroke()
  }
