@@ -17,7 +17,7 @@ The runtime uses new Profile(slot) with a positive integer slot number from 1 th
 | rewards, tutorials | Lists of short textual identifiers |
 | daily | Best integer scores indexed by local dates in YYYY-MM-DD format |
 | challenges | Best integer scores indexed by challenge ID |
-| settings | Music, effects and ambience gains from 0 to 1, aim level 0 through 2, and Boolean mute, low, motion, flash, shake, contrast and slow flags |
+| settings | Music, effects and ambience gains from 0 to 1, aim level 0 through 2, and Boolean mute, low, motion, flash, shake, contrast, slow and haptics flags |
 
 Campaign position, boss records, medal totals and unlocked heroes can be derived from the completion map and content definitions. A record has score, remaining heads, best time in seconds, moons from 1 to 3, and moves. Zero time means unknown in a migrated record. One best-score replay is kept per stage. Remaining ammunition, best positive time and highest medal count are independent personal bests and may come from different runs.
 
@@ -33,7 +33,7 @@ Before replacing a healthy primary, the runtime stages the prior validated conte
 
 Storage access or quota failures produce a warning. A failed ordinary save leaves the current run in memory for export. export() returns validated JSON. import(text) throws for malformed data, unsupported versions or unavailable writes and replaces the in-memory profile only after a successful write. reset() returns true on successful primary deletion by replacement with defaults. A backup refresh failure is reported separately.
 
-The migration reader accepts a compact v1 interchange object with version 1, a records map of numeric scores or partial records containing score, and optional known profile fields. Absent settings receive v2 defaults. Missing moves become empty arrays, unknown times and ammunition become zero, and an absent medal count becomes one. Upgraded data is validated against the same schema before use. Unknown keys and inappropriate types are rejected.
+Version 2 saves from before the haptics option remain valid. The reader supplies false only for the missing field. A present value must be Boolean. The migration reader accepts a compact v1 interchange object with version 1, a records map of numeric scores or partial records containing score, and optional known profile fields. Absent settings receive v2 defaults. Missing moves become empty arrays, unknown times and ammunition become zero, and an absent medal count becomes one. Upgraded data is validated against the same schema before use. Unknown keys and inappropriate types are rejected.
 
 ## Verification
 

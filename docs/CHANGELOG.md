@@ -1,3 +1,11 @@
+# Phase 3 · Landscape release from c8a6f14
+
+- Reworked hero lessons, challenges, practice, duels, honors, save management, options, briefings, squad selection, pause, results and the ending. Added guided timing and chapter unlock feedback.
+- Varied fortress approaches, gave wounded guards a fresh windup and added rubble interception. Regraded all 78 routes while retaining the four moon gates, previously visited chapters and Classic and H scores.
+- Added directional launch effects, armor damage, material fractures and individual voices. Limited repeated impact sounds and reduced dense effects peaks.
+- Added an optional offline download, landscape manifest, Back handling, fullscreen and opt-in vibration. Kept the standalone HTML and reduced the first six requests by 111,598 bytes.
+- Published a new private Site. See the [test report](TEST_REPORT.md), [village playtest](PHASE3.md) and [mobile guide](MOBILE.md).
+
 # Moon Road and Heroes
 
 - Redesigned the landscape chapter map and stage selection with previews of the actual opening fortresses. Chapters 4, 7, 10 and 13 now require 24, 54, 90 and 132 campaign moons.

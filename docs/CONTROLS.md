@@ -25,11 +25,11 @@ Aim accepts −55° to 89° and up to 100% power. A timed cast fires before the 
 
 Two-finger input cancels a pending pull. Power input begins on a new tap. Dropping focus pauses ordinary play. Normal flight runs at 70% speed. Extra slow flight runs at 50%. Both keep every physics tick intact. Low detail limits draw frequency and particles. Motion, shake and flashes are separate controls. Warnings include countdown arcs and triangles. In Classic, a gold chevron or sun identifies a target. A shield marks a protected relic.
 
-The red prompt and target ring appear only on the first launch of a new cat in each save slot. You can cast at any time in flight while the ability is available. In Heroes, tap each ring to advance the rehearsal. In a level, open Pause → Squad & timing and choose Try the timing to rehearse your current cat.
+In campaign play, the aim dots, red prompt and target ring appear only on the first launch of a new cat in each save slot. You can cast at any time in flight while the ability is available. Practice has independent aim settings. Options → How to play → Tutorial replays the opening guidance. Heroes → Replay restarts the automatic shot. Replay lesson waits for each tap. Switching heroes resets the demonstration only. In a level, open Pause → Squad & timing and choose Try the timing to rehearse your current cat.
 
 ## Moon road armor
 
-Clear every guard in each wave. An attack can upgrade an earlier glancing hit on the same throw. Repeated debris, fire and ricochets cannot stack beyond that strongest hit. Debris takes one quarter of an armored guard’s full health per launch. A medium guard lights one eye after debris damage. Large and elite guards have two lit eyes. A helmet breaks at half health. Exposed, wounded ground guards can fire back.
+Clear every guard in each wave. An attack can upgrade an earlier glancing hit on the same throw. Repeated debris, fire and ricochets cannot stack beyond that strongest hit. Debris takes one quarter of an armored guard’s full health per launch. A medium guard lights one eye after debris damage. Large and elite guards have two lit eyes. A helmet breaks at half health. Wounded guards can fire back from any floor after a 22-tick alert. A raised shield can intercept one piece of rubble. A direct hit or an ultimate staggers the guard. A new throw resets a wounded guard’s windup.
 
 | Guard | Normal hits | Ultimate route | Score |
 |---|---:|---|---:|

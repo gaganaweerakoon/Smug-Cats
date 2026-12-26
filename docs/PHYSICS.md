@@ -2,7 +2,7 @@
 
 ## Armor rules
 
-The active campaign uses src/keeps.js. Ground posts stay fixed until destroyed. Upper posts weld to a supporting deck. Each beam pivots at its two supporting joints. Removing either body removes its joints. Barrels use an 89-pixel blast with distance and mass falloff. Glass does not broadcast shatter damage to other panes on this road. The 28-tick rest check also considers moving guards. Frost and summon guards fire at the approaching hero. See CONTROLS.md for tier caps. Classic-specific examples below use the earlier rules.
+The active campaign uses src/keeps.js. Ground posts stay fixed until destroyed. Upper posts weld to a supporting deck. Each beam pivots at its two supporting joints. Removing either body removes its joints. Barrels use an 89-pixel blast with distance and mass falloff. Glass does not broadcast shatter damage to other panes on this road. The 28-tick rest check also considers moving guards. Frost and summon guards fire at the approaching hero. Wounded guards interrupt their current action on a stronger hit. A new launch gives a surviving guard a fresh telegraph. The renderer reads the same volley angles as the firing logic. Chapter 6 flesh panels recover near a surviving crystal, but armor health never regenerates. See CONTROLS.md for tier caps. Classic-specific examples below use the earlier rules.
 
 ## Runtime
 

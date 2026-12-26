@@ -73,3 +73,19 @@ CHROMIUM_PATH=/usr/bin/chromium node tests/sound-check.cjs dist/site/index.html 
 ~~~
 
 Use an installed Chromium with tab support for the last command. Tests of split files intercept requests and read the local files. village.cjs writes JPEG captures under dist/village. The fortress and score sweeps complement the browser journey. See TEST_REPORT.md for limits.
+
+## Phase 3 release checks
+
+Use the Chromium path above for standalone file checks. The installed system Chromium in this environment blocks file URLs. Use it for the intercepted HTTPS audio test and real tab switching.
+
+~~~sh
+node tests/landscape.cjs dist/phone-captures
+node tests/pwa.cjs
+node tests/material-feedback.cjs dist/materials.png
+CHROMIUM_PATH=/usr/bin/chromium node tests/listen.cjs dist/effects.wav > dist/effects.json
+node tests/mobile-benchmark.cjs /absolute/path/to/baseline/Smug-Cats.html dist/Smug-Cats.html
+~~~
+
+The PWA test uses a temporary loopback fixture. The benchmark alternates the provided standalone files across five fresh browser contexts each. npm test now includes guard-response and keep-loads. The build minifies JS while retaining shared names and license comments. The three font binaries are already tracked. No font packages are needed. A build fails on unexpected files in dist/site to keep old payloads out of the worker and distribution. Use a fresh build directory if that check fires.
+
+Keep source assets, license files, QA data and the original history. Exclude the historical recovery ZIP, node_modules and generated output from a fresh source export. The full-history bundle still carries the historical archive.

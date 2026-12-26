@@ -18,4 +18,6 @@ Portal pairs use {mat:'portal', r:30,x,y} in insertion order. AI bomb detonates 
 
 Load levels, hunt-ratings, hunts, keeps and sim in build.cjs order. `hunts` has 78 A records. Enemies use `tier` 1–4, `reward` 400/800/1200/2000, `hp` 100, a supplied portrait index and optional helmet. Block pins are zero-based indices in the same phase. Post feet use welds and lintels pivot on supporting posts. Hardened ice uses glacier and reinforced steel uses steel.
 
+The armor road uses `sim.volley(guard)` to describe the upcoming bolt spread in radians. `sim.settleDebris()` advances rigid bodies only after victory in an isolated lesson. It never awards points, applies new hits or advances a campaign.
+
 A wound event carries object, tier, r, kind, hurt, hp and armorBreak. An enemy break carries tier, r and boss. A points event carries the defeated object's ID and payout. No structure or wave points are added in armor levels. Victory grants 1,500 per unused head. The three thresholds are in level.medals.
