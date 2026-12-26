@@ -30,7 +30,7 @@ On a normal connection the game tries to fetch **all** compressed media during t
 
 On browsers reporting Data Saver, slow 2G or 2G, the title requests 138,904 more bytes than GitHub main and 89.8% fewer bytes than the previously deployed monolithic Site. An ordinary full preload can transfer 7,754,356 bytes in 53 requests before HTTP compression. This front-loads most of the installation. It reduces later waits at the cost of higher initial data usage. The single-file edition already embeds all game assets. Neither edition shows the full opening again during regular navigation. If combatants or workshop portraits are still loading after 450 ms, the small status message includes a tip.
 
-Sizes count file contents before HTTP compression. The portable and web editions are separate alternatives. Cache measurements sum the actual response bodies read back from Cache Storage in a Chromium loopback fixture. The worker itself, HTTP cache, browser metadata, local saves and operating system allocations are outside that measurement. No native app or device disk usage was measured.
+Sizes count file contents before HTTP compression. The portable and web editions are separate alternatives. Cache measurements sum the actual response bodies read back from Cache Storage in a Chromium loopback fixture. The worker itself, HTTP cache, browser metadata, local saves and operating system allocations are outside that measurement. The later signed Android 1.0 APK is 7,742,042 bytes. There was no baseline APK. Installed device disk usage was not measured.
 
 A 70% reduction would leave 2,566,649 bytes for the whole web build. The soundtrack alone exceeds that budget. Four distinct 112 kb/s stereo MP3s already use perceptual compression. A second lossy encode risks audible artifacts, stereo changes or loop gaps. The four MP3s and three fonts pass byte equality checks. Synthesized effects add no sample downloads.
 
@@ -48,6 +48,10 @@ A 70% reduction would leave 2,566,649 bytes for the whole web build. The soundtr
 ## Sound design
 
 The old vocal calls are replaced by 13 short synthesized motifs tied to abilities. Water Arc uses rising droplets, Thunder Dash a descending electric crack, Beast Spiral paired blade strikes and Mountain Breaker low stone impacts. Selection previews two notes. The first eligible heavy collision reverses the motif. Defeat, unlock and loss have separate non-vocal cues. The music, volume controls, ability cues and material responses retain their roles.
+
+## Browser timing recorded before Android packaging
+
+The [hosted measurements](evidence/mobile-hosted-benchmark.json) used five fresh contexts per build in Chromium 158 at 844 × 390 with touch emulation. Local request interception excluded public network latency. Median time to the menu rose from 656 ms to 3,750 ms with the requested opening, new artwork and media preload. Median time from navigation to the first arena including two automated taps rose from 4,332 to 6,836 ms. The final To sling tap to ready controls took 94 ms before and 73 ms after. Hosted menu times varied significantly on the shared host, from 0.25–1.45 seconds before and 3.27–14.62 seconds after. Three of five new runs requested all 53 files. These are browser measurements only. The additional standalone frame benchmark was not completed.
 
 ## Verification
 

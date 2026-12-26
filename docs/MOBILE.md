@@ -10,7 +10,11 @@ A fresh visit shows a roughly three-second opening with a progress bar and gamep
 
 The single HTML file embeds the assets and has no worker dependency. File URLs, the old Site, this Site, installed apps and WebViews may have separate storage. **Export each slot on the old origin first.** On the new origin, choose an empty slot and import its JSON. A confirmed import replaces the selected slot. Portrait workshop images are device-local and separate from save files.
 
-## Capacitor integration plan
+## Android app
+
+[Download the APK and read the build notes](../android/README.md). This edition uses a native Android WebView and the packaged game files. It does not require Capacitor. The browser and the APK store their saves separately.
+
+## Earlier Capacitor integration plan
 
 1. Build from the repository root with Node 24, npm 11, `npm ci` and `npm run build`. Keep the entire `dist/site` folder together. The web build has no network dependency for packaged assets.
 2. In a packaging branch or disposable checkout, copy `mobile/capacitor.config.example.json` to `capacitor.config.json` at the repository root. Replace the placeholder identifier with the owner's registered application ID before generating platforms. Choose a compatible, pinned Capacitor release for core, CLI and both platforms. Keep native SDKs out of the web build.
@@ -18,4 +22,4 @@ The single HTML file embeds the assets and has no worker dependency. File URLs, 
 4. When adding the App plugin, route Back to `backInGame()` while away from Home. At Home allow normal platform exit. Use one Back route per event. Avoid calling the native hook and WebView history simultaneously. For a native build hide the optional web download control and skip browser history guards when the native bridge handles them. On suspension call `suspendGame()`. Keep the manual Resume action. Check interruption recovery and replay the first user gesture after audio focus changes.
 5. Preserve the profile keys and WebView origin between versions. Test export, cold start, site-data eviction, restore and upgrades in the release build. Add native haptics behind the existing opt-in only where browser vibration is unavailable. Treat cancellation, device lock, focus loss and rotation as separate tests.
 
-No native SDK, signed binary, provisioning profile or certificate is included. Installation prompts, physical haptics, device memory pressure, phone speakers, iOS Safari, Android WebView, Windows and storefront readiness remain unverified.
+The earlier Capacitor plan does not supply a native SDK or iOS provisioning profile. Installation prompts, physical haptics, device memory pressure, phone speakers, iOS Safari, Android WebView, Windows and storefront readiness remain unverified.

@@ -1,0 +1,9 @@
+<resources>
+    <item name="ic_launcher" type="mipmap">@drawable/ic_launcher</item>
+    <style name="SmugCats" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#071322</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">#ffd475</item>
+    </style>
+</resources>

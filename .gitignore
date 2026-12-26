@@ -4,3 +4,7 @@ dist/
 .env
 .env.*
 .DS_Store
+*.jks
+*.keystore
+*.p12
+*.apk.idsig

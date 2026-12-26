@@ -4,6 +4,8 @@ Continue from GitHub main. This build starts at 3436d89 and keeps its Planck cod
 
 Read the [mobile report](docs/MOBILE_SIZE.md) and [build guide](docs/BUILD.md). The three PNGs in assets/heroes are the full-resolution source sheets. The corrected Inosuke and both animated blades come exclusively from inosuke.png. The game now uses src/hero-art.js. Keep the legacy painter and original photos for comparison and tests. Production art is derived by tools/production-art.cjs, tools/hero-crops.cjs and tools/hero-art.cjs. Do not replace originals with the encodes. The four MP3s are unchanged. The launch, selection and impact effects now use elemental sound motifs in src/audio.js. Tests retain the historical filename tests/meows.cjs. The opening in src/loading.js uses the title assets, a three-second reading interval and low-priority media fetches with a Data Saver fallback. Test both paths when changing startup. Retest the mix and installation on real phones.
 
+The [Android APK](android/README.md) is committed under android alongside the native wrapper and adaptive launcher artwork. Rebuild it separately after future game changes. Keep the signing key private. Android installation and gameplay remain unverified for version 1.0.
+
 ## Previous Phase 3 handoff
 
 

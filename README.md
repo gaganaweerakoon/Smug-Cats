@@ -6,6 +6,12 @@ The dawn bell is missing. The village has missed breakfast. Launch a squad of sm
 
 [Play on ChatGPT Sites](https://smug-cats-thirteen-moons.bountifulchant16.chatgpt.site) · Access follows the existing Site sharing settings. Use the slot menu to export before switching sites.
 
+## Android
+
+[Download the signed APK](https://github.com/gaganaweerakoon/Smug-Cats/raw/refs/heads/main/android/Smug-Cats.apk) · [Android setup and build](android/README.md)
+
+The APK includes the full offline game. Export your browser save from the paw menu and import it into an empty Android slot to carry over progress.
+
 ## Play offline
 
 Open **Smug-Cats.html** from the playable download in a modern Chromium browser. No installer, account or network connection is required. The game requires a landscape window. Turn your phone sideways or widen the window to play. A browser that displays HTML as text needs to open it as a web page.
