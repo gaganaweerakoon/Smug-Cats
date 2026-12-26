@@ -48,7 +48,7 @@ for(const l of hunts.slice(0,6)){
     }
     if(e.type==='wound'){
      hits.add(e.kind)
-     if(l.stage>2&&before.get(e.object)===100)assert(e.hp>0,'one-shot on '+l.id)
+     if(l.phases[0].objects[e.object-1].tier>2&&before.get(e.object)===100)assert(e.hp>0,'one-shot on '+l.id)
      if(l.stage===2&&e.kind==='debris'&&before.get(e.object)===100){
       assert.equal(e.hp,75)
       assert(s.items.find(o=>o.id===e.object).blueEye)
@@ -58,7 +58,7 @@ for(const l of hunts.slice(0,6)){
   }
  }
  assert.equal(s.status,'won')
- assert.equal(score+1000+s.squad.length*l.spare,s.score)
+ assert.equal(score+s.squad.length*l.spare,s.score)
 }
 assert.deepEqual([...hits].sort(),['debris','direct','ultimate'])
 console.log('Armor tiers, turn caps, eye activation, hit awards and spare bonuses passed')

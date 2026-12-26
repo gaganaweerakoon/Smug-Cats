@@ -8,18 +8,29 @@ const push=(o,x,y)=>{ if(o.body.isDynamic())vel(o,o.vx+x,o.vy+y) };
 const weak=['bamboo','wood','paper','glass','ice','barrel','clay'];
 const fuel=['bamboo','wood','paper','flesh','reinforced','barrel'];
 const magic=['seal','crystal','flesh','mirror'];
-const metal=['iron','crystal','seal','mirror'];
+const metal=['steel','iron','crystal','seal','mirror'];
 // density, friction, restitution, durability
 const mats={
   wood:[.75,.56,.11,53], bamboo:[.36,.48,.17,32], reinforced:[1.3,.62,.05,96],
   paper:[.16,.32,.01,11], clay:[1.35,.65,.08,45], glass:[.96,.34,.13,23],
   ice:[1,.04,.12,29], stone:[2.7,.72,.05,140], iron:[4,.4,.1,220],
-  glacier:[2.1,.79,.03,245], granite:[3.6,.91,.02,385],
+  glacier:[2.1,.79,.03,245], granite:[3.6,.91,.02,385], steel:[4.7,.84,.02,475],
   crystal:[1.5,.52,.15,62], barrel:[.68,.53,.11,26], flesh:[1.2,.77,.3,75],
   mirror:[2,.2,1,120], seal:[1,.57,.09,54], ground:[1,.78,.09,Infinity],
   enemy:[1.45,.7,.14,55],hero:[2.1,.41,.2,Infinity],
   needle:[.45,.1,0,1], charge:[1,.6,.05,1],shot:[.5,.2,.05,1],portal:[0,0,0,Infinity]
 };
+// Armor campaign only. Multipliers follow the ability, including secondary
+// projectiles. Light weapons lose effectiveness against dense footings.
+const resistance={bamboo:.86,glass:1,wood:.54,reinforced:.35,ice:.78,glacier:.18,stone:.28,granite:.10,iron:.20,steel:.08,barrel:.63};
+const specialty=[
+  {bamboo:2,wood:1.7,ice:2,stone:.58}, {glacier:1.7,ice:2,iron:.55},
+  {iron:1.65,steel:1.35,granite:.6}, {wood:2,reinforced:2.2,steel:.42},
+  {glass:3,ice:2,stone:.6}, {glass:2,iron:.2}, {wood:2,reinforced:2,glacier:1.45},
+  {stone:1.8,granite:1.7,steel:1.5}, {reinforced:1.7,wood:2},
+  {glass:2,ice:2}, {stone:2,granite:1.65,steel:.65}, {glass:2,wood:1.8},
+  {reinforced:1.7,iron:1.35}
+];
 const densities=[2.15,1.92,1.73,2.4,2.55,1.65,2.25,2.05,1.86,1.88,3.2,2,2.24];
 function velocity(angle,power){
   const rad=clamp(angle,-55,89)*Math.PI/180, speed=clamp(power,0,1)*1000;
@@ -48,8 +59,6 @@ globalThis.Sim=class Sim{
   load(){
     const phase=this.level.phases[this.phase-1];
     this.status='ready'; this.tick=0; this.clock=0; this.linkedTimer=0; this.hero=null;
-    this.swarm=(phase.swarm||[]).map(o=>({...o,sx:o.x,sy:o.y}));
-    this.need=phase.quota||0;
     this.items=[]; this.contacts=[]; this.linked=!!phase.linked; this.revive=[];
     const world=this.world=new P.World(vec(0,680));
     const base=this.base=world.createBody();
@@ -62,7 +71,10 @@ globalThis.Sim=class Sim{
     for(const o of this.items)for(const k of o.pins||[]){
       const support=this.items[k];
       const x=o.w>o.h?support.x:o.x;
-      world.createJoint(new P.RevoluteJoint({},support.body,o.body,vec(x,o.y+o.h/2)));
+      // Mortise the feet into the deck, but allow the lintel to tip when
+      // either post is cut. No joint crosses an expansion gap between bays.
+      const Joint=o.w>o.h?P.RevoluteJoint:P.WeldJoint;
+      world.createJoint(new Joint({},support.body,o.body,vec(x,o.y+o.h/2)));
     }
     this.portals=this.items.filter(o=>o.mat==='portal');
     world.on('pre-solve',c=>this.before(c));
@@ -75,12 +87,12 @@ globalThis.Sim=class Sim{
     const r=data.r||(en?(boss?32:22):0), w=data.w||2*r,h=data.h||2*r;
     const [density,friction,restitution,life]=mats[mat];
     const type=data.motor||data.move?'kinematic':data.static||mat==='ground'||mat==='portal'?'static':'dynamic';
-    const b=this.world.createBody({type,position:vec(x,y),angle:data.angle||0,angularVelocity:data.motor||0,bullet:!!data.shot,angularDamping:.12});
+    const b=this.world.createBody({type,position:vec(x,y),angle:data.angle||0,angularVelocity:data.motor||0,bullet:!!data.shot,angularDamping:this.level.armor&&!data.shot?1.25:.12});
     const hp=data.invincible?Infinity:data.hp||(boss?91:life);
     const o={...data,id:++this.serial,kind:en?(boss?'boss':'enemy'):data.shot?mat:'block',
       x,y,w,h,r,vx:0,vy:0,spawnX:x,spawnY:y,angle:data.angle||0,body:b,hp,maxHp:hp,
       state:'idle',timer:0,burn:0,poison:0,cd:0,shield:false};
-    if(o.tier){b.setAngularDamping(4);b.setLinearDamping(.9)}
+    if(o.tier){b.setAngularDamping(4);b.setLinearDamping(1.35)}
     b.setUserData(o);
     b.createFixture(r?P.Circle(r/S):P.Box(w/(S*2),h/(S*2)),{
       density:mat==='hero'?densities[index]:density,friction,restitution:mat==='hero'&&index===3?.46:restitution,
@@ -113,7 +125,7 @@ globalThis.Sim=class Sim{
   launch(index,a,p){
     const slot=this.squad.indexOf(index);
     if(this.status!=='ready'||slot<0||this.level.fixed&&slot!==0||!Number.isFinite(a)||!Number.isFinite(p)||p<=0)return false;
-    this.turn++;this.rest=0;this.squad.splice(slot,1); this.status='flight'; this.tick=0; this.quiet=0;
+    this.caster=index;this.turn++;this.rest=0;this.squad.splice(slot,1); this.status='flight'; this.tick=0; this.quiet=0;
     const [x,y]=this.sling;
     const hero=this.hero=this.add({mat:'hero',shot:true,x,y,r:22,index,active:0,uses:index===12?3:1,radiusFX:0});
     vel(hero,...velocity(a,p)); this.emit('launch',hero); return true;
@@ -130,7 +142,7 @@ globalThis.Sim=class Sim{
     }
     if(a.mat==='needle'||b.mat==='needle'){
       const needle=a.mat==='needle'?a:b,object=a===needle?b:a;
-      if(!['enemy','stone','iron','ground','granite','glacier'].includes(object.mat)){ c.setEnabled(false);return; }
+      if(!['enemy','stone','iron','ground','granite','glacier','steel'].includes(object.mat)){ c.setEnabled(false);return; }
     }
     if(!a.shot&&!b.shot&&Math.abs(a.vx-b.vx)+Math.abs(a.vy-b.vy)<55)return;
     const m=c.getWorldManifold(null);if(!m||!m.points[0])return;
@@ -155,7 +167,9 @@ globalThis.Sim=class Sim{
     o.hp-=extra;o.taken+=extra;o.flash=24;
     if(t===2&&kind==='debris')o.blueEye=true;
     o.state='stagger';o.timer=30;
-    this.emit('wound',o,{object:o.id,hurt:extra,kind,hp:o.hp});
+    const armorBreak=!!o.helmet&&o.hp<=50&&o.hp+extra>50;
+    if(armorBreak)o.helmet=false;
+    this.emit('wound',o,{object:o.id,hurt:extra,kind,hp:o.hp,armorBreak,tier:t,r:o.r});
   }
   damage(o,n,kind='debris'){
     if(o.dead||o.hp<=0||o.maxHp===Infinity||n<=0)return;
@@ -163,8 +177,11 @@ globalThis.Sim=class Sim{
     if(o.shield&&!o.burn&&!o.poison)n*=.44;
     if(o.poison)n*=1.55;
     // Flying splinters lose energy against heavy masonry and packed ice.
-    if(kind==='debris'&&this.level.armor&&o.kind==='block')
-      n*=o.mat==='granite'?.12:o.mat==='glacier'?.24:o.mat==='iron'?.32:.69;
+    if(this.level.armor&&o.kind==='block'){
+      if(kind==='debris')n*=resistance[o.mat]??.5;
+      else if(kind==='direct')n*=o.static?.76:.88;
+      else if(kind==='ultimate')n*=specialty[this.caster]?.[o.mat]??1;
+    }
     o.hp-=n;
     if(o.ai&&n>17&&!o.shield){o.state='stagger';o.timer=30;}
   }
@@ -199,6 +216,7 @@ globalThis.Sim=class Sim{
       if(b.rope&&speed>180)this.cut(b);
     }
     if(b.mat==='ground'&&!b.kind){if(hit&&power>18)this.emit('impact',a,{mat:'ground',power:Math.min(1,power/130)});return;}
+    if(b.tier&&!hit&&(speed<118||power<12))return;
     if(b.mat==='enemy'&&!hit)power*=1.32;
     this.damage(b,power,hit?(ultimate?'ultimate':'direct'):'debris');
     if(power>18&&(hit||!a.shot&&a.id<b.id))this.emit('impact',b,{power:Math.min(1,power/130),index:hit?a.index:undefined});
@@ -209,15 +227,16 @@ globalThis.Sim=class Sim{
       const k=clamp(1-gap(o,src)/radius,0,1);
       if(k<=0)continue;
       const [dx,dy]=along(o.x-src.x,o.y-src.y);
-      push(o,dx*k*power*4,(dy-.25)*k*power*4);
+      const kick=this.level.armor?Math.min(210,k*power*2.6)/Math.max(1,Math.sqrt(o.body.getMass())):k*power*4;
+      push(o,dx*kick,(dy-.25)*kick);
       this.damage(o,power*k,src.shot?'ultimate':'debris');
     }
   }
   arc(src,allow,power){
     let from=src;
     const seen=new Set([src]);
-    for(let step=0;step<(this.level.armor?3:5);step++){
-      const to=this.items.filter(o=>!seen.has(o)&&!o.dead&&o.hp>0&&(allow.includes(o.mat)||o.mat==='enemy')&&distance(o,from)<165).sort((a,b)=>distance(from,a)-distance(from,b))[0];
+    for(let step=0;step<(this.level.armor?(allow===magic?2:3):5);step++){
+      const to=this.items.filter(o=>!seen.has(o)&&!o.dead&&o.hp>0&&(allow.includes(o.mat)||o.mat==='enemy')&&distance(o,from)<(this.level.armor&&allow===magic?117:165)).sort((a,b)=>distance(from,a)-distance(from,b))[0];
       if(!to)break;
       this.emit('chain',from,{tx:to.x,ty:to.y});seen.add(to);
       if(allow===magic)to.burn=84;
@@ -225,9 +244,10 @@ globalThis.Sim=class Sim{
     }
   }
   wave(h){
-    this.emit('pulse',h,{radius:285});
-    for(const o of this.items)if(!o.shot&&Math.abs(o.x-h.x)<285&&o.y>=h.y-100){
-      push(o,Math.sign(o.x-h.x)*240,-320);this.damage(o,['stone','iron','glacier','granite'].includes(o.mat)?245:67,'ultimate');
+    const reach=this.level.armor?172:285;this.emit('pulse',h,{radius:reach});
+    for(const o of this.items)if(!o.shot&&Math.abs(o.x-h.x)<reach&&o.y>=h.y-100){
+      const scale=this.level.armor?.48:1;
+      push(o,Math.sign(o.x-h.x)*240*scale,-320*scale);this.damage(o,['stone','iron','glacier','granite','steel'].includes(o.mat)?245:67,'ultimate');
     }
   }
   solid(h){
@@ -261,9 +281,9 @@ globalThis.Sim=class Sim{
     };
     switch(h.index){
       case 0:h.active=20; h.radiusFX=58;break;
-      case 1:h.active=40; h.radiusFX=this.level.armor?103:132; this.arc(h,magic,94);break;
+      case 1:h.active=40; h.radiusFX=this.level.armor?88:132; this.arc(h,magic,94);break;
       case 2:h.active=14;vel(h,dx*1820,dy*1820);break;
-      case 3:h.active=52;h.radiusFX=84;break;
+      case 3:h.active=this.level.armor?34:52;h.radiusFX=this.level.armor?74:84;break;
       case 4:h.active=36;h.radiusFX=182;vel(h,h.vx*.47,h.vy*.47);break;
       case 5:h.active=15; for(let i=-3;i<=3;i++)shoot('needle',i,3,1450,.065);break;
       case 6:h.active=34;h.radiusFX=88;vel(h,dx*1310,dy*1310);break;
@@ -272,13 +292,13 @@ globalThis.Sim=class Sim{
         const aim=Number.isFinite(x)&&Number.isFinite(y)?{x,y}:{x:h.x+dx*210,y:h.y+dy*210};
         const t=this.items.filter(o=>!o.shot&&o.mat!=='portal'&&distance(h,o)<410).sort((a,b)=>distance(a,aim)-distance(b,aim))[0];
         if(!t){h.uses++;this.events.pop();return false;}
-        h.link=t;h.active=43;if(t.tier)this.damage(t,1,'ultimate');
+        h.link=t;h.active=43;if(t.tier)this.damage(t,1,'ultimate');else if(this.level.armor)this.damage(t,46,'ultimate');
         h.joint=this.world.createJoint(new P.DistanceJoint({length:1.4,frequencyHz:2.6,dampingRatio:.47},h.body,t.body,h.body.getPosition(),t.body.getPosition()));
         break;
       }
       case 9:h.active=29;h.uses=1;h.ghost=true;h.safe=[h.x,h.y];break;
       case 10:h.active=100;h.body.getFixtureList().setDensity(9);h.body.resetMassData();vel(h,h.vx*.17,1350);break;
-      case 11:h.active=47;h.radiusFX=210;break;
+      case 11:h.active=47;h.radiusFX=this.level.armor?152:210;break;
       case 12:h.active=12;h.cd=4;vel(h,dx*1010,dy*1010);break;
     }
     return true;
@@ -307,7 +327,7 @@ globalThis.Sim=class Sim{
       switch(i){
         case 0:
           o.burn=0;
-          if(weak.includes(o.mat))this.damage(o,14);
+          if(weak.includes(o.mat))this.damage(o,14,'ultimate');
           if(o.mat!=='enemy')push(o,h.dx*25,h.dy*25);
           break;
         case 1:
@@ -317,16 +337,16 @@ globalThis.Sim=class Sim{
           }break;
         case 3:
           if(o.rope)this.cut(o);
-          if(weak.includes(o.mat)||o.mat==='reinforced')this.damage(o,65);
+          if(weak.includes(o.mat)||o.mat==='reinforced')this.damage(o,65,'ultimate');
           else if(o.mat==='enemy')this.damage(o,12);break;
         case 4:
-          if(end)push(o,h.dx*480,h.dy*480);
+          if(end){push(o,h.dx*480,h.dy*480);if(this.level.armor)this.damage(o,18,'ultimate')}
           else push(o,-.32*o.vx,-.32*o.vy);
           break;
         case 6:if(o.mat==='glacier')this.damage(o,39,'ultimate');else if(fuel.includes(o.mat)||o.mat==='ice'){o.burn=90;this.damage(o,14);}break;
         case 11:{
           const m=Math.max(1,o.body.getMass());
-          if(end){push(o,dx*8/m,dy*8/m);this.damage(o,57/m);}
+          if(end){push(o,dx*8/m,dy*8/m);this.damage(o,57/m,this.level.armor?'ultimate':'debris');}
           else push(o,(-dx*.57-dy*.23)/m,(-dy*.57+dx*.23-25)/m);
           break;
         }
@@ -358,13 +378,16 @@ globalThis.Sim=class Sim{
             for(const a of this.items)if(a.kind==='block'&&distance(a,o)<220&&a.body.isDynamic())a.body.setAngularVelocity(a.x<o.x?-1.4:1.4);
             break;
           case 'frost':case 'summon':
-            if(!o.spawned){
+            if(!o.spawned&&!o.tier){
               this.add({x:o.x-82,y:o.y-22,w:18,h:86,mat:ai==='frost'?'ice':'crystal',static:true,life:96});
               o.spawned=true;
             }break;
           case 'poison':this.bolt(o,h);break;
           case 'fear':this.emit('pulse',o,{radius:360});if(d<360)push(h,-72,-39);break;
         }
+        // An exposed survivor can still disrupt the next throw. Reuse the
+        // alert window and projectile so the player has a chance to respond.
+        if(o.tier&&ai!=='poison'&&(o.y>550&&o.hp<o.maxHp||ai==='summon'||ai==='frost'))this.bolt(o,h);
         if(o.boss)this.bossAction(o,h);
       }else if(o.state==='active'){
         o.shield=false;
@@ -455,7 +478,7 @@ globalThis.Sim=class Sim{
     if(o.mat==='enemy'&&o.hp>0)this.brain(o,h);
     if(o.mat==='charge'){
       if(o.stuck&&!o.stuck.dead)o.body.setPosition(o.stuck.body.getWorldPoint(o.offset));
-      if(!--o.fuse){this.blast(o,152,112);o.hp=0;}
+      if(!--o.fuse){this.blast(o,this.level.armor?110:152,112);o.hp=0;}
     }
     if(o.rope){
       // Torsion of the bridle keeps a balanced suspended deck from capsizing
@@ -486,12 +509,12 @@ globalThis.Sim=class Sim{
     this.world.destroyBody(o.body);
     if(o===this.hero)this.hero=null;
     if(!broken||o.shot)return;
-    this.emit('break',o);
+    this.emit('break',o,{tier:o.tier,boss:o.boss,r:o.r});
     if(o.mat==='enemy')this.award(o,o.reward||(o.boss?1000:600));
     else if(!this.level.armor)this.score+=100;
-    if(o.mat==='barrel'&&this.level.armor)this.blast(o,99,93);
+    if(o.mat==='barrel'&&this.level.armor)this.blast(o,89,84);
     else if(o.mat==='barrel'||o.ai==='bomb')this.blast(o,166,145);
-    if(o.mat==='glass')for(const b of this.items)if(b.mat==='glass'&&gap(b,o)<58)this.damage(b,24);
+    if(o.mat==='glass'&&!this.level.armor)for(const b of this.items)if(b.mat==='glass'&&gap(b,o)<58)this.damage(b,24);
     if(o.mat==='crystal')for(const b of this.items)if(b.shield)b.shield=false;
     if(o.protect)this.finish(false,'The protected relic broke');
     if(this.linked&&o.target){
@@ -502,20 +525,6 @@ globalThis.Sim=class Sim{
   finish(win,reason=''){
     this.status=win?'won':'lost';this.reason=reason;
     this.emit(this.status,{x:640,y:315});
-  }
-  sweep(){
-    if(!this.swarm.length)return;
-    const h=this.hero;
-    const shots=this.items.filter(o=>o.mat==='needle'||o.mat==='charge');
-    this.swarm=this.swarm.filter(o=>{
-      const t=this.clock/24+o.sx;
-      o.x=o.sx+12*Math.sin(t);o.y=o.sy+19*Math.sin(t*1.5);
-      const reach=h?.active?[58,132,54,84,100,22,88,22,50,22,65,136,42][h.index]:22;
-      if((!h||h.ghost||distance(o,h)>reach+19)&&!shots.some(b=>distance(o,b)<b.r+19))return true;
-      const points=o.type===3?400:200;
-      this.score+=points;this.need=Math.max(0,this.need-1);
-      this.emit('imp',o,{points});return false;
-    });
   }
   step(){
     if(this.status!=='flight')return;
@@ -534,14 +543,13 @@ globalThis.Sim=class Sim{
       if(Math.abs(o.vx)>310||o.vy< -460)vel(o,clamp(o.vx,-310,310),Math.max(-460,o.vy));
       if(o.y<115){o.body.setPosition(vec(o.x,115));vel(o,o.vx,Math.abs(o.vy)*.24);sync(o)}
     }
-    this.sweep();
     for(const [a,b,s,j] of this.contacts){this.collide(a,b,s,j);this.collide(b,a,s,j);}
     this.contacts.length=0;
     for(const o of this.items)if(o.hp<=0||o.x>1390||o.x< -110||o.y>735||o.y< -780)this.remove(o,true);
     this.items=this.items.filter(o=>!o.dead);
     if(this.status==='lost')return;
-    if(!this.need&&!this.items.some(o=>o.target)){
-      this.score+=1000;
+    if(!this.items.some(o=>o.target)){
+      if(!this.level.armor)this.score+=1000;
       if(this.phase===this.level.phases.length){this.score+=(this.level.spare||1000)*this.squad.length;this.finish(true);return;}
       if(!this.squad.length){this.finish(false,'No heads left for the next phase');return;}
       this.phase++;this.load();this.emit('phase',{x:640,y:320});return;
@@ -552,7 +560,7 @@ globalThis.Sim=class Sim{
     }
     const moving=this.items.some(o=>o.mat==='charge'||o.mat==='needle'||o.body.isDynamic()&&Math.hypot(o.vx,o.vy)>48);
     if(moving)this.quiet=0;else this.quiet++;
-    if(this.level.armor&&(!this.hero||Math.hypot(this.hero.vx,this.hero.vy)<60)&&!this.items.some(o=>['charge','needle'].includes(o.mat)||o.kind==='block'&&o.body.isDynamic()&&Math.hypot(o.vx,o.vy)>55))this.rest=(this.rest||0)+1;else this.rest=0;
+    if(this.level.armor&&!this.items.some(o=>o.tier&&Math.hypot(o.vx,o.vy)>45)&&(!this.hero||Math.hypot(this.hero.vx,this.hero.vy)<60)&&!this.items.some(o=>['charge','needle'].includes(o.mat)||o.kind==='block'&&o.body.isDynamic()&&Math.hypot(o.vx,o.vy)>55))this.rest=(this.rest||0)+1;else this.rest=0;
     if(this.tick>=224||this.quiet>=22||this.rest>=28){
       for(const o of this.items)if(o.shot)this.remove(o,false);
       this.items=this.items.filter(o=>!o.dead);

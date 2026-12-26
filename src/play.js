@@ -124,7 +124,7 @@ function simulation(dt){
   for(const e of s.events.splice(0)){
    G.arena.event(e);sound.effect(e)
    if(e.type==='break'){G.breaking++;G.focusX=e.x;G.focusY=e.y}
-   if(e.type==='impact'&&e.power>.7||e.type==='blast'){G.shake=e.type==='blast'?6:3;G.freeze=pref.motion?.038:0}
+   if(e.type==='impact'&&e.power>.7||e.type==='blast'){G.shake=e.type==='blast'?6:3;G.freeze=s.level.armor?0:pref.motion?.038:0}
    if(e.type==='phase')toast('Phase '+s.phase+'  ·  '+s.level.phases[s.phase-1].objective,2100)
   }
  }

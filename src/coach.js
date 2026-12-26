@@ -41,7 +41,7 @@ function castCue(s){
  const dist=o=>Math.hypot(o.x-h.x,o.y-h.y)
  const front=o=>o.x>h.x-55&&o.x<1300&&!o.protect&&!o.shot
  const nearest=arr=>arr.filter(front).sort((a,b)=>dist(a)-dist(b))[0]
- const mark=nearest(s.items.filter(o=>o.target))||nearest(s.swarm)
+ const mark=nearest(s.items.filter(o=>o.target))
  const cover=nearest(s.items.filter(o=>o.kind==='block'&&o.mat!=='portal'))
  const target=i===8?cover:mark||cover
  const d=target?dist(target):Infinity
@@ -59,7 +59,7 @@ function castCue(s){
 function reserves(s,t){
  const queue=[...s.squad]
  if(s.status==='ready')queue.splice(queue.indexOf(G.selected),1)
- return queue.map((i,j)=>{
+ return queue.slice(0,4).map((i,j)=>{
   const floor=598-58*Math.floor(j/2)
   const hop=pref.motion?Math.max(0,Math.sin(4.7*t-j*1.36)):0
   return {i,x:117-68*(j%2),floor,r:24,y:floor-26-(pref.motion?hop*16:0),tilt:.09*hop}

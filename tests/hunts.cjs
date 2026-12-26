@@ -6,14 +6,24 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
 const file=process.env.RUNS||__dirname+'/../docs/hunts.json'
 const runs=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{}
 function search(l,seed,count){
- let s=new Sim(l),moves=[]
+ let s=new Sim(l),moves=[],wave
  const rng=()=>((seed=seed*16807%2147483647)/2147483647)
  while(s.status==='ready'){
   let best=-Infinity,winner,input
   const marks=s.items.filter(o=>o.target)
   for(let i=0;i<count;i++){
-   const a=replay(l,moves),pick=list=>list[Math.floor(list.length*rng())]
-   const hero=i===0&&s.squad.includes(1)?1:i===1&&s.squad.includes(3)?3:i===2?s.squad[0]:pick(s.squad),target=marks.length?(i<2?marks[0]:pick(marks)):pick(s.swarm)
+   const a=new Sim(l)
+   // Start the current wave with the same queued heads and tick counters.
+   // Completed waves have no surviving bodies or contacts. Always verify
+   // the chosen inputs with a full unbroken replay before storing a record.
+   if(wave){
+    Object.assign(a,wave)
+    a.squad=[...wave.squad]
+    a.load()
+   }
+   for(let j=wave?.turn||0;j<moves.length;j++)play(a,moves[j])
+   const pick=list=>list[Math.floor(list.length*rng())]
+   const hero=!moves.length&&i===0?s.squad[0]:i===0&&s.squad.includes(1)?1:i===1&&s.squad.includes(3)?3:i===2?s.squad[0]:pick(s.squad),target=i<2?marks[0]:pick(marks)
    let x=target.x,y=target.y
    if(i>=4){x+=Math.round((rng()-.5)*52);y+=Math.round((rng()-.5)*78)}
    const power=i<4?1:Math.round(76+rng()*24)/100,u=power*1000,X=x-s.sling[0],Y=s.sling[1]-y+4
@@ -22,13 +32,21 @@ function search(l,seed,count){
    const m={hero,angle:Math.round(a0*1800/Math.PI)/10,power,taps:i%7===6?[]:[[at,Math.round(x),Math.round(y)]]}
    play(a,m,true)
    const left=a.items.filter(o=>o.target)
-   const rating=(a.status==='won'?1e6:a.status==='lost'?-1e6:0)+100000*(a.phase-s.phase)-10000*left.length+a.score-left.reduce((v,o)=>v+o.hp*65,0)-a.need*600
+   const rating=(a.status==='won'?1e6:a.status==='lost'?-1e6:0)+100000*(a.phase-s.phase)-10000*left.length+a.score-left.reduce((v,o)=>v+o.hp*65,0)
    if(rating>best){best=rating;winner=a;input=m}
    if(a.status==='won'||a.phase>s.phase||marks.length-left.length>1)break
   }
+  if(winner.phase>s.phase){
+   const {phase,squad,time,score,turn,serial,items}=winner
+   wave={phase,squad,time,score,turn,serial:serial-items.length}
+  }
   moves.push(input);s=winner
  }
- if(s.status==='won')return {moves,score:s.score,remaining:s.squad.length,ticks:s.time}
+ if(s.status==='won'){
+  const check=replay(l,moves)
+  assert.equal(check.status,'won')
+  return {moves,score:check.score,remaining:check.squad.length,ticks:check.time}
+ }
 }
 const [mode,start,end,attempts=1,samples=15]=process.argv.slice(2)
 const selected=hunts.slice(+start||0,+end||hunts.length)

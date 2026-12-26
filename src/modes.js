@@ -70,7 +70,7 @@ function playground(){
  screen('practice',wrap(cap('Unlimited retries · No scores saved')+'<h1>Practice yard</h1><div id="picon">'+heroIcon(hero,144)+'</div><div class="form">'+
  selectBox('Hero','pHero',heroes.map(([n],i)=>[n,i]).filter(([,i])=>unlocked(i)),hero)+
  selectBox('Structure','pShape',['Tower','Ropes','Dominoes','Guards'].map((s,i)=>[s,i]),preset)+
- selectBox('Material','pMat','wood bamboo reinforced paper clay glass ice stone iron crystal barrel flesh mirror seal'.split(' ').map(s=>[s,s]),mat)+
+ selectBox('Material','pMat','wood bamboo reinforced paper clay glass ice glacier stone granite iron steel crystal barrel flesh mirror seal'.split(' ').map(s=>[s,({glacier:'Hardened ice',reinforced:'Reinforced wood',steel:'Reinforced steel'})[s]||s]),mat)+
  selectBox('Dots','pAim',['Off','Short','Long'].map((s,i)=>[s,i]),aim)+'</div>'+
  '<p id="phint">'+heroes[hero][3]+'</p>'+row(button('Home','home'),button('Heroes','heroes'),button('Launch','yard','prime')),'large'))
 }
