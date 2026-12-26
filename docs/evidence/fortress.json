@@ -1,0 +1,2528 @@
+[
+ {
+  "id": "A01-01",
+  "phases": [
+   {
+    "drift": 0.6,
+    "guards": 3,
+    "frameRemainingPct": [
+     92,
+     75,
+     58,
+     58,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 4200,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   0,
+   1
+  ]
+ },
+ {
+  "id": "A01-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     87,
+     87,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6900,
+  "shots": 2,
+  "blasts": 0,
+  "casts": [
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A01-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     95,
+     86,
+     86,
+     86,
+     95,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 8100,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   1,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "A01-04",
+  "phases": [
+   {
+    "drift": 5.11,
+    "guards": 4,
+    "frameRemainingPct": [
+     92,
+     96,
+     92,
+     79,
+     88,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 4,
+  "blasts": 3,
+  "casts": [
+   3,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "id": "A01-05",
+  "phases": [
+   {
+    "drift": 4.53,
+    "guards": 6,
+    "frameRemainingPct": [
+     100,
+     97,
+     93,
+     93,
+     93,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 11200,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   0,
+   2,
+   1
+  ]
+ },
+ {
+  "id": "A01-06",
+  "phases": [
+   {
+    "drift": 3.25,
+    "guards": 8,
+    "frameRemainingPct": [
+     97,
+     100,
+     97,
+     92,
+     97,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 14000,
+  "shots": 5,
+  "blasts": 3,
+  "casts": [
+   3,
+   0,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A02-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     67,
+     80,
+     80,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A02-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     94,
+     94,
+     94,
+     94,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 2,
+  "casts": [
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A02-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     100,
+     95,
+     81,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7700,
+  "shots": 3,
+  "blasts": 0,
+  "casts": [
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A02-04",
+  "phases": [
+   {
+    "drift": 1.2,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     90,
+     90,
+     95,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7700,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   1,
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A02-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     96,
+     96,
+     92,
+     92,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 8100,
+  "shots": 2,
+  "blasts": 2,
+  "casts": [
+   3,
+   3
+  ]
+ },
+ {
+  "id": "A02-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     93,
+     93,
+     87,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     67,
+     93,
+     93,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     93,
+     93,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 17200,
+  "shots": 7,
+  "blasts": 3,
+  "casts": [
+   1,
+   3,
+   3,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A03-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     93,
+     93,
+     87,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 0,
+  "casts": [
+   1,
+   5
+  ]
+ },
+ {
+  "id": "A03-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     94,
+     94,
+     94,
+     89,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 0,
+  "casts": [
+   5,
+   1
+  ]
+ },
+ {
+  "id": "A03-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     94,
+     94,
+     83,
+     94,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7300,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   3,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A03-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     95,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7700,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   3,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A03-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     89,
+     100,
+     100,
+     94,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7700,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   0,
+   5,
+   1
+  ]
+ },
+ {
+  "id": "A03-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     93,
+     93,
+     87,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     93,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.84,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     94,
+     94,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 20200,
+  "shots": 7,
+  "blasts": 1,
+  "casts": [
+   0,
+   1,
+   4,
+   1,
+   2,
+   5,
+   0
+  ]
+ },
+ {
+  "id": "A04-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     94,
+     83,
+     83,
+     89,
+     89,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5400,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   3,
+   1,
+   0
+  ]
+ },
+ {
+  "id": "A04-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     93,
+     93,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   4,
+   0
+  ]
+ },
+ {
+  "id": "A04-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     95,
+     90,
+     90,
+     90,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7300,
+  "shots": 2,
+  "blasts": 2,
+  "casts": [
+   4,
+   1
+  ]
+ },
+ {
+  "id": "A04-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     86,
+     90,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7700,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   5,
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A04-05",
+  "phases": [
+   {
+    "drift": 1.19,
+    "guards": 4,
+    "frameRemainingPct": [
+     96,
+     100,
+     96,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7700,
+  "shots": 4,
+  "blasts": 3,
+  "casts": [
+   6,
+   3,
+   3,
+   0
+  ]
+ },
+ {
+  "id": "A04-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     92,
+     75,
+     92,
+     75,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     93,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.2,
+    "guards": 3,
+    "frameRemainingPct": [
+     94,
+     83,
+     78,
+     94,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 16800,
+  "shots": 9,
+  "blasts": 2,
+  "casts": [
+   0,
+   3,
+   1,
+   1,
+   3,
+   1,
+   2,
+   6,
+   5
+  ]
+ },
+ {
+  "id": "A05-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     83,
+     89,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 2,
+  "casts": [
+   0,
+   7
+  ]
+ },
+ {
+  "id": "A05-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     94,
+     83,
+     83,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5400,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A05-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     94,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   1,
+   1,
+   4
+  ]
+ },
+ {
+  "id": "A05-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     95,
+     95,
+     100,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 0,
+  "casts": [
+   1,
+   3
+  ]
+ },
+ {
+  "id": "A05-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     86,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6600,
+  "shots": 3,
+  "blasts": 0,
+  "casts": [
+   3,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A05-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     93,
+     87,
+     80,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     94,
+     89,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     89,
+     83,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 17300,
+  "shots": 11,
+  "blasts": 7,
+  "casts": [
+   6,
+   1,
+   1,
+   3,
+   0,
+   3,
+   7,
+   2,
+   4,
+   0,
+   7
+  ]
+ },
+ {
+  "id": "A06-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     94,
+     89,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   0,
+   1,
+   8
+  ]
+ },
+ {
+  "id": "A06-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     81,
+     100,
+     100,
+     95,
+     86,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   3,
+   1,
+   4
+  ]
+ },
+ {
+  "id": "A06-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   0,
+   1
+  ]
+ },
+ {
+  "id": "A06-04",
+  "phases": [
+   {
+    "drift": 1.19,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     96,
+     96,
+     92,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 0,
+  "casts": [
+   8,
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A06-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     95,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 4,
+  "blasts": 0,
+  "casts": [
+   1,
+   4,
+   0,
+   3
+  ]
+ },
+ {
+  "id": "A06-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     93,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     89,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 16500,
+  "shots": 8,
+  "blasts": 6,
+  "casts": [
+   6,
+   7,
+   0,
+   1,
+   1,
+   8,
+   2,
+   3
+  ]
+ },
+ {
+  "id": "A07-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     94,
+     89,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 4,
+  "blasts": 0,
+  "casts": [
+   8,
+   1,
+   2,
+   9
+  ]
+ },
+ {
+  "id": "A07-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 4,
+  "blasts": 2,
+  "casts": [
+   3,
+   9,
+   1,
+   8
+  ]
+ },
+ {
+  "id": "A07-03",
+  "phases": [
+   {
+    "drift": 1.19,
+    "guards": 3,
+    "frameRemainingPct": [
+     95,
+     81,
+     95,
+     86,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 5800,
+  "shots": 2,
+  "blasts": 2,
+  "casts": [
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A07-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     90,
+     81,
+     81,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 2,
+  "blasts": 2,
+  "casts": [
+   3,
+   6
+  ]
+ },
+ {
+  "id": "A07-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 5,
+    "frameRemainingPct": [
+     100,
+     92,
+     88,
+     96,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   9,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "A07-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     87,
+     80,
+     93,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     93,
+     93,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     87,
+     87,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 18400,
+  "shots": 8,
+  "blasts": 5,
+  "casts": [
+   3,
+   1,
+   7,
+   1,
+   2,
+   0,
+   4,
+   8
+  ]
+ },
+ {
+  "id": "A08-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     71,
+     86,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   10,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "A08-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     90,
+     90,
+     100,
+     95,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   1,
+   3
+  ]
+ },
+ {
+  "id": "A08-03",
+  "phases": [
+   {
+    "drift": 1.19,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     95,
+     90,
+     86,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6600,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   10,
+   1
+  ]
+ },
+ {
+  "id": "A08-04",
+  "phases": [
+   {
+    "drift": 1.2,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     85,
+     96,
+     96,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   0,
+   4,
+   8
+  ]
+ },
+ {
+  "id": "A08-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     100,
+     86,
+     52,
+     76,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 4,
+  "blasts": 2,
+  "casts": [
+   10,
+   0,
+   1,
+   3
+  ]
+ },
+ {
+  "id": "A08-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     67,
+     93,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     72,
+     94,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.34,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     71,
+     86,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 16500,
+  "shots": 9,
+  "blasts": 2,
+  "casts": [
+   3,
+   1,
+   1,
+   5,
+   10,
+   2,
+   3,
+   4,
+   8
+  ]
+ },
+ {
+  "id": "A09-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     89,
+     83,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   11,
+   1
+  ]
+ },
+ {
+  "id": "A09-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     86,
+     81,
+     76,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6600,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   6,
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A09-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     90,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6600,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   9,
+   6,
+   3
+  ]
+ },
+ {
+  "id": "A09-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   0,
+   1,
+   4
+  ]
+ },
+ {
+  "id": "A09-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     100,
+     100,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 4,
+  "blasts": 2,
+  "casts": [
+   2,
+   10
+  ]
+ },
+ {
+  "id": "A09-06",
+  "phases": [
+   {
+    "drift": 0.6,
+    "guards": 3,
+    "frameRemainingPct": [
+     92,
+     67,
+     83,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     89,
+     94,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 17300,
+  "shots": 9,
+  "blasts": 5,
+  "casts": [
+   10,
+   11,
+   1,
+   3,
+   2,
+   1,
+   6,
+   7,
+   9
+  ]
+ },
+ {
+  "id": "A10-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     94,
+     89,
+     94,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7800,
+  "shots": 4,
+  "blasts": 2,
+  "casts": [
+   3,
+   4,
+   1,
+   7
+  ]
+ },
+ {
+  "id": "A10-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     90,
+     95,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 3,
+  "blasts": 3,
+  "casts": [
+   11,
+   1,
+   6
+  ]
+ },
+ {
+  "id": "A10-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     90,
+     95,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   4,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "A10-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 4,
+  "blasts": 0,
+  "casts": [
+   1,
+   2,
+   12,
+   0
+  ]
+ },
+ {
+  "id": "A10-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 4,
+  "blasts": 2,
+  "casts": [
+   0,
+   4,
+   1,
+   4
+  ]
+ },
+ {
+  "id": "A10-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     94,
+     89,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     80,
+     93,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     94,
+     83,
+     94,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 16900,
+  "shots": 10,
+  "blasts": 3,
+  "casts": [
+   1,
+   3,
+   1,
+   4,
+   2,
+   0,
+   11,
+   12,
+   8,
+   3
+  ]
+ },
+ {
+  "id": "A11-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     90,
+     76,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6600,
+  "shots": 2,
+  "blasts": 3,
+  "casts": [
+   10,
+   9
+  ]
+ },
+ {
+  "id": "A11-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 6200,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   5,
+   3
+  ]
+ },
+ {
+  "id": "A11-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     90,
+     95,
+     90,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   4,
+   5,
+   1
+  ]
+ },
+ {
+  "id": "A11-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7800,
+  "shots": 2,
+  "blasts": 1,
+  "casts": [
+   1,
+   4
+  ]
+ },
+ {
+  "id": "A11-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     100,
+     100,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 4,
+  "blasts": 3,
+  "casts": [
+   0,
+   1,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "A11-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     93,
+     80,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     100,
+     93,
+     93,
+     93,
+     80,
+     93,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     94,
+     94,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 16900,
+  "shots": 9,
+  "blasts": 5,
+  "casts": [
+   3,
+   1,
+   1,
+   3,
+   0,
+   4,
+   6,
+   7,
+   6
+  ]
+ },
+ {
+  "id": "A12-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     81,
+     86,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 3,
+  "blasts": 0,
+  "casts": [
+   5,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "A12-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     90,
+     90,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7000,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   6,
+   3,
+   1
+  ]
+ },
+ {
+  "id": "A12-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     95,
+     90,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 4,
+  "blasts": 3,
+  "casts": [
+   3,
+   2,
+   1,
+   7
+  ]
+ },
+ {
+  "id": "A12-04",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 4,
+  "blasts": 1,
+  "casts": [
+   0,
+   1,
+   1,
+   8
+  ]
+ },
+ {
+  "id": "A12-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 5,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     96,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   3,
+   1,
+   0
+  ]
+ },
+ {
+  "id": "A12-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.2,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     90,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 18100,
+  "shots": 10,
+  "blasts": 3,
+  "casts": [
+   1,
+   4,
+   8,
+   8,
+   10,
+   1,
+   11,
+   10,
+   0
+  ]
+ },
+ {
+  "id": "A13-01",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     95,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7400,
+  "shots": 4,
+  "blasts": 1,
+  "casts": [
+   10,
+   1,
+   3,
+   0
+  ]
+ },
+ {
+  "id": "A13-02",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     95,
+     86,
+     81,
+     95,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7800,
+  "shots": 3,
+  "blasts": 1,
+  "casts": [
+   3,
+   10,
+   1
+  ]
+ },
+ {
+  "id": "A13-03",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 5,
+    "frameRemainingPct": [
+     100,
+     96,
+     96,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 10100,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   11,
+   4,
+   1
+  ]
+ },
+ {
+  "id": "A13-04",
+  "phases": [
+   {
+    "drift": 1.2,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     95,
+     90,
+     95,
+     90,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 7800,
+  "shots": 4,
+  "blasts": 3,
+  "casts": [
+   7,
+   1,
+   3,
+   6
+  ]
+ },
+ {
+  "id": "A13-05",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 5,
+    "frameRemainingPct": [
+     100,
+     92,
+     92,
+     88,
+     79,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 9000,
+  "shots": 3,
+  "blasts": 2,
+  "casts": [
+   4,
+   1,
+   1
+  ]
+ },
+ {
+  "id": "A13-06",
+  "phases": [
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     94,
+     89,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 3,
+    "frameRemainingPct": [
+     93,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 4,
+    "frameRemainingPct": [
+     100,
+     89,
+     89,
+     89,
+     100,
+     100,
+     100,
+     100
+    ]
+   },
+   {
+    "drift": 1.18,
+    "guards": 5,
+    "frameRemainingPct": [
+     96,
+     83,
+     88,
+     96,
+     100,
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "score": 24900,
+  "shots": 16,
+  "blasts": 7,
+  "casts": [
+   1,
+   3,
+   1,
+   9,
+   3,
+   8,
+   6,
+   11,
+   7,
+   8,
+   9,
+   0,
+   10,
+   2,
+   4,
+   6
+  ]
+ }
+]

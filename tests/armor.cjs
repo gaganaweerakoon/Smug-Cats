@@ -3,9 +3,9 @@ require('./solve.cjs')
 require('../src/hunts.js')
 require('../src/keeps.js')
 const records=require('../docs/hunts.json')
-function fixture(tier){
+function fixture(tier,hero=0){
  const objects=[{mat:'enemy',x:500,y:455,r:22,hp:100,tier,target:true,static:true}]
- return new Sim({...hunts[0],squad:[0,0,0,0],phases:[{objects}]})
+ return new Sim({...hunts[0],squad:[hero,hero,hero,hero],phases:[{objects}]})
 }
 function direct(s){
  assert(s.launch(0,6,1))
@@ -62,3 +62,63 @@ for(const l of hunts.slice(0,6)){
 }
 assert.deepEqual([...hits].sort(),['debris','direct','ultimate'])
 console.log('Armor tiers, turn caps, eye activation, hit awards and spare bonuses passed')
+
+// A severed roof must actually fall, and the neighbouring pile must stay put.
+{
+ const s=new Sim(hunts[0]),roof=s.items.find(o=>o.pins?.length===2)
+ const far=s.items.find(o=>o.pins?.length===2&&o.x>1000)
+ assert(s.launch(0,89,.25))
+ for(const k of roof.pins)s.damage(s.items[k],1000,'direct')
+ while(s.status==='flight')s.step()
+ assert(roof.dead||roof.y>roof.spawnY+18)
+ assert(!far.dead&&Math.abs(far.y-far.spawnY)<2)
+ assert(!s.events.some(e=>e.type==='points'&&e.mat!=='enemy'))
+}
+// Removing only the deck cannot leave either of its upper posts in the air.
+{
+ const s=new Sim(hunts[0]),deck=s.items.find(o=>o.x===1080&&o.pins?.length===2)
+ const poles=s.items.filter(o=>o.pins?.includes(s.items.indexOf(deck)))
+ assert.equal(poles.length,2)
+ assert(s.launch(0,89,.25))
+ s.damage(deck,2000,'ultimate')
+ while(s.status==='flight')s.step()
+ assert(poles.every(o=>o.dead||o.y>o.spawnY+6||Math.abs(o.angle)>.1))
+}
+// A barrel beside a fuse may set it off. A second bay is out of range.
+{
+ const s=fixture(4)
+ const barrels=[710,765,975].map(x=>s.add({x,y:582,w:30,h:36,mat:'barrel'}))
+ assert(s.launch(0,89,.3))
+ s.damage(barrels[0],200,'direct')
+ while(s.status==='flight')s.step()
+ assert.equal(s.events.filter(e=>e.type==='blast').length,2)
+ assert(!barrels[2].dead&&barrels[2].hp===barrels[2].maxHp)
+ assert.equal(s.score,0)
+}
+// The same impact must distinguish materials and reward a matched power.
+for(const [mat,hero,other] of [['iron',2,1],['glacier',1,0],['steel',7,3],['reinforced',3,4],['granite',10,2]]){
+ function hit(index){
+  const s=fixture(4,index),o=s.add({x:800,y:550,w:20,h:100,static:true,mat})
+  assert(s.launch(index,8,1))
+  s.damage(o,25,'ultimate')
+  return o.maxHp-o.hp
+ }
+ assert(hit(hero)>hit(other),mat)
+}
+for(const tier of [3,4]){
+ const s=fixture(tier),guard=s.items[0]
+ guard.helmet=true
+ assert(s.launch(0,89,.3))
+ s.damage(guard,70,'ultimate')
+ assert(!guard.helmet)
+ assert.equal(s.events.filter(e=>e.armorBreak).length,1)
+ while(s.status==='flight')s.step()
+ if(tier===3)direct(s)
+ else{
+  assert(s.launch(0,89,.3))
+  s.damage(guard,70,'ultimate')
+  s.step()
+ }
+ assert.equal(s.status,'won')
+}
+console.log('Local support loss, barrel isolation, material counters and helmet breaks passed')

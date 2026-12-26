@@ -1,0 +1,44 @@
+{
+  "browser": "156.0.8078.79",
+  "site": true,
+  "runs": [
+    {
+      "input": "mouse",
+      "levels": [
+        0.13820578157901764,
+        0.010910158976912498,
+        0.020649859681725502
+      ],
+      "tracks": 4,
+      "cues": 50,
+      "minPeak": 0.035278089344501495,
+      "transitions": [
+        "blur visible",
+        "focus visible"
+      ],
+      "synthetic": false,
+      "firstFlightDownloads": [
+        "theme2.mp3"
+      ]
+    },
+    {
+      "input": "touch emulation",
+      "levels": [
+        0.13820578157901764,
+        0.00725144986063242,
+        0.02508767880499363
+      ],
+      "tracks": 4,
+      "cues": 50,
+      "minPeak": 0.03553007170557976,
+      "transitions": [
+        "blur visible",
+        "focus visible"
+      ],
+      "synthetic": false,
+      "firstFlightDownloads": [
+        "theme2.mp3"
+      ]
+    }
+  ]
+}
