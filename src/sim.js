@@ -540,6 +540,14 @@ globalThis.Sim=class Sim{
     this.status=win?'won':'lost';this.reason=reason;
     this.emit(this.status,{x:640,y:315});
   }
+  // Lesson-only follow-through. Advance bodies without processing hits,
+  // timers, rewards or transitions after the demonstration has ended.
+  settleDebris(){
+    if(this.status!=='won'||this.level.id!=='lesson')return;
+    this.world.step(1/60,8,4);
+    for(const o of this.items)sync(o);
+    this.contacts.length=0;
+  }
   step(){
     if(this.status!=='flight')return;
     this.tick++;this.clock++;this.time++;
