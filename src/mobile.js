@@ -56,3 +56,29 @@ document.addEventListener('visibilitychange',()=>{
   for(const k of paintings.keys())if(k!==11&&k!==G.chapter-1)paintings.delete(k)
  }else last=performance.now()
 })
+
+// Standalone HTML is already offline. Hosted players can opt into a
+// complete download, including all paintings and the four original cues.
+const canCache=pack.hosted&&isSecureContext&&'serviceWorker' in navigator
+let savingOffline=false
+async function keepOffline(){
+ if(!canCache||savingOffline)return
+ savingOffline=true
+ toast('Saving the game for offline play…',30000)
+ try{
+  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  const worker=reg.installing||reg.waiting||reg.active
+  if(!worker)throw Error('Worker unavailable')
+  await new Promise((resolve,reject)=>{
+   const check=()=>{
+    if(worker.state==='redundant')reject(Error('Incomplete cache'))
+    else if(['installed','activated'].includes(worker.state))resolve()
+    else return
+    worker.removeEventListener('statechange',check)
+   }
+   worker.addEventListener('statechange',check);check()
+  })
+  toast(reg.active&&reg.waiting?'Update saved. Close all game tabs to apply it.':'Saved for offline play.')
+ }catch{toast('Offline copy unavailable. Check storage and connection, then retry.')}
+ finally{savingOffline=false}
+}

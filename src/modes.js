@@ -92,7 +92,7 @@ function options(){
  group({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute'},button('Test sound','testSound'))+
  group({low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast'})+
  group({slow:'Extra slow flight',haptics:'Haptics'},button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Full screen','fullscreen')+button('Portraits','studio'))+'</div>',
- row(button('How to play','guide'),button('Practice','practice','prime')),button('Saves','saves','roadBack'))
+ row(button('How to play','guide'),canCache?button('Keep offline','offline'):'',button('Practice','practice','prime')),button('Saves','saves','roadBack'))
 }
 function guide(){
  court('guide','How to play','<div class="notes"><div>'+menuIcon('practice')+'<h3>Launch</h3><p>Tap a cat to swap. Pull left and release. Drag back to cancel.</p><p>Tap a target in flight to cast. Pinch to zoom and drag empty space to look around.</p></div>'+

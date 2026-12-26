@@ -7,7 +7,7 @@ const engine=script(read('node_modules/planck/dist/planck.min.js').replace(/\/\/
 // Keep shared top-level names for the editor, browser QA and classic scripts.
 const {minify_sync}=require('terser')
 const client=scripts.map(f=>script(minify_sync(read('src/'+f+'.js'),{
- compress:false,mangle:{toplevel:false},format:{comments:/^!/}
+ compress:{passes:2,unsafe:false},mangle:{toplevel:false},format:{comments:/^!/}
 }).code)).join('')
 const uri=(n,type)=>'data:'+type+';base64,'+fs.readFileSync('assets/'+n).toString('base64')
 fs.mkdirSync('assets/overrides',{recursive:true})
@@ -34,9 +34,20 @@ function build(hosted){
  const files=hosted?Object.fromEntries(Object.keys(sprites).map(n=>[n,asset('sprites/'+n,'image/png')])):sprites
  const init=script('globalThis.demonFiles='+JSON.stringify(files)+';globalThis.pack='+JSON.stringify(pack)+';globalThis.replacements='+JSON.stringify(hosted?{}:overrides)+';globalThis.art={hero:new Image()}; art.hero.src=pack.hero;')
  const css=(read('src/ui.css')+read('src/showcase.css')).replace(/@(serif|sans|brush)@/g,(_,n)=>asset(n+'.woff2','font/woff2'))
- const html=read('src/index.html').replace('/*CSS*/',()=>css).replace('<!--JS-->',()=>engine+init+client)
+ const head=hosted?'<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="paw-192.png">':''
+ const html=read('src/index.html').replace('</head>',head+'</head>').replace('/*CSS*/',()=>css).replace('<!--JS-->',()=>engine+init+client)
  fs.writeFileSync(out,html)
  console.log(out,Math.round(Buffer.byteLength(html)/1024),'KiB')
 }
 build(false)
 build(true)
+const site='dist/site/'
+const mobile=['manifest.webmanifest','paw-192.png','paw-512.png']
+for(const f of mobile)fs.copyFileSync('mobile/'+f,site+f)
+const payload=['index.html',...mobile,...fs.readdirSync(site+'assets',{recursive:true})
+ .filter(f=>fs.statSync(site+'assets/'+f).isFile()).map(f=>'assets/'+f.replaceAll('\\','/')).sort()]
+const hash=require('node:crypto').createHash('sha256')
+const worker=read('mobile/sw.js')
+hash.update(worker)
+for(const f of payload)hash.update(f).update(fs.readFileSync(site+f))
+fs.writeFileSync(site+'sw.js',worker.replace('BUILD_ID',JSON.stringify(hash.digest('hex').slice(0,20))).replace('BUILD_FILES',JSON.stringify(payload)))
