@@ -18,7 +18,7 @@ window.addEventListener('portraitschange',()=>{for(const cv of ui.querySelectorA
 function screen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
- const resize=(G.scene==='home')!==(scene==='home')
+ const resize=isWideMenu(G.scene)!==isWideMenu(scene)
  G.scene=scene;if(resize)fit()
  ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
  sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
@@ -31,7 +31,10 @@ const marks=n=>[1,2,3].map(j=>'<i class="moon '+(j<=n?'full':'')+'"></i>').join(
 const record=l=>data.records[l.id]
 const best=l=>record(l)?scoreText(record(l).score)+' pts · '+record(l).remaining+' spare'+(record(l).time?' · '+record(l).time+' s':''):'No record yet'
 const heroIcon=(i,n=100)=>portrait(i,n,'hero')
-const stageButton=(n,label='Next stage')=>gated(available(hunts[n]),label,'start:'+n,'prime')
+function stageButton(n){
+ const need=missingMoons(hunts[n].chapter)
+ return need?button('Earn '+need+' more '+(need===1?'moon':'moons'),'map','prime'):gated(available(hunts[n]),'Next stage','start:'+n,'prime')
+}
 // The title uses the same photographs and brush lettering as the arena.
 // Icons share a 64-unit grid, with one silhouette per destination.
 const menuArt={
@@ -51,8 +54,9 @@ function home(){
  G.chapter=12;G.sim=null;G.replay=null;toast('')
  const next=frontier(),done=next===hunts.length,l=hunts[Math.min(next,hunts.length-1)]
  G.titleHero=next?joins.filter(v=>v<=next).length-1:0
- const playLabel=done?'Moon road':next?'Continue':'First flight'
- const note=done?'Dawn restored':('Level '+l.chapter+'–'+pad(l.stage)+' · '+l.name)
+ const need=missingMoons(l.chapter)
+ const playLabel=done||need?'Moon road':next?'Continue':'First flight'
+ const note=done?'Dawn restored':need?'Chapter '+pad(l.chapter)+' needs '+moonGates[l.chapter]+' moons':('Level '+l.chapter+'–'+pad(l.stage)+' · '+l.name)
  const nav=[['map','Moon road'],['heroes','Heroes'],['modes','Challenges'],['practice','Practice'],['badges','Honors']]
  screen('home',`<div class="home">
  <canvas id="castArt" width="700" height="550" aria-hidden="true"></canvas>
@@ -61,7 +65,7 @@ function home(){
  <svg class="whiskers" viewBox="0 0 560 82" aria-hidden="true"><path id="whisker" d="M77 40 6 5 15 22ZM67 54 0 46 12 59ZM83 65 27 72 23 82Z"/><use href="#whisker" transform="translate(560) scale(-1 1)"/></svg>
  <div class="subtitle">The Thirteen Moons</div></div>
  <div class="launchMenu">
- <button data-act="${done?'map':'start:'+next}" class="prime launchGame"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#fff0b7" d="M8 7Q8 1 14 5L42 21Q47 24 42 27L14 44Q8 47 8 41Z"/></svg>${playLabel}</button>
+ <button data-act="${done||need?'map':'start:'+next}" class="prime launchGame"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#fff0b7" d="M8 7Q8 1 14 5L42 21Q47 24 42 27L14 44Q8 47 8 41Z"/></svg>${playLabel}</button>
  <div class="loc">${note}</div>
  </div>
  <button class="profileBadge" data-act="saves" aria-label="Saves, slot ${profile.slot}, ${total()} moons"><span>${menuIcon('saves')}</span>Slot ${profile.slot}<i class="crescent"></i>${total()}</button>
@@ -75,37 +79,90 @@ function road(points,items){
  let d='M'+points[0]
  for(let j=1;j<points.length;j++){
   const [x,y]=points[j-1],[a,b]=points[j]
-  d+=' C'+[(x+a)/2,y,(x+a)/2,b,a,b]
+  d+=' C'+(Math.abs(y-b)>160&&x>1120?[x+95,y+30,a+130,b-16,a,b]:[(x+a)/2,y,(x+a)/2,b,a,b])
  }
  return '<svg width="1280" height="720" class="route" aria-hidden="true"><path id="trail" d="'+d+'" fill="none" stroke="#1a1529" stroke-width="12"/><path d="'+d+'" stroke="#f6c379" stroke-width="4" stroke-dasharray="6 6" fill="none"/></svg>'+
  points.map(([x,y],j)=>items(j).replace('<button ','<button style="left:'+x+'px;top:'+y+'px" ')).join('')
 }
-function worldMap(){
- const ch=chapterOf(frontier());G.chapter=ch
- const points=[[117,204],[329,177],[550,236],[754,164],[966,202],[1155,315],[909,368],[672,392],[429,342],[182,427],[391,528],[637,547],[904,537]]
- screen('map','<div class="atlas"><div class="top">'+heading('The moon road',button('Home','home'),button('Demon duels','duels'))+'</div>'+
- road(points,i=>{
-  const open=available(hunts[i*6]),won=open&&beat(i*6+5)
-  return gated(open,'<canvas data-land="'+i+'" width="102" height="102"></canvas><strong>'+pad(i+1)+'</strong><span class="tag">'+regions[i]+(won?' ✓':open?'':' · Locked')+'</span>','map:'+(i+1),'pin island '+(i===ch-1?'here':'')+(open?'':' lock'))
- })+'<div class="foot spread">'+button('Challenges','modes')+'<div class="mapCount">'+frontier()+' / 78 cleared · '+Math.floor(frontier()*100/78)+'% · '+total()+' / 234 moons</div>'+button('Chapter '+pad(ch)+' ›','map:'+ch,'prime')+'</div></div>')
- for(const cv of ui.querySelectorAll('[data-land]')){
-  const im=new Image();im.src=pack.bg[+cv.dataset.land]
-  const draw=()=>cv.getContext('2d').drawImage(im,(im.naturalWidth-im.naturalHeight)/2,0,im.naturalHeight,im.naturalHeight,0,0,102,102)
-  im.decode().then(draw).catch(()=>{})
+const roadLock='<svg viewBox="0 0 50 58" class="roadLock" aria-hidden="true"><path d="M11 28V18A14 14 0 0 1 39 18V28" fill="none" stroke="#25162b" stroke-width="12"/><path d="M11 28V18A14 14 0 0 1 39 18V28" fill="none" stroke="#ffe4a5" stroke-width="6"/><rect x="4" y="22" width="42" height="32" rx="7" fill="#f9b75c" stroke="#271731" stroke-width="4"/><path d="M8 33Q8 26 15 26H42" fill="none" stroke="#fff2b5" stroke-width="3"/><path d="M22 39a5 5 0 1 1 6 0l1 7h-8Z" fill="#372037"/></svg>'
+const roadArrow='<svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path d="M23 5 3 21 23 37V27H39V15H23Z" fill="#ffdf93" stroke="#28182a" stroke-width="3" stroke-linejoin="round"/></svg>'
+const crescent='<i class="crescent" aria-hidden="true"></i>'
+const roadTotal=(n,max)=>'<div class="roadTotal" aria-label="'+n+' of '+max+' moons">'+crescent+n+' <span>/ '+max+'</span></div>'
+function roadHeader(title,back,moons){
+ const homeLink='<button data-act="home" class="roadBack homeLink" aria-label="Home"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffdf93" stroke="#28182a" stroke-width="3" stroke-linejoin="round" d="M3 23 24 4 45 23H40V43H29V29H19V43H8V23Z"/></svg></button>'
+ return '<header><nav>'+(back?homeLink:'')+button(roadArrow+(back?'Road':'Home'),back?'map':'home','roadBack')+'</nav>'+
+ '<div class="roadTitle">'+(back?'<small>CHAPTER '+pad(back)+'</small>':'')+'<h1>'+title+'</h1></div>'+moons+'</header>'
+}
+// A single small texture covers all the chapter seals and the stage previews.
+// Decoding is independent of navigation and never holds the controls hostage.
+let roadTexture
+function paintRoad(){
+ if(!roadTexture){
+  roadTexture=new Image()
+  roadTexture.src=pack.thumbs
  }
+ const board=ui.querySelector('.journey')
+ const paint=()=>{
+  if(!board.isConnected)return
+  for(const cv of board.querySelectorAll('[data-land]')){
+   const i=Number(cv.dataset.land)
+   cv.getContext('2d').drawImage(roadTexture,i%8*144,Math.floor(i/8)*144,144,144,0,0,144,144)
+  }
+  for(const cv of board.querySelectorAll('[data-fort]'))Arena.preview(cv.getContext('2d'),hunts[+cv.dataset.fort],roadTexture)
+ }
+ if(roadTexture.complete&&roadTexture.naturalWidth)paint()
+ else roadTexture.decode().then(paint,()=>{roadTexture=null})
+}
+function worldMap(){
+ const n=frontier(),ch=chapterOf(n),need=missingMoons(ch),here=need?ch-1:ch
+ G.chapter=here
+ const points=[[112,238],[288,193],[464,234],[640,192],[816,231],[992,188],[1168,232],
+  [1090,426],[900,468],[715,422],[530,464],[345,422],[155,464]]
+ const islands=road(points,i=>{
+  const a=i*6,open=available(hunts[a]),won=beat(a+5),gate=moonGates[i+1]
+  const count=total(hunts.slice(a,a+6))
+  const quota=gate&&!open
+  const cost=quota?'Requires '+gate+' moons':open?count+' of 18 moons':'Locked'
+  const face='<canvas data-land="'+i+'" width="144" height="144"></canvas>'
+  const status=quota||open?'<span class="sealCount">'+crescent+(quota?gate:count+'/18')+'</span>':''
+  const seal='<span class="seal">'+face+(!open?roadLock:won?'<b>✓</b>':'')+'<strong>'+pad(i+1)+'</strong></span>'
+  return gated(open,seal+'<span class="place">'+regions[i]+'</span>'+status,'map:'+(i+1),'stop '+(here===i+1?'current':won?'cleared':''))
+   .replace('<button ','<button aria-label="Chapter '+(i+1)+', '+regions[i]+', '+cost+'" ')
+ })
+ const goal=need?'Earn '+need+' more '+(need===1?'moon':'moons')+' for Chapter '+pad(ch):n+' / 78 cleared'
+ screen('map','<section class="journey">'+roadHeader('Moon Road',0,roadTotal(total(),234))+
+ '<div class="itinerary">'+islands+'</div><footer>'+button(menuIcon('modes')+'Demon duels','duels','roadAlt')+
+ '<div class="roadProgress">'+goal+(need?'':'<progress value="'+n+'" max="78"></progress>')+'</div>'+
+ button((need?'Replay':'Chapter')+' '+pad(here)+'  ›','map:'+here,'prime roadAction')+'</footer></section>')
+ paintRoad()
 }
 function selectStage(ch){
  const a=(ch-1)*6
  if(!available(hunts[a]))return worldMap()
  G.map=G.chapter=ch
- const l=hunts.slice(a,a+6),boss=chapters[ch-1].boss
- const points=[[104,332],[316,216],[532,372],[745,228],[951,396],[1150,238]]
- screen('select','<div class="atlas"><div class="top">'+heading(chapters[ch-1].name,button('‹ Road','map'),button('Home','home'))+'</div>'+
- road(points,j=>{
-  const v=l[j],here=a+j===frontier(),open=available(v)
-  return gated(open,(v.boss?portrait(ch-1,66)+(ch===7?portrait(13,60):''):pad(j+1))+
-  '<span class="tag">'+v.name+'</span><span class="rating">'+(open?marks(record(v)?.moons||0):'Locked')+'</span>','start:'+(a+j),'pin '+(v.boss?'bossPin ':'')+(here?'here':'')+(open?'':' lock'))
- })+'<div class="foot spread">'+gated(ch>1,'‹ Prev','map:'+(ch-1))+'<div class="mapCount">Chapter '+pad(ch)+' · '+boss+' · '+total(l)+' / 18 moons</div>'+gated(ch<13&&available(hunts[a+6]),'Next ›','map:'+(ch+1))+'</div></div>')
+ const list=hunts.slice(a,a+6),next=ch+1
+ const cards=list.map((l,j)=>{
+  const open=available(l),here=a+j===frontier(),score=record(l)?.moons||0
+  const label='Level '+(j+1)+', '+l.name+(l.boss?', boss':'')+', '+(open?score+' of 3 moons':'locked')
+  const boss=l.boss?'<div class="rival">'+portrait(ch-1,116)+(ch===7?portrait(13,116):'')+'</div>':''
+  const thumb='<canvas class="fort" data-fort="'+(a+j)+'" width="480" height="216"></canvas>'
+  const tag=l.boss?'<span class="bossFlag">BOSS</span>':''
+  return gated(open,'<div class="postcard" style="--crop:'+j*20+'%">'+thumb+boss+'</div>'+
+   '<strong>'+pad(j+1)+'</strong>'+tag+(open?'':roadLock)+
+   '<div class="caption">'+l.name+'<span class="grade">'+marks(score)+'</span></div>',
+   'start:'+(a+j),'encounter '+(l.boss?'showdown ':'')+(here?'current':'')).replace('<button ','<button aria-label="'+label+'" ')
+ }).join('')
+ const nextOpen=available(hunts[a+6]),need=missingMoons(next)
+ const target=ch===13?'':need?crescent+total()+' / '+moonGates[next]+' for Chapter '+pad(next):!nextOpen?'Beat the boss to advance':''
+ const prev=gated(ch>1,roadArrow+'Previous','map:'+(ch-1),'roadAlt')
+ const forward=ch<13?gated(nextOpen,'Next'+(nextOpen?roadArrow:roadLock),'map:'+next,'roadAlt forward'):button('Moon road','map','roadAlt')
+ screen('select','<section class="journey chapter">'+roadHeader(chapters[ch-1].name,ch,roadTotal(total(list),18))+
+  '<div class="encounters">'+cards+'</div><footer>'+prev+'<div class="roadProgress">'+(target||chapters[ch-1].boss)+'</div>'+forward+'</footer></section>')
+ const board=ui.querySelector('.encounters'),im=sky(ch-1)
+ const decorate=()=>{if(board.isConnected)board.style.setProperty('--scene','url("'+im.src+'")')}
+ if(im.complete&&im.naturalWidth)decorate()
+ else im.decode().then(decorate,()=>{})
+ paintRoad()
 }
 function duels(){
  G.chapter=12
@@ -137,10 +194,12 @@ function collection(i=0,trial=false){
  G.focus=i;G.chapter=joins.filter((_,j)=>j<=i).length;G.demo=G.anim
  screen(trial?'trials':'heroes',wrap(heading(trial?'Mastery trials':'The headliners',button('Home','home'),button(trial?'Collection':'Mastery',trial?'heroes:'+i:'trials:'+i))+
  '<div class="spread roster"><div class="galleryGrid">'+heroes.map(([name],j)=>button(heroIcon(j,100)+name+(record(trials[j])?' ◆':''),(trial?'trials:':'heroes:')+j,'portrait '+(i===j?'on':'')+(unlocked(j)?'':'sealed'))).join('')+
- '</div><div class="bio">'+lessonCanvas(i)+'<h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p>'+
+ '</div><div class="bio"><div class="spread"><h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'</div>'+lessonCanvas(i,true)+
+ '<p>'+lessons[i][1]+'</p>'+
+ row('<button id="showcaseControl" class="br" data-act="showcase">Watch demo</button>',button('Replay lesson','preview','prime'))+
  (open?'<small>'+(trial?l.name+' · '+best(l):data.mastery[i]+' mastery · '+(earned?'Star charm earned':'Earn a charm at 5 or clear a trial'))+'</small>'+
- row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?button('Preview','preview'):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+hunts[joins[i]].id+'</p>')+
- '</div></div>'+row(button('Replay lesson','preview','prime'),button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide'))
+ row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?'':gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+hunts[joins[i]].id+'</p>')+
+ '</div></div>'+row(button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide showcase'))
 }
 function intro(manual=false){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index

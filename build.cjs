@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path')
 process.chdir(__dirname)
 const read=f=>fs.readFileSync(f,'utf8')
-const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','runtime']
+const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','showcase','runtime']
 const script=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>\n'
 const engine=script(read('node_modules/planck/dist/planck.min.js').replace(/\/\/# sourceMappingURL=.*/g,''))
 const client=scripts.map(f=>script(read('src/'+f+'.js'))).join('')
@@ -23,13 +23,13 @@ function build(hosted){
   return url
  }
  const pack={
-  hosted,hero:asset('hero.jpg','image/jpeg'),
+  hosted,thumbs:asset('road.webp','image/webp'),hero:asset('hero.jpg','image/jpeg'),
   bg:Array.from({length:13},(_,i)=>asset('bg'+(i+1)+'.webp','image/webp')),
   tracks:Array.from({length:4},(_,i)=>asset('theme'+i+'.mp3','audio/mpeg'))
  }
  const files=hosted?Object.fromEntries(Object.keys(sprites).map(n=>[n,asset('sprites/'+n,'image/png')])):sprites
  const init=script('globalThis.demonFiles='+JSON.stringify(files)+';globalThis.pack='+JSON.stringify(pack)+';globalThis.replacements='+JSON.stringify(hosted?{}:overrides)+';globalThis.art={hero:new Image()}; art.hero.src=pack.hero;')
- const css=read('src/ui.css').replace(/@(serif|sans|brush)@/g,(_,n)=>asset(n+'.woff2','font/woff2'))
+ const css=(read('src/ui.css')+read('src/showcase.css')).replace(/@(serif|sans|brush)@/g,(_,n)=>asset(n+'.woff2','font/woff2'))
  const html=read('src/index.html').replace('/*CSS*/',()=>css).replace('<!--JS-->',()=>engine+init+client)
  fs.writeFileSync(out,html)
  console.log(out,Math.round(Buffer.byteLength(html)/1024),'KiB')

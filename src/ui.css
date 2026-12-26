@@ -169,3 +169,71 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .wideTitle .destination{width:18%}
 .utilities button:before,.profileBadge:before{content:"";position:absolute;inset:-7px}
 .profileBadge:before{inset:-16px -8px}
+
+/* Moon Road and chapter selection */
+.journey{position:absolute;inset:0;text-align:center;background:linear-gradient(#080f26bb,#1113287a 22%,#07132682 60%,#071325bc 90%)}
+.journey header,.journey footer{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 35px}
+.journey header{height:116px;top:0}
+.roadTitle{position:absolute;left:50%;transform:translateX(-50%);width:810px;pointer-events:none}
+.roadTitle h1{font:72px/1 brush;text-transform:uppercase;color:#ffefbb;paint-order:stroke fill;-webkit-text-stroke:10px #2b1629;text-shadow:0 6px #c13a26,0 10px #311628,0 12px 12px #120d20;transform:rotate(-2deg)}
+.roadTitle h1:before,.roadTitle h1:after{content:"";display:inline-block;vertical-align:middle;width:66px;height:44px;margin:0 22px 6px;background:#ffd36e;clip-path:polygon(0 0,100% 50%,0 20%,0 42%,92% 65%,5% 64%,10% 81%,100% 76%,19% 100%);filter:drop-shadow(0 3px #6f271c)}
+.roadTitle h1:after{scale:-1 1}
+.roadBack,.roadTotal{min-height:74px;padding:0 24px;font:31px serifA;border-radius:40px;background:linear-gradient(#253550,#0b1326);border:3px solid #e5b364;box-shadow:0 4px #24152b,inset 0 0 0 4px #13172b,0 4px 14px #05102080}
+.roadTotal{display:flex;align-items:center;justify-content:center;gap:10px}
+.roadTotal span{color:#ffd283}
+.roadTotal .crescent{margin:0;width:34px;height:34px;box-shadow:inset 12px -6px #ffd256}
+.itinerary{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.itinerary .route{position:absolute;inset:0;filter:drop-shadow(0 3px 2px #11051f80)}
+.itinerary #trail{stroke:#271728;stroke-width:11}
+.itinerary path+path{stroke:#ffd584;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 12}
+.stop{position:absolute;width:170px;height:164px;margin:-65px 0 0 -85px;display:flex;flex-direction:column;gap:0;justify-content:flex-start;padding:0;color:#ffedc2}
+.stop .seal{display:grid;place-items:center;width:130px;height:130px;flex:none;position:relative;border-radius:50%;background:#15253d;box-shadow:0 0 0 3px #251627,0 7px 0 3px #261424,0 10px 15px 2px #07101ab0;border:5px solid #eabe7a}
+.stop canvas{width:120px;height:120px;position:absolute;inset:0;border-radius:50%}
+.stop:disabled,.encounter:disabled{opacity:1}
+.stop:disabled canvas{filter:brightness(.74) saturate(.97)}
+.stop:disabled .seal{border-color:#c89c6b}
+.seal:after{position:absolute;content:'';inset:1px;border-radius:50%;box-shadow:inset 0 0 0 2px #341d2f,inset 0 0 14px 4px #0e0c23a3}
+.roadLock{width:44px;height:51px;filter:drop-shadow(0 3px 2px #130919bf)}
+.seal strong,.encounter strong,.seal b{position:absolute;display:grid;place-items:center;border-radius:50%;width:49px;height:49px;top:-7px;left:-12px;font:26px brush;color:#fff0c7;border:3px solid #f1c377;box-shadow:0 3px 0 2px #291428;background:linear-gradient(#344969,#172034);z-index:1}
+.seal b{left:auto;right:-16px;background:#185053}
+.stop .place,.sealCount{display:flex;align-items:center;justify-content:center;z-index:1;flex:none;border-radius:8px;min-width:147px;margin-top:-21px;padding:1px 10px 4px;font:26px/1.18 serifA;color:#fff0d1;background:linear-gradient(#223451,#0d162c);border:2px solid #bf9058;box-shadow:0 4px 0 #25172b}
+.stop .sealCount{position:absolute;top:153px;min-width:80px;margin:0;gap:7px;font:22px/1.2 sans;padding:5px 10px 3px;z-index:0;border-top:0;color:#ffe194}
+.sealCount .crescent{margin:0;width:21px;height:21px}
+.stop.current .seal{border-color:#fff0a4;box-shadow:0 0 0 3px #c05722,0 0 0 7px #ffdb6f,0 0 30px 7px #ffad21}
+.current .place,.current strong,.roadAction.prime:before,.encounter.current .caption,.bossFlag{background:linear-gradient(165deg,#ff753d,#dd371f 50%,#9d1727);border-color:#ffd671}
+.journey footer{height:108px;bottom:0;background:linear-gradient(#0a1225e8,#111d34fa 55%,#080f20);border-top:3px solid #c58a47;box-shadow:0 -5px 22px #07132790,inset 0 3px #311723,inset 0 4px #ffda91}
+.roadAlt,.roadAction{height:84px;min-width:262px;font:31px serifA;gap:15px}
+.roadAction{font-size:34px;min-width:288px}
+.roadProgress{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:585px;gap:9px;font:30px serifA}
+.roadProgress progress{appearance:none;height:16px;width:355px;border:2px solid #b88651;border-radius:20px;overflow:hidden;background:#070f1f}
+.roadProgress progress::-webkit-progress-bar{background:#070f1f}
+.roadProgress progress::-webkit-progress-value{background:linear-gradient(#ffeb98,#e77f2a)}
+.chapter{background:linear-gradient(#070f26bb,#0c17299c 60%,#071326b8)}
+.chapter .roadTitle small{font:20px/1.3 sans;letter-spacing:5px;color:#ffe190;text-shadow:0 2px 4px #100a27}
+.chapter nav{display:flex;gap:10px}
+.chapter .roadBack{padding:0 13px}
+.chapter .homeLink{padding:0;width:74px}
+.chapter h1{font-size:41px;line-height:1.35;transform:none}
+.chapter h1:before,.chapter h1:after{display:none}
+.encounters{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:91%;max-width:1370px;height:65%;max-height:570px;display:grid;grid-template:repeat(2,1fr)/repeat(3,1fr);gap:30px 36px}
+.encounter{min-width:0;border:4px solid #eab760;border-radius:19px;padding:0;display:block;background:#11233b;box-shadow:0 0 0 4px #291727,0 8px 0 3px #261425,0 12px 16px #04092299}
+.encounter.current{border-color:#fff5a7;box-shadow:0 0 0 4px #e26727,0 0 0 7px #ffd579,0 0 28px 8px #ffb638}
+.encounter:disabled{color:#fff1d6;border-color:#c29961}
+.encounter strong{height:62px;width:62px;font-size:32px;top:-13px;left:-14px}
+.postcard{position:absolute;inset:0 0 58px;overflow:hidden;border-radius:15px 15px 0 0;background-image:linear-gradient(transparent 60%,#061323aa),var(--scene,none);background-size:cover;background-position:center var(--crop)}
+.encounter:disabled .postcard{filter:brightness(.75) saturate(.83)}
+.postcard .fort{position:absolute;bottom:0;left:10%;width:80%;height:96%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #09071b)}
+.encounter .roadLock{position:absolute;top:9px;right:13px;width:39px;height:45px}
+.encounter .caption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;height:60px;padding:0 14px;font:26px/1 serifA;border-top:2px solid #bb8649;background-color:#0e1a30;border-radius:0 0 15px 15px}
+.grade{display:flex;gap:4px}
+.grade .moon{width:23px;height:23px;background:#566886;box-shadow:none;clip-path:path('M15 1 A11 11 0 1 0 22 17 Q8 17 15 1')}
+.grade .moon.full{background:#ffda6c}
+.current .grade .moon:not(.full){background:#ffb59c}
+.bossFlag{position:absolute;top:2px;left:43px;font:22px brush;padding:2px 14px;border:2px solid #ffe794;color:#fff5c9;border-radius:6px}
+.rival{position:absolute;bottom:-5px;right:4%;display:flex;filter:drop-shadow(0 2px 4px #180923)}
+.rival canvas+canvas{margin-left:-40px}
+.showdown .fort{width:67%;left:0;object-position:left bottom}
+.forward svg:not(.roadLock){scale:-1 1}
+.journey footer button:disabled{opacity:.72}
+.confirmPanel button{font-size:30px;min-height:85px}
+.confirmPanel p{margin:25px auto}

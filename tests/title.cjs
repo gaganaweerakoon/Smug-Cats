@@ -35,7 +35,8 @@ const {pathToFileURL}=require('node:url')
   }
   for(const key of ['saves','options','map','heroes','modes','practice','badges']){
    await tap(key);await scene(key)
-   assert.equal(await page.evaluate(()=>document.querySelector('#stage').offsetWidth),1280)
+   const stageWidth=await page.locator('#stage').evaluate(el=>el.offsetWidth)
+   assert.equal(stageWidth,key==='map'?Math.round(720*844/390):1280)
    await tap('home');await page.locator('.wideTitle .home').waitFor()
   }
   await tap('start:0');await tap('begin');await scene('play')

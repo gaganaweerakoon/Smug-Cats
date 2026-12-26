@@ -9,7 +9,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const click=key=>p.locator('[data-act="'+key+'"]').first().tap()
  await click('heroes')
  for(let i=0;i<13;i++){
-  await click('heroes:'+i)
+  await click('heroes:'+i);await click('preview')
   const taps=i===12?3:[7,9].includes(i)?2:1
   for(let k=0;k<taps;k++){
    await p.waitForFunction(()=>G.lesson.wait>0,null,{timeout:5000})
@@ -31,7 +31,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await click('begin')
  await p.evaluate(()=>{G.angle=4;G.power=1});await p.keyboard.press('Enter');await p.waitForFunction(()=>document.querySelector('#timingCue')?.style.display==='',null,{polling:'raf',timeout:5000})
  await tap(580,466);assert.equal(await p.evaluate(()=>G.moves[0].actions.length),1)
- await click('retry');await click('pause');await click('home')
+ await click('retry');await click('confirmRetry');await click('pause');await click('home')
  await click('modes');await click('classic');await click('old:0')
  assert.equal(await p.evaluate(()=>G.level.id),'01-01')
  assert.deepEqual(faults,[])

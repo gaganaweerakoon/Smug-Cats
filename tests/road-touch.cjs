@@ -61,7 +61,7 @@ function timing(samples){
   await p.locator('.dev').waitFor()
   const ids=await p.evaluate(()=>hunts.map(l=>l.id))
   assert.equal(ids.length,78)
-  const rect=await p.locator('#world').boundingBox()
+  let rect
   const coordinates=([x,y])=>[rect.x+x*rect.width/1280,rect.y+y*rect.height/720]
   const cdp=await p.context().newCDPSession(p)
   const drag=(type,points)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(coordinates).map(([x,y],id)=>({x,y,id}))})
@@ -80,6 +80,7 @@ function timing(samples){
      return {state:touchProbe.state(),hero,button:touchProbe.point('[data-act="choose:'+hero+'"]'),sling:G.sim.sling}
     },{n,uses})
     assert.deepEqual(state.slice(0,6),['play',current,1,0,'ready',0])
+    rect=await p.locator('#world').boundingBox()
     Object.assign(row,{lead:state[6],swap:hero,items:state[9].length})
     await tap(button)
     assert.equal(await p.evaluate(()=>G.selected),hero)
@@ -107,6 +108,7 @@ function timing(samples){
     frames.push(...shot.frames)
     row.frame=timing(shot.frames)
     await tap(shot.restart)
+    await tap(await p.evaluate(()=>touchProbe.point('[data-act="confirmRetry"]')))
     const reset=await p.evaluate(()=>({state:touchProbe.state(),time:performance.now()}))
     assert.deepEqual(reset.state,state,'retry did not restore level')
     row.retryMs=+(reset.time-shot.time).toFixed(1)

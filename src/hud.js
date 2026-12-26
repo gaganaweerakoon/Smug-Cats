@@ -152,6 +152,22 @@ function watch(id){
  if(!available(l)||!record(l)?.moves.length)return
  enter(l,levels.includes(l)?'classic':hunts.includes(l)?'campaign':trials.includes(l)?'trial':'extra',false,record(l).moves)
 }
+function askReset(erase){
+ const series=['rush','endless'].includes(G.mode)
+ G.resetFrom=G.scene
+ G.aiming=G.drag=false;pointers.clear()
+ const title=erase?'Erase slot '+profile.slot+'?':series?'Restart the run?':'Restart this level?'
+ const detail=erase?'All progress and the recovery copy for this slot will be erased. This cannot be undone.':
+  series?'Your current run will end. Start again from the first fight?':'You’ll lose this attempt. Your best score and moons are safe.'
+ screen(erase?'eraseSlot':'restart',wrap('<div role="alertdialog" aria-labelledby="resetTitle" aria-describedby="resetDetail">'+
+  '<h2 id="resetTitle">'+title+'</h2><p id="resetDetail">'+detail+'</p>'+
+  row(button('Cancel','cancelReset','soft'),button(erase?'Erase slot':'Restart',erase?'confirmErase':'confirmRetry','prime'))+'</div>','confirmPanel'))
+ ui.querySelector('[data-act="cancelReset"]').focus({preventScroll:true})
+}
+function cancelReset(){
+ if(G.scene==='eraseSlot')saves()
+ else if(G.scene==='restart')G.resetFrom==='pause'?pause():hud()
+}
 ui.onclick=e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
  if(G.drag){G.drag=G.aiming=false;pointers.clear();return}
@@ -165,7 +181,7 @@ ui.onclick=e=>{
   start:()=>enter(hunts[i],'campaign',!authoring),trial:()=>enter(trials[i],'trial',true),duel:()=>pickDuel(i),
   timing:()=>lessonScreen(G.selected),demoTap,pause,resume:hud,retry,choose:()=>choose(i),
   aim:()=>{pref.aim=(pref.aim+1)%3;save();options()},begin,prepare,lead:()=>{G.selected=i;sound.effect({type:'pick',index:i});prepare()},
-  heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>{G.lesson.start=performance.now();G.lesson.wait=G.lesson.pressed=0;sound.effect({type:'ability',index:G.focus})},
+  heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>replayLesson(),showcase:()=>toggleShowcase(),
   stars:()=>{data.cosmetics[i]=!data.cosmetics[i];save();collection(i)},
   badges:honors,modes,history,practice:playground,yard,daily:()=>challenge(key),rush:()=>challenge(key),endless:()=>challenge(key),
   run:()=>startRun(i),nextRun,ending,credits,guide,lesson:()=>{enter(hunts[0]);intro(true)},leave,watch:()=>watch(arg),live:()=>enter(G.level,G.mode),
@@ -173,7 +189,9 @@ ui.onclick=e=>{
   plan:planner,fire:()=>applyShot(true),adjust:()=>applyShot(false),
   saves,slot:()=>{if(i!==profile.slot)useProfile(new Profile(i))},export:exportSave,import:()=>$('saveFile').click(),
   restore:()=>{try{replaceSave(profile._db.getItem(profile.backup),'Restore the previous revision')}catch{toast('Recovery storage unavailable.')}},
-  reset:()=>{if(confirm('Erase slot '+profile.slot+' and its recovery copy?')){if(profile.reset())useProfile(profile);else toast(profile.warning)}}
+  reset:()=>askReset(true),cancelReset,
+  confirmRetry:()=>{if(G.scene==='restart')restartAttempt()},
+  confirmErase:()=>{if(G.scene==='eraseSlot'){if(profile.reset())useProfile(profile);else toast(profile.warning)}}
  }
  actions[key]?.()
 }

@@ -775,6 +775,25 @@ function fragment(b){
  },s)
 }
 globalThis.Arena=class Arena{
+ // Paint the opening fortress from its real layout, without a physics world.
+ static preview(ctx,level,atlas){
+  const saved=c
+  c=ctx
+  const objects=level.phases[0].objects.filter(o=>o.mat!=='ground'&&o.x>600)
+   .map(o=>o.mat==='portal'?{...o,w:o.r*2,h:o.r*2}:o)
+  const left=min(...objects.map(o=>o.x-o.w/2)),right=max(...objects.map(o=>o.x+o.w/2))
+  const top=min(...objects.map(o=>o.y-o.h/2)),bottom=max(...objects.map(o=>o.y+o.h/2))
+  const scale=min(1,ctx.canvas.width/(right-left+18),ctx.canvas.height/(bottom-top+10))
+  c.save()
+  c.translate(ctx.canvas.width/2,ctx.canvas.height-4);c.scale(scale,scale);c.translate(-(left+right)/2,-bottom)
+  for(const o of objects){
+   if(o.mat==='enemy'){
+    const i=o.index,r=o.r*1.16
+    c.drawImage(atlas,i%8*72,288+Math.floor(i/8)*72,72,72,o.x-r,o.y-r,r*2,r*2)
+   }else deco(o.x,o.y,o.angle||0,()=>o.mat==='portal'?frame(o,0,{}):material(o))
+  }
+  c.restore();c=saved
+ }
  constructor(){
    this.intro=0;this.labels=[];this.bursts=[];this.fx=[];this.bits=[];this.trail=[];this.rand=rand(2123);this.opts={}
  }

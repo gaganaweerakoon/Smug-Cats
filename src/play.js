@@ -11,6 +11,14 @@ if(!profile._seen&&matchMedia('(prefers-reduced-motion:reduce)').matches)Object.
 const G={scene:'home',chapter:12,time:0,anim:0,sim:null,angle:25,power:.94,mode:'campaign',map:1,focus:0,step:0,camera:{x:640,y:360,z:1},aiming:false,queuePage:0,fail:{},seq:0,run:0}
 const frontier=()=>{let n=hunts.findIndex(l=>!data.records[l.id]);return n<0?hunts.length:n}
 const total=(arr=hunts)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
+// Gates check the player's best campaign moons. Preserve access when an
+// older slot already contains a clear or a first visit in that chapter.
+const moonGates={4:24,7:54,10:90,13:132}
+function missingMoons(ch){
+ const required=moonGates[ch],first=hunts[(ch-1)*6]
+ if(authoring||!required||data.records[first.id]||data.tutorials.includes(first.id))return 0
+ return Math.max(0,required-total())
+}
 const dateKey=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 const classicFront=()=>{let n=levels.findIndex(l=>!data.records[l.id]);return n<0?208:n}
 const unlocked=i=>authoring||joins[i]<=frontier()||unlocks[i]<=classicFront(), beat=i=>!!data.records[hunts[i].id]
@@ -49,17 +57,24 @@ function available(l){
  if(extras.includes(l))return frontier()>=(10+extras.indexOf(l))*6
  if(trials.includes(l))return unlocked(trials.indexOf(l))
  const n=hunts.indexOf(l)
- return n>=0&&n<=frontier()
+ return n>=0&&n<=frontier()&&!missingMoons(l.chapter)
 }
 function enter(l,mode='campaign',preview=false,replay=null){
- if(!available(l))return toast("Finish the earlier stages first.")
+ if(!available(l)){
+  const need=l&&missingMoons(l.chapter)
+  return toast(need?'Earn '+need+' more '+(need===1?'moon':'moons')+' to open Chapter '+l.chapter+'.':'Finish the earlier stages first.')
+ }
  G.hop=null;G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=hunts.indexOf(l)
  Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,coaching:false,prompt:null,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
  G.camera={x:640,y:360,z:1};pointers.clear();toast('')
  if(preview&&!replay&&(l.stage===1||l.boss||joins.includes(G.index))&&!data.tutorials.includes(l.id))intro()
  else hud()
 }
-function retry(){if(G.mode==='rush'||G.mode==='endless'){G.seq=0;G.run=0;enter(G.series[0],G.mode)}else enter(G.level,G.mode,false,G.replay)}
+function retry(){
+ if(G.scene==='results')return restartAttempt()
+ if(G.scene==='play'||G.scene==='pause')askReset(false)
+}
+function restartAttempt(){if(G.mode==='rush'||G.mode==='endless'){G.seq=0;G.run=0;enter(G.series[0],G.mode)}else enter(G.level,G.mode,false,G.replay)}
 function launch(i=G.selected,a=G.angle,p=G.power){
  if(!G.sim.launch(i,a,p))return false
  startCoaching(i)

@@ -1,0 +1,17 @@
+
+.panel.showcase{width:1230px;padding:20px 28px}
+.showcase .roster{height:493px}
+.showcase .galleryGrid{width:536px;grid-template-columns:repeat(5,100px);gap:20px 8px}
+.showcase .portrait{font-size:20px}
+.showcase .portrait.on{border-radius:9px 9px 0 0}
+.showcase .bio{width:610px;padding:0 6px}
+.showcase .bio h2{font-size:40px}
+.showcase .bio p{margin:6px auto;line-height:1.17}
+.showcase .bio .row{margin:6px 0}
+.showcase .bio .br,.showcase .bio .prime{font:24px sans;min-height:57px;min-width:218px}
+.showcase .bio small{display:block;font-size:20px;color:#ffe1a6}
+.showcase>.row{margin-top:4px}
+.rehearse{border:2px solid #dfa859;background:#0f1a2c;box-shadow:0 4px 8px #05081269}
+.rehearse:enabled:hover{transform:none;filter:none}
+.rehearse canvas{aspect-ratio:860/334}
+.panel:not(.showcase) .rehearse{width:525px}

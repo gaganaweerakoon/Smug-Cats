@@ -1,16 +1,32 @@
 const pointers=new Map(),paintings=new Map()
-function sky(index){
- if(!paintings.has(index)){
-  const im=new Image();im.src=pack.bg[index]
-  paintings.set(index,im)
-  if(paintings.size>3)paintings.delete(paintings.keys().next().value)
+// Pin the title painting and retain the two most recently used chapters.
+// A new backdrop is optional until decoded. Keep drawing the previous one.
+function sky(index,revisit=false){
+ let im=paintings.get(index)
+ if(!im||revisit&&im.failed){
+  im=new Image()
+  im.decoding='async'
+  im.src=pack.bg[index]
+  im.decode().then(()=>{im.ready=true},()=>{im.failed=true})
  }
- return paintings.get(index)
+ if(revisit||!paintings.has(index)){
+  paintings.delete(index)
+  paintings.set(index,im)
+  if(paintings.size>3)paintings.delete([...paintings.keys()].find(k=>k!==11))
+ }
+ return im
 }
-// Keep the first frame of a hosted encounter covered until its actors and
-// scenery are ready. Unchanged scenes (including retries) stay synchronous.
+let assetVisit=0
+// Menus remain interactive while portraits arrive. Only entering live play
+// requires every combatant to be ready. An older request may fill the cache
+// but cannot paint or interrupt a screen the player opened in the meantime.
 function sceneAssets(done,workshop=false){
  if(!pack.hosted)return done()
+ const visit=++assetVisit,note=$('assetNote')
+ note.hidden=true
+ note.onclick=null
+ G.loading=ui.inert=false
+ sky(G.chapter-1,true)
  const ids=workshop?[...foes.keys()]:Array.from(ui.querySelectorAll('[data-head="boss"]'),el=>+el.dataset.index)
  if($('demo'))ids.push(2)
  const level=G.level
@@ -24,37 +40,42 @@ function sceneAssets(done,workshop=false){
    if(!level.armor&&level.chapter===7)ids.push(13)
   }
  }
- const tasks=[],heads=loadDemons(ids),bg=sky(G.chapter-1)
- if(heads)tasks.push(heads)
- if(!bg.complete||!bg.naturalWidth)tasks.push(bg.decode())
- if(!tasks.length)return done()
- const blocker=document.createElement('div')
- blocker.id='loading';blocker.setAttribute('role','status')
- blocker.textContent='Painting the moon…'
- $('stage').append(blocker);ui.inert=true;G.loading=true
- const close=()=>{blocker.remove();ui.inert=false;G.loading=false}
- Promise.all(tasks).then(()=>{
-  close()
-  if($('demo'))G.lesson.start=performance.now()
+ const heads=loadDemons(ids)
+ if(!heads)return done()
+ const arena=G.scene==='play'
+ G.loading=ui.inert=arena
+ if(!arena&&!workshop)paintHeads()
+ const slow=setTimeout(()=>{
+  if(visit!==assetVisit||!arena&&!workshop)return
+  note.textContent='Loading portraits…'
+  note.hidden=false
+ },450)
+ heads.then(()=>{
+  clearTimeout(slow)
+  if(visit!==assetVisit)return
+  note.hidden=true
+  G.loading=ui.inert=false
+  for(const cv of ui.querySelectorAll('[data-head="boss"]'))cv.painted=false
   done()
  },()=>{
-  if(!bg.naturalWidth)paintings.delete(G.chapter-1)
-  blocker.innerHTML='<div>Could not load the artwork.'+row(button('Home','home'),button('Retry','retry','prime'))+'</div>'
-  blocker.onclick=e=>{
+  clearTimeout(slow)
+  if(visit!==assetVisit)return
+  note.hidden=false
+  note.innerHTML='A portrait could not load.'+row(button('Home','home'),button('Retry','retry','prime'))
+  note.onclick=e=>{
    const action=e.target.closest('button')?.dataset.act
-   if(!action)return
-   close()
    if(action==='home')home()
-   else sceneAssets(done,workshop)
+   if(action==='retry')sceneAssets(done,workshop)
   }
  })
 }
+const isWideMenu=scene=>['home','map','select'].includes(scene)
 const portraitScreen=matchMedia('(orientation: portrait)')
 function fit(){
  const el=$('stage'),b=getComputedStyle(document.body)
  const l=parseFloat(b.paddingLeft),r=parseFloat(b.paddingRight),u=parseFloat(b.paddingTop),d=parseFloat(b.paddingBottom)
  const w=innerWidth-l-r,h=innerHeight-u-d
- const title=G.scene==='home'
+ const title=isWideMenu(G.scene)
  // Keep the arena at 16:9. Only the menu extends into the extra space.
  const width=title?clamp(720*w/h,1280,1720):1280
  const height=title?clamp(1280*h/w,720,1000):720
@@ -94,13 +115,13 @@ function pan(dx,dy){
 }
 world.oncontextmenu=e=>e.preventDefault()
 world.onwheel=e=>{
- if(G.scene!=='play'||G.drag||G.replay)return
+ if(G.loading||G.scene!=='play'||G.drag||G.replay)return
  e.preventDefault();zoom(G.camera.z*Math.exp(-e.deltaY*.0014),...local(e))
  if(G.camera.z<=1)resetCamera()
  updateDock()
 }
 world.onpointerdown=e=>{
- if(G.scene!=='play'||G.replay||G.finish||e.button!==0||pointers.size>=2)return
+ if(G.loading||G.scene!=='play'||G.replay||G.finish||e.button!==0||pointers.size>=2)return
  sound.init()
  const [x,y]=point(e),s=G.sim
  pointers.set(e.pointerId,local(e));world.setPointerCapture(e.pointerId)
@@ -136,6 +157,7 @@ world.onpointercancel=world.onlostpointercapture=e=>{if(pointers.delete(e.pointe
 document.addEventListener('keydown',e=>{
  if(portraitScreen.matches||G.loading||$('cat-studio')?.open)return
  const k=e.key
+ if(k==='Escape'&&['restart','eraseSlot'].includes(G.scene))return cancelReset()
  if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
  if(e.repeat&&['Enter',' ','r','R'].includes(k)){e.preventDefault();return}
@@ -209,14 +231,15 @@ function drawTitle(){
  pose(main,348,226,128,-.06,0)
 }
 function frame(now){
- if(portraitScreen.matches){last=now;return requestAnimationFrame(frame)}
- if(G.loading||pref.low&&now-last<32)return requestAnimationFrame(frame)
+ if(portraitScreen.matches||G.loading){last=now;return requestAnimationFrame(frame)}
+ if(pref.low&&now-last<32)return requestAnimationFrame(frame)
  if(!pref.low&&G.scene==='play'&&last){
   G.debt=clamp((G.debt||0)+(now-last>30?2:-1),0,70)
   if(G.debt>=60)G.light=true
   if(!G.debt)G.light=false
  }
  controller(now)
+ if(G.loading)return requestAnimationFrame(frame)
  const dt=Math.min(.08,(now-last)/1000);last=now
  // Limit decorative work on waiting screens without throttling controls
  // or the fixed-step accumulator during a shot.
@@ -225,13 +248,13 @@ function frame(now){
  if(quiet&&now-(G.lastScenePaint||0)<32&&ui.firstChild===G.lastScreen)return requestAnimationFrame(frame)
  G.lastScreen=ui.firstChild;G.lastScenePaint=now
  if(G.scene!=='pause'&&pref.motion&&now-(G.paintTime||0)>(pref.low?125:50)){
-  G.paintTime=now;paintHeads();demoFrame()
+  G.paintTime=now;paintHeads()
  }
- if(!pref.motion&&$('demo'))demoFrame()
+ if($('demo'))demoFrame()
  simulation(dt)
- const scene=G.scene,arena=['play','results','pause','plan'].includes(scene)
+ const scene=G.scene,arena=['play','results','pause','plan','restart'].includes(scene)
  const backdrop=sky(G.chapter-1)
- if(backdrop.complete&&backdrop.naturalWidth)G.currentSky=backdrop
+ if(backdrop.ready)G.currentSky=backdrop
  drawSky(ctx,G.currentSky||sky(11),{chapter:G.chapter,stage:arena?(G.level.boss?16:G.level.stage):1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low||G.light})
  if(arena)drawPlay(ctx,dt)
  else if(scene==='home')drawTitle()

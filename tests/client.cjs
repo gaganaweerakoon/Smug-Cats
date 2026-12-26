@@ -48,7 +48,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.touchscreen.tap(960,396)
  await p.waitForFunction(()=>G.sim.status!=='flight')
  await p.keyboard.press('r');if(await p.evaluate(()=>G.scene==='play'&&G.finish>0))await scene('results')
- if(await p.evaluate(()=>G.scene!=='play'))await click('retry')
+ if(await p.evaluate(()=>G.scene==='restart'))await click('confirmRetry')
+ else if(await p.evaluate(()=>G.scene!=='play'))await click('retry')
  const solveFirst=async()=>{
   for(const m of require('../docs/hunts.json')['A01-01'].moves){
    await click('choose:'+m.hero)
@@ -73,7 +74,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.reload();await cmd('start:1').waitFor();assert.equal(await p.evaluate(()=>profile.slot),2)
  await click('saves');await click('options');await click('aim');await click('saves')
  await click('restore');assert.equal(before,await p.evaluate(()=>profile.export()))
- await click('reset');assert.equal(await p.evaluate(()=>frontier()),0)
+ await click('reset');await click('confirmErase');assert.equal(await p.evaluate(()=>frontier()),0)
  await click('slot:1');assert.equal(before,await p.evaluate(()=>profile.export()))
  await click('home');await click('practice');await p.selectOption('#pShape','3');await p.selectOption('#pMat','ice');await p.selectOption('#pAim','0')
  await click('yard');assert(await p.evaluate(()=>G.mode==='practice'&&G.practice.aim===0&&G.sim.items.some(o=>o.mat==='ice')))
@@ -90,6 +91,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
   for(let i=0;i<101;i++){
    const start=performance.now()
    document.querySelector('[data-act="retry"]').click()
+   document.querySelector('[data-act="confirmRetry"]').click()
    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
    if(G.sim.phase!==1||G.sim.time||G.sim.status!=='ready')throw Error('Reset')
    if(i)times.push(performance.now()-start)
