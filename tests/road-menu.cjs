@@ -33,7 +33,7 @@ const {pathToFileURL}=require('node:url')
   assert.equal(await page.evaluate(()=>profile.export()),original)
   await tap('reset');await tap('confirmErase')
   assert.equal(await page.evaluate(()=>data.tutorials.length),0)
-  for(const [ch,goal] of [[4,24],[7,54],[10,90],[13,132]]){
+  for(const [ch,goal] of [[4,20],[7,40],[10,60],[13,80]]){
    const n=(ch-1)*6
    const below=await page.evaluate(({n,ch,goal})=>{
     data.records={}

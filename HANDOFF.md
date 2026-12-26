@@ -6,6 +6,10 @@ Read the [mobile report](docs/MOBILE_SIZE.md) and [build guide](docs/BUILD.md). 
 
 The [Android APK](android/README.md) is committed under android alongside the native wrapper and adaptive launcher artwork. Rebuild it separately after future game changes. Keep the signing key private. Android installation and gameplay remain unverified for version 1.0.
 
+## Android 1.1.2
+
+Version code 4 lowers the chapter requirements to 20, 40, 60 and 80 campaign moons. The HUD, map, briefing and results use the current save to show the next goal. Existing chapter visits and best ratings still count. The regression suite was skipped at the owner’s request.
+
 ## Android 1.1.1
 
 Version code 3 decouples trajectory dots from tutorial history. Keep the user’s aim preference, Practice override and No dots challenge. The top-right question mark gives a shot hint without changing the aim. The separate assist controls are gone. No gameplay tests were run for this patch at the owner’s request.

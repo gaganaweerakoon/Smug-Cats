@@ -2,7 +2,7 @@
 
 [Download Smug-Cats.apk](https://github.com/gaganaweerakoon/Smug-Cats/raw/refs/heads/main/android/Smug-Cats.apk) · [Launcher icon](res/drawable-nodpi/ic_launcher.png)
 
-Version 1.1.1 uses package `com.gaganaweerakoon.smugcats` and version code 3. The APK targets Android 15 and declares Android 8.0 as the minimum. Use an up-to-date Android System WebView with AVIF and Web Audio support. This is a directly distributed, signed APK. No device installation or Android gameplay tests have been performed.
+Version 1.1.2 uses package `com.gaganaweerakoon.smugcats` and version code 4. The APK targets Android 15 and declares Android 8.0 as the minimum. Use an up-to-date Android System WebView with AVIF and Web Audio support. This is a directly distributed, signed APK. No device installation or Android gameplay tests have been performed.
 
 The Android app bundles the game and its media. No internet or broad storage permission is requested. It uses landscape orientation, immersive mode and the system file picker for JSON saves. Android Back routes to the game during play and backgrounds the app at Home. The vibration permission supports optional haptics.
 

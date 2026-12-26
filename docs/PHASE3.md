@@ -35,7 +35,9 @@ The 103 phases use authored bay plans. Grounded feet are destructible sockets. E
 | 12 · Fortress | Work through interlocked steel, bracing and projectile fans |
 | 13 · Sunrise | A stepped mirror room leads to the four-wave seal fight |
 
-## Moon gates
+## Original Phase 3 moon gates
+
+Android 1.1.2 supersedes these figures. See the current requirements in the [README](../README.md).
 
 | Chapter | Completed levels before gate | Required best moons | Average needed | Two moons on every earlier level |
 |---|---:|---:|---:|---:|

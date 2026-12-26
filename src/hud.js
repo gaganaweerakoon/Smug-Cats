@@ -46,6 +46,7 @@ function draw(paint,s,left){
  ${coin(143,52,36,'<path d="M-9-8A13 13 0 1 1-12 5" fill="none" stroke="#ffe5ac" stroke-width="5" stroke-linecap="round"/><path d="M-15-17-15-3-1-5Z" fill="#ffe5ac"/>')}
  <path d="M195 19 L331 18 324 23 338 23 327 40 191 42 199 34 191 35Z" fill="#b83728"/>
  <text x="201" y="36" class="small">${label}</text><text x="193" y="72" class="heavy strong" font-size="${Math.min(21,222/d.name.length)}">${d.name}</text>
+ ${G.mode==='campaign'&&!G.replay?'<text x="14" y="113" font-size="20" class="strong gold">'+nextGoal()+'</text>':''}
  </g>
  <path d="M362 25H937L955 48 937 72H362L349 48Z" fill="#100e22" stroke="url(#g)" stroke-width="2"/>
  <path d="M366 29H935L949 48 935 68H366L354 48Z" fill="url(#wave)" stroke="#977042"/>
@@ -154,6 +155,11 @@ function results(){
  const tally='<div class="tally">'+cap(caption)+'<strong>'+scoreText(s.score)+' pts</strong>'+bonusLine+
   (!practice?moonAwards(l):'')+'<div class="'+(pb?'personal':'')+'">'+details+'</div></div>'
  const news=[]
+ if(G.mode==='campaign'&&!finished&&!G.replay&&!opened){
+  const stage=hunts[G.index+1]
+  if(won&&available(stage)&&!missingMoons(chapterOf(frontier())))news.push('Level '+stage.chapter+'–'+pad(stage.stage)+' open · No more moons needed')
+  else news.push(nextGoal())
+ }
  if(opened)news.push('Chapter '+pad(opened)+' unlocked · '+regions[opened-1])
  if(G.mastered.length)news.push('Star charm · '+G.mastered.map(i=>heroes[i][0]).join(', '))
  news.push(...G.earned)

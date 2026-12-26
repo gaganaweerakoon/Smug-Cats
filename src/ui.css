@@ -189,6 +189,8 @@ body{
 .roadAlt,.roadAction{height:84px;min-width:262px;font:31px serifA;gap:15px}
 .roadAction{font-size:34px;min-width:288px}
 .roadProgress{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:585px;gap:9px;font:30px serifA}
+.roadProgress small,.roadClears{width:100%;font:22px/1.2 sans;color:#ffdb91}
+.roadClears{display:flex;align-items:center;justify-content:center;gap:15px}
 .roadProgress progress{appearance:none;height:16px;width:355px;border:2px solid #b88651;border-radius:20px;overflow:hidden;background:#070f1f}
 .roadProgress progress::-webkit-progress-bar{background:#070f1f}
 .roadProgress progress::-webkit-progress-value{background:linear-gradient(#ffeb98,#e77f2a)}

@@ -13,7 +13,7 @@ const frontier=()=>{let n=hunts.findIndex(l=>!data.records[l.id]);return n<0?hun
 const total=(arr=hunts)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
 // Gates check the player's best campaign moons. Preserve access when an
 // older slot already contains a clear or a first visit in that chapter.
-const moonGates={4:24,7:54,10:90,13:132}
+const moonGates={4:20,7:40,10:60,13:80}
 function missingMoons(ch){
  const required=moonGates[ch],first=hunts[(ch-1)*6]
  if(authoring||!required||data.records[first.id]||data.tutorials.includes(first.id))return 0
