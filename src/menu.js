@@ -250,34 +250,43 @@ function intro(manual=false){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index
  const kind=G.mode==='campaign',teach=manual||!familiarCat(i)
  G.focus=i;G.demo=G.anim
- screen('intro',wrap(cap((kind?'Chapter '+pad(l.chapter)+'   /   ':'')+l.name)+'<h1>'+(l.boss?ch.boss:kind&&l.stage===1?ch.name:heroes[i][1])+'</h1>'+
- (l.boss?row(portrait(l.chapter-1,126),l.chapter===7?portrait(13,126):'',heroIcon(i,134))+'<p>“'+ch.taunt+'” &nbsp; “'+ch.retort+'”</p>':
- !teach?heroIcon(i,128):lessonCanvas(i)+(n===0?'<p>Pull left and release. Tap in flight when the ring appears.</p>':''))+
- '<p class="gold">'+(l.armor?l.hint:l.phases[0].objective)+'</p><p>'+(l.boss||!teach?l.phases[0].objective:heroes[i][1]+' · '+lessons[i][0]+' · '+lessons[i][1])+'</p>'+
- '<small>'+(l.fixed?'Fixed order':'Choose any queued head before each throw')+' · Three moons at '+scoreText(l.medals[2])+'</small>'+
- row(button('Home','home'),button('Prepare','prepare'),button('Skip to sling','begin','prime')),'large'))
+ const lesson=!l.boss&&teach
+ const art=l.boss?'<div class="rivals">'+portrait(l.chapter-1,226)+(l.chapter===7?portrait(13,226):'')+'</div><p>“'+ch.taunt+'”</p>':
+  lesson?lessonCanvas(i)+'<p>'+(n===0?'Pull left and release. Tap in flight at the ring.':lessons[i][1])+'</p>':heroIcon(i,336)
+ const title=l.boss?ch.boss:l.name
+ const chapter=kind?'Level '+l.chapter+'–'+pad(l.stage):l.id
+ const lead=l.boss?'“'+ch.retort+'”':lesson?heroes[i][0]+' · '+heroes[i][1]:kind&&l.stage===1?ch.name:heroes[i][1]
+ const task=l.armor?l.hint:l.phases[0].objective
+ court('intro',title,'<div class="briefing"><div class="on">'+art+'</div><div>'+cap(chapter+(l.boss?' · '+l.name:''))+
+ '<h3>'+lead+'</h3><p>'+task+'</p><small>Three moons at '+scoreText(l.medals[2])+' pts</small></div></div>',
+ row(button(l.fixed?'Squad':'Choose squad','prepare'),button('To sling','begin','prime')))
 }
 function begin(){
  if(!authoring&&!data.tutorials.includes(G.level.id)&&['campaign','trial','extra'].includes(G.mode)){data.tutorials.push(G.level.id);save()}
  hud()
 }
 function prepare(){
- const l=G.level,s=G.sim
- screen('prepare',wrap(cap(l.id+' · '+l.name)+heading('Choose your lead',button('Home','home'),button('To sling','begin','prime'))+
- '<p>'+s.level.phases[s.phase-1].objective+'</p><small>'+(l.fixed?'Fixed order. The first head leads.':'Choose the next throw here or switch at the sling. Counts show reserves including the lead.')+'</small>'+
- '<div class="lineup">'+[...new Set(s.squad)].map(i=>gated(!l.fixed,heroIcon(i,91)+heroes[i][0]+' × '+s.squad.filter(j=>i===j).length,'lead:'+i,'portrait '+(i===G.selected?'on':''))).join('')+'</div>'+
- '<p class="gold">'+heroes[G.selected][1]+' · '+lessons[G.selected].slice(0,2).join(' · ')+'</p>'+button('Try the timing','timing','br'),'wide'))
+ const l=G.level,s=G.sim,picks=[...new Set(s.squad)]
+ const lineup=picks.map(i=>{
+  const label=heroIcon(i,128)+heroes[i][0]+'<b>×'+s.squad.filter(j=>i===j).length+'</b>'
+  return gated(!l.fixed,label,'lead:'+i,'pick'+(i===G.selected?' on':'')).replace('<button ','<button aria-pressed="'+(i===G.selected)+'" ')
+ }).join('')
+ court('prepare',l.fixed?'Fixed squad':'Choose a lead',
+ '<p>'+l.name+' · '+s.level.phases[s.phase-1].objective+'</p><div class="lineup'+(picks.length>7?' fullTeam':'')+'">'+lineup+'</div>'+
+ '<p><b class="gold">'+heroes[G.selected][1]+'</b> · '+lessons[G.selected][1]+'</p>',
+ row(button('Try the timing','timing'),button('To sling','begin','prime')))
 }
 function ending(){
  G.chapter=1
- screen('ending','<div class="dawn"><div class="choir">'+heroes.map((_,i)=>heroIcon(i,140)).join('')+'</div>'+
- '<h1>At last, breakfast.</h1><p>The bell rings. The sun returns. Thirteen heroes settle into the very same patch of light.</p><p>By unanimous vote, breakfast is postponed until after the nap.</p>'+
+ const band=heroes.map((_,i)=>heroIcon(i,180))
+ screen('ending','<div class="dawn court"><div class="choir">'+row(...band.slice(0,7))+row(...band.slice(7))+'</div>'+
+ '<h1>At last, breakfast.</h1><p>The sun returns. Thirteen heroes settle into the same patch of light.</p><p>By unanimous vote, breakfast is postponed until after the nap.</p>'+
  row(button('Moon road','map'),button('Credits','credits','prime'))+'</div>')
 }
 function credits(){
- screen('credits',wrap(cap('The Thirteen Moons')+'<h1>Smug Cats</h1>'+heroIcon(3,154)+
- '<p>Original concept, photographic references and demon portraits supplied by the game creator.</p><p>Physics by Planck.js · Original instrumental score made with Sound · Landscapes made with GPT Images</p><small>Permanent Marker · Alegreya · Nunito Sans</small>'+
- row(button('Home','home'),button('Challenges','modes','prime'))))
+ court('credits','Smug Cats','<div class="brief">'+heroIcon(3,196)+cap('The Thirteen Moons')+
+ '<p>Original concept, photographs and demon portraits supplied by the game creator.</p><p>Physics by Planck.js · Original score made with Sound · Landscapes made with GPT Images</p><small>Permanent Marker · Alegreya · Nunito Sans</small></div>',
+ row(button('Honors','badges'),button('Challenges','modes','prime')))
 }
 
 function classic(ch=1){

@@ -98,9 +98,11 @@ function updateDock(){
 
 function pause(){
  G.aiming=G.drag=false;pointers.clear()
- screen('pause',wrap(cap('Paused · '+G.level.id)+'<h1>'+G.level.name+'</h1><p>'+G.level.hint+'</p><p class="gold">'+heroes[G.selected][3]+'</p><small>Pull back and release. Return to cancel. Tap a target in flight. Press R to retry.</small>'+
- (G.sim.status==='ready'&&!G.replay?row(button('Precision aim','plan'),button('Squad & timing','prepare')):'')+
- row(button(sound.label(),'sound','textBtn'),button('Home','home'),button('Exit','leave'),button('Restart','retry'),button('Resume','resume','prime')),'large'))
+ const ready=G.sim.status==='ready'&&!G.replay,i=G.selected,l=G.level
+ court('pause','Paused','<div class="rest"><div>'+heroIcon(i,282)+'<h3>'+heroes[i][1]+'</h3><p>'+heroes[i][3]+'</p></div>'+
+ '<div>'+cap(l.armor?'Level '+l.chapter+'–'+pad(l.stage):l.id)+'<h3>'+l.name+'</h3><p>'+l.hint+'</p>'+
+ (ready?row(button('Precision aim','plan'),button('Squad & timing','prepare')):'')+'</div></div>',
+ row(button('Exit','leave'),button('Restart','retry'),button('Resume','resume','prime')),button(sound.label(),'sound','roadBack'))
 }
 function leave(){
  if(G.mode==='classic')return classic(G.level.chapter)
@@ -114,11 +116,11 @@ function planner(){
  if(G.sim.status!=='ready'||G.replay)return
  pointers.clear();G.drag=false
  const num=(label,id,v,min,max,step=1)=>'<label>'+label+' <input id="'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>'
- screen('plan',wrap(cap(heroes[G.selected][0]+' · '+heroes[G.selected][1])+'<h2>Precision aim</h2>'+
+ court('plan','Precision aim',cap(heroes[G.selected][0]+' · '+heroes[G.selected][1])+
  row(num('Angle °','angle',+G.angle.toFixed(2),-55,89,'any'),num('Power %','strength',+(G.power*100).toFixed(2),.1,100,'any'))+
- '<p>Optional timed cast</p><small>Leave blank to cast by hand. One tick is 1/60 second. Aim from the upper left of the arena or leave both coordinates blank to fire forward.</small>'+
- row(num('Tick','tick','',0,223),num('X','tx','',0,1280),num('Y','ty','',0,720))+
- row(button('Cancel','resume'),button('Preview','adjust'),button('Launch','fire','prime')),'large'))
+ '<h3>Optional timed cast</h3><p>Leave the tick blank to cast by hand. Each tick lasts 1/60 second.<br>Measure from the top left, or leave X and Y blank to cast forward.</p>'+
+ row(num('Tick','tick','',0,223),num('X','tx','',0,1280),num('Y','ty','',0,720)),
+ row(button('Cancel','resume'),button('Preview','adjust'),button('Launch','fire','prime')),'','pause')
 }
 function applyShot(fire){
  const read=id=>$(id).value===''?null:$(id).valueAsNumber

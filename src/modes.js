@@ -95,8 +95,10 @@ function options(){
  row(button('How to play','guide'),button('Practice','practice','prime')),button('Saves','saves','roadBack'))
 }
 function guide(){
- screen('guide',wrap(cap('Field notes')+'<h1>The art of flying</h1><p>Pull left and release. Drag back to cancel. Dots predict open air. Strike gold marks, spare cyan shields. Break the guards inside the towers. Each spare cat adds 1,500 points on the Moon road.</p><p>Tap a cat to swap. Tap a target in flight to cast. Each new cat gets one timing cue. Space fires forward. Pinch or scroll to zoom. Drag empty space to inspect.</p><p>Arrows set angle and power. Shift makes fine changes. Enter fires, Space casts, 1–9 select, R retries. Escape cancels or pauses.</p><small>Controller · D-pad to aim or navigate, A to launch or select, X to cast, B to cancel, Start to pause.</small>'+
- row(button('Options','options'),button('Tutorial','lesson'),button('Practice','practice','prime')),'large'))
+ court('guide','How to play','<div class="notes"><div>'+menuIcon('practice')+'<h3>Launch</h3><p>Tap a cat to swap. Pull left and release. Drag back to cancel.</p><p>Tap a target in flight to cast. Pinch to zoom and drag empty space to look around.</p></div>'+
+ '<div>'+menuIcon('modes')+'<h3>Strike</h3><p>Break guards inside towers. Hit gold marks and spare cyan shields.</p><p>On Moon Road, each cat left in reserve adds 1,500 points.</p></div>'+
+ '<div>'+menuIcon('options')+'<h3>Controls</h3><p>Arrows aim. Shift fine-tunes. Enter fires, Space casts, 1–9 select. R retries, Esc cancels or pauses.</p><p>Use the D-pad to aim, A to fire, X to cast, B to cancel and Start to pause.</p></div></div>',
+ row(button('Options','options'),button('Tutorial','lesson'),button('Practice','practice','prime')))
 }
 function saves(){
  if(authoring)return toast('Temporary session. Reopen without #authoring for saves.')
