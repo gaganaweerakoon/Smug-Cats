@@ -1,5 +1,9 @@
 # Controls
 
+Play in landscape. Turn your device sideways or widen the window until the game appears. If you rotate to portrait during a shot, the game pauses. Turn back and tap **Resume** to keep playing.
+
+Use the paw to open saves, the speaker to toggle sound and the gear to open Options. **First flight** starts a new campaign. **Continue** opens your next encounter.
+
 | Action | Mouse or touch | Keyboard |
 |---|---|---|
 | Aim | Pull the head away from the tower, left of the sling | Up and Down change angle, Left and Right adjust power. Hold Shift for fine steps |

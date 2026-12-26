@@ -2,19 +2,19 @@
 
 The dawn bell is missing. The village has missed breakfast. Launch a squad of smug heads into thirteen regions and get the sun back.
 
-![Moon road](docs/evidence/road.jpg)
+![Smug Cats landscape title screen](docs/evidence/title.jpg)
 
 [Play on ChatGPT Sites](https://smug-cats-thirteen-moons-armor.bountifulchant16.chatgpt.site) · Owner access required. Use the slot menu to export before switching sites.
 
 ## Play offline
 
-Open **Smug-Cats.html** from the playable download in a modern Chromium browser. Extract the ZIP first. No installer, account or network connection is required. Use landscape on phones. A browser that displays HTML as text needs to open it as a web page.
+Open **Smug-Cats.html** from the playable download in a modern Chromium browser. Extract the ZIP first. No installer, account or network connection is required. The game requires a landscape window. Turn your phone sideways or widen the window to play. A browser that displays HTML as text needs to open it as a web page.
 
 Choose **First flight** and **Skip to sling**. Drag the loaded head left and slightly down. Release to launch. Tap a target in flight to curve the water arc. Aim for the guards inside the towers. Drag back to the cradle to cancel. Open **Pause → Precision aim** for a numeric launch and an optional timed ability.
 
 - **Continue** resumes at the first unfinished stage. **Moon road** shows the route and individual stage records. The Moon road now has six encounters per chapter, ending in a boss fight. Start with Tanjiro and Nezuko. Tap a hopping reserve or its portrait to switch. Clear each room. Watch for blue eyes and the health bar below injured guards. Each unused cat earns 1,500 points on victory. The bar shows the three moon thresholds.
 - **Heroes** lets you rehearse all 13 abilities. The demo waits at each ring for a tap. **Challenges** leads to trials, duels and score runs. **Challenges → Classic road** keeps all 208 original levels, replays and scores. The shorter campaign tracks progress separately.
-- **Options** includes help, trajectory length, separate volume controls and motion settings. The top-right slot button handles saves. Export before moving the game, switching browsers or clearing site data. The preview and downloaded game have separate storage.
+- **Options** includes help, trajectory length, separate volume controls and motion settings. The paw at the top left opens saves. The speaker and gear at the top right control sound and options. Export before moving the game, switching browsers or clearing site data. The preview and downloaded game have separate storage.
 - The workshop edits device-local portraits. Revert a portrait to see the supplied version. Original photos and drawings are bundled.
 
 The **source download** is a continuation of main at aee734c. Install Node 24 and npm 11, run `npm ci` and `npm run build`, then open `dist/Smug-Cats.html`. The web build in `dist/site` loads artwork and tracks on demand. The old recovery archive is excluded from the current distribution.
