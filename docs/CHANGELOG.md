@@ -1,3 +1,9 @@
+# Moon Road and Heroes
+
+- Redesigned the landscape chapter map and stage selection with previews of the actual opening fortresses. Chapters 4, 7, 10 and 13 now require 24, 54, 90 and 132 campaign moons.
+- Added looping hero demonstrations, interactive replay and a distinct synthesized launch call for each cat.
+- Kept menus interactive while artwork loads and added confirmation before restarting an active attempt or resetting a save slot.
+
 # Mobile armor campaign from aee734c
 
 - Added independent supported bays and stepped arches, dynamic load-bearing joints, localized blasts, material counters and 103 phase layouts across the 78 encounters.

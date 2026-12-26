@@ -20,6 +20,9 @@ export CHROMIUM_PATH="$(node -e "import('@sparticuz/chromium').then(m=>m.default
 sha256sum -c docs/sprites.sha256
 npm run test:browser
 node tests/title.cjs
+node tests/road-menu.cjs
+node tests/showcase.cjs
+node tests/meows.cjs
 npm run test:hunts
 node tests/gallery.cjs dist/Smug-Cats-Portraits.html
 node tests/portraits.cjs
@@ -41,6 +44,8 @@ node tests/journey.cjs
 ~~~
 
 The last two tests optionally accept a path to a separate copy of the offline file. The journey advances the browser frame clock and uses DOM controls. The client check uses normal timing. Rebuild the optional asset inventory with `node tools/manifest.cjs` and ImageMagick 7. The documented scenario and save schemas are in API.md, PHYSICS.md, LEVEL_AUTHORING.md and SAVE_FORMAT.md.
+
+The small menu texture is checked in. After changing chapter paintings or enemy sprites, regenerate it with `node tools/road-atlas.cjs` using CHROMIUM_PATH and rebuild.
 
 ## Development
 

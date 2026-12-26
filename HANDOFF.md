@@ -1,5 +1,7 @@
 # Smug Cats · Mobile armor handoff
 
+Moon Road uses a small texture for its map and six fortress previews per chapter. Chapter entry checks in src/play.js use cumulative campaign moons and preserve previous first-stage visits and clears. Heroes demonstrations in src/showcase.js run a separate simulation. Only interactive lessons wait for player input. Menu artwork loads asynchronously on the hosted build. Recheck navigation, slot erasure, restart cancellation, audio, and gate boundaries with the commands in docs/BUILD.md.
+
 The landscape title update follows 45e3922. It keeps the same save keys and 16:9 arena. The title adapts to wider phones, with the save paw at top left, sound and settings at top right, and five destinations below. Portrait blocks the stage and pauses active play until the player returns to landscape and taps Resume. Run `node tests/title.cjs` with CHROMIUM_PATH set to check the menu and rotation. The base gameplay measurements in docs/TEST_REPORT.md predate the title update.
 
 The active campaign is the A scorebook, 13 chapters of six encounters. H and Classic scores remain in the version 2 profile. The GitHub starting point was aee734c0641f4e94dc8db98ca3a5f9144cadec6a. Keep the original photographs, left-facing sprites and masked boar head. Never unpack the recovery ZIP into this checkout.

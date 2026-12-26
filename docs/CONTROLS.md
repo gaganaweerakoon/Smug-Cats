@@ -14,8 +14,10 @@ Use the paw to open saves, the speaker to toggle sound and the gear to open Opti
 | Choose a head | Tap a hopping reserve, select its icon, or open Pause → Squad & timing to see all choices | 1–9 select by position, or Tab and Enter |
 | Inspect | Wheel or pinch, drag empty space while zoomed, tap the crosshair to reset | + or −, 0 restores the overview |
 | Pause | Top left | Escape after canceling inspection or aim |
-| Retry | Circular arrow | R |
+| Restart an active attempt | Circular arrow, then Restart | R, then choose Restart. Escape cancels |
 | Menus | Tap buttons | Tab, Shift+Tab, Space, Enter. Escape returns or resumes |
+
+**Resetting a slot** erases its progress and recovery copy. Check the slot number in the confirmation before selecting **Erase slot**.
 
 A standard mapped gamepad uses the D-pad to navigate or aim, A to select or launch, B to cancel, X to cast, shoulder buttons to cycle the squad and Start to pause. Text entry and fine settings work best with a keyboard or touch. Controller behavior has no physical device certification.
 
