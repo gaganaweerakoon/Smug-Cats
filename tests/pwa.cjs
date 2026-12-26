@@ -25,6 +25,11 @@ const server=http.createServer((req,res)=>{
   await p.goto(url);await tap('options')
   const manifest=await p.evaluate(()=>fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json()))
   assert.equal(manifest.orientation,'landscape')
+  assert(await p.evaluate(()=>window.screen instanceof Screen))
+  if(await p.evaluate(()=>document.fullscreenEnabled)){
+   await tap('fullscreen');await p.waitForFunction(()=>!!document.fullscreenElement)
+   await tap('fullscreen');await p.waitForFunction(()=>!document.fullscreenElement)
+  }
   await p.locator('[data-opt=haptics]').check()
   await tap('offline')
   await p.waitForFunction(()=>$('toast').textContent.includes('unavailable'))

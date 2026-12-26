@@ -75,7 +75,7 @@ function hud(){
  if(ready&&q.length>8&&G.queuePage>=Math.ceil(q.length/7))G.queuePage=0
  const group=q.length>8?q.slice(G.queuePage*7,G.queuePage*7+7):q
  const queue=group.map(i=>'<button data-act="choose:'+i+'" aria-label="'+heroes[i][0]+'" aria-pressed="'+(ready&&G.selected===i)+'" '+(!ready||G.replay||l.fixed&&s.squad[0]!==i?'disabled':'')+' class="'+(ready&&G.selected===i?'on':'')+'">'+heroIcon(i,88)+'<b>'+s.squad.filter(v=>v===i).length+'</b></button>').join('')+(ready&&q.length>8?button(G.queuePage?'‹ 1':'2 ›','more','square'):'')
- screen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div></div>')
+ renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div></div>')
  updateDock()
 }
 function updateDock(){
@@ -176,7 +176,7 @@ function askReset(erase){
  const title=erase?'Erase slot '+profile.slot+'?':series?'Restart the run?':'Restart this level?'
  const detail=erase?'All progress and the recovery copy for this slot will be erased. This cannot be undone.':
   series?'Your current run will end. Start again from the first fight?':'You’ll lose this attempt. Your best score and moons are safe.'
- screen(erase?'eraseSlot':'restart',wrap('<div role="alertdialog" aria-labelledby="resetTitle" aria-describedby="resetDetail">'+
+ renderScreen(erase?'eraseSlot':'restart',wrap('<div role="alertdialog" aria-labelledby="resetTitle" aria-describedby="resetDetail">'+
   '<h2 id="resetTitle">'+title+'</h2><p id="resetDetail">'+detail+'</p>'+
   row(button('Cancel','cancelReset','soft'),button(erase?'Erase slot':'Restart',erase?'confirmErase':'confirmRetry','prime'))+'</div>','confirmPanel'))
  ui.querySelector('[data-act="cancelReset"]').focus({preventScroll:true})

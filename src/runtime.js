@@ -7,7 +7,8 @@ function sky(index,revisit=false){
   im=new Image()
   im.decoding='async'
   im.src=pack.bg[index]
-  im.decode().then(()=>{im.ready=true},()=>{im.failed=true})
+  im.loaded=im.decode().then(()=>{im.ready=true},err=>{im.failed=true;throw err})
+  im.loaded.catch(()=>{}) // optional chapter paintings may fail while offline
  }
  if(revisit||!paintings.has(index)){
   paintings.delete(index)
@@ -261,7 +262,7 @@ function frame(now){
  else if(scene==='home')drawTitle()
  requestAnimationFrame(frame)
 }
-Promise.all([art.hero.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).decode()]).then(()=>{
+Promise.all([art.hero.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).loaded]).then(()=>{
  $('loading').remove();home();if(profile.warning)toast(profile.warning,5000);requestAnimationFrame(frame)
 }).catch(err=>{console.error(err);$('loading').innerHTML='<div>Could not load the artwork.'+row(button('Retry','retry','prime'))+'</div>'
  $('loading').querySelector('button').onclick=()=>location.reload()})

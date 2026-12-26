@@ -8,7 +8,8 @@
 .dojo header,.dojo header nav,.choice,.transport,.scrollCast,.technique{display:flex;align-items:center}
 .dojo header{height:98px;justify-content:space-between;padding:0 30px}
 .dojo header nav{gap:14px}
-.dojo header .square{height:74px;width:74px}
+.dojo header .square{height:86px;width:86px}
+.dojo .roadBack{min-height:86px}
 .dojo h1{position:absolute;left:300px;right:360px;font:59px/1 brush;text-transform:uppercase;color:#fff0b5;paint-order:stroke fill;-webkit-text-stroke:10px #2b1629;text-shadow:0 6px #bc3522,0 10px 6px #190d23;margin:0}
 .champion{position:absolute;top:95px;left:18px;width:442px}
 .effigy{position:relative;height:278px;display:grid;place-items:center;isolation:isolate}
@@ -19,13 +20,13 @@
 .champion h2{position:relative;margin:-9px 0 0;font:64px/1.1 brush;paint-order:stroke fill;-webkit-text-stroke:9px #211629;color:#fff0be;transform:rotate(-3deg)}
 .rank{height:52px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--gold);font:27px serifA}
 .choice,.transport{gap:9px;justify-content:center}
-.choice button,.transport button{height:78px;font:30px serifA;white-space:nowrap;padding:0 21px}
-.theatre{position:absolute;left:477px;right:36px;top:105px}
+.choice button,.transport button{height:88px;font:30px serifA;white-space:nowrap;padding:0 21px}
+.theatre{position:absolute;left:477px;right:36px;top:99px}
 .technique{background:linear-gradient(95deg,#091528ee 50%,#14223b88);justify-content:space-between;padding:0 18px;height:59px;border-left:6px solid var(--aura)}
 .technique h3{font:37px serifA;color:var(--aura);margin:0}
 .technique span{font-size:24px}
 .theatre .rehearse{width:100%;border-radius:2px;border:4px solid #f4c271;outline:2px solid #321620;outline-offset:-7px;margin:0 auto}
-.instruction{height:52px;font-size:25px;display:grid;place-items:center}
+.instruction{height:48px;font-size:25px;display:grid;place-items:center}
 .transport button{flex:1}
 .transport .prime{flex:1.16}
 .scrollCast{height:113px;position:absolute;inset:auto 0 0;padding:0 11px;justify-content:space-evenly;border-top:3px solid #f0bd69;background:linear-gradient(#20263d,#050d1b 88%)}

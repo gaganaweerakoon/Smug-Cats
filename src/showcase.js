@@ -64,7 +64,7 @@ function castDemo(a){
 function demoTap(){
  const a=G.lesson
  if(!a)return
- if(a.auto&&!a.wait)return toggleShowcase()
+ if(a.auto&&(a.paused||!a.wait))return toggleShowcase()
  if(a.wait){
   a.auto=false;a.paused=false;a.silent=false
   castDemo(a);demoFrame()

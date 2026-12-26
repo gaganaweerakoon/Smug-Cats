@@ -148,7 +148,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .journey header,.journey footer{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 35px}
 .journey header{height:116px;top:0}
 .roadTitle{position:absolute;left:50%;transform:translateX(-50%);width:810px;pointer-events:none}
-.roadTitle h1{font:72px/1 brush;text-transform:uppercase;color:#ffefbb;paint-order:stroke fill;-webkit-text-stroke:10px #2b1629;text-shadow:0 6px #c13a26,0 10px #311628,0 12px 12px #120d20;transform:rotate(-2deg)}
+.roadTitle h1{font:72px/1.45 brush;text-transform:uppercase;color:#ffefbb;paint-order:stroke fill;-webkit-text-stroke:10px #2b1629;text-shadow:0 6px #c13a26,0 10px #311628,0 12px 12px #120d20;transform:rotate(-2deg)}
 .roadTitle h1:before,.roadTitle h1:after{content:"";display:inline-block;vertical-align:middle;width:66px;height:44px;margin:0 22px 6px;background:#ffd36e;clip-path:polygon(0 0,100% 50%,0 20%,0 42%,92% 65%,5% 64%,10% 81%,100% 76%,19% 100%);filter:drop-shadow(0 3px #6f271c)}
 .roadTitle h1:after{scale:-1 1}
 .roadBack,.roadTotal{min-height:74px;padding:0 24px;font:31px serifA;border-radius:40px;background:linear-gradient(#253550,#0b1326);border:3px solid #e5b364;box-shadow:0 4px #24152b,inset 0 0 0 4px #13172b,0 4px 14px #05102080}
@@ -208,7 +208,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .showdown .fort{width:67%;left:0;object-position:left bottom}
 .forward svg:not(.roadLock){scale:-1 1}
 .journey footer button:disabled{opacity:.72}
-.confirmPanel button{font-size:30px;min-height:85px}
+.confirmPanel button{font-size:30px;min-height:100px}
 .confirmPanel p{margin:25px auto}
 
 /* Secondary destinations. Keep each page in the 1280 × 720 safe stage. */
@@ -279,7 +279,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .saves [data-act=reset]{color:#ffac92}
 
 /* Briefing, lineup and field notes */
-.court.intro h1,.court.plan h1,.court.prepare h1{font-size:48px;line-height:1.15}
+.court.intro h1,.court.plan h1,.court.prepare h1{font-size:48px;line-height:1.45}
 .intro h1:before,.intro h1:after{display:none}
 .briefing,.rest,.notes{display:flex;align-items:center;justify-content:space-evenly;width:1200px;text-wrap:balance}
 .briefing>div:first-child{width:630px}
@@ -317,7 +317,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .choir canvas:nth-child(even){animation-delay:-1.6s}
 
 /* The earned moon phases mirror the live score track. */
-.court.results h1{font-size:57px;line-height:1.15}
+.court.results h1{font-size:57px;line-height:1.45}
 .results .courtBody{gap:8px}
 .verdict{width:1180px;display:flex;align-items:center;justify-content:space-evenly;text-wrap:balance}
 .outcome{width:470px}
@@ -337,3 +337,13 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .awards .lit:nth-child(2) svg{animation-delay:.15s}
 .awards .lit:nth-child(3) svg{animation-delay:.3s}
 .spoils{padding:7px 40px;max-width:1150px;text-wrap:balance;background:linear-gradient(90deg,transparent,#9c2329e3 8%,#9c2329e3 92%,transparent);border-block:2px solid #fdb65e;font:26px/1.1 serifA;color:#ffedaf;animation:stamp .24s .46s both}
+
+/* Make the smallest phones' slot and utility buttons easy to reach. */
+@media(max-height:430px){
+ .profileBadge{height:88px;top:12px;border-radius:45px;padding-left:93px}
+ .profileBadge span,.utilities button{width:92px;height:92px}
+ .utilities{top:10px}
+ .profileBadge:before,.utilities button:before{inset:-4px}
+ .journey .roadBack{min-height:90px}
+ .chapter .homeLink{width:90px}
+}

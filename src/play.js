@@ -79,7 +79,7 @@ function launch(i=G.selected,a=G.angle,p=G.power){
  if(!G.sim.launch(i,a,p))return false
  pulse(12);startCoaching(i)
  G.timed=null
- G.angle=a;G.power=p;G.active=i;G.moves.push({i,a,p,actions:[]});G.aiming=G.drag=false;G.reticle=null;G.queuePage=0;G.manual=false;G.camera={x:640,y:360,z:1};G.breaking=0
+ G.angle=a;G.power=p;G.active=i;G.moves.push({i,a,p,actions:[]});G.aiming=G.drag=false;G.reticle=null;G.queuePage=0;G.manual=false;G.camera={x:640,y:360,z:1};G.breaking=G.hitCount=0
  hud();return true
 }
 function activate(x=null,y=null){
@@ -140,7 +140,7 @@ function simulation(dt){
   s.step();G.step--
   for(const e of s.events.splice(0)){
    G.arena.event(e);sound.effect(e)
-   if(e.type==='break'){if(e.mat==='enemy'&&!G.breaking)pulse(16);G.breaking++;G.focusX=e.x;G.focusY=e.y}
+   if(e.type==='break'){if(e.mat==='enemy'&&!G.hitCount++)pulse(16);G.breaking++;G.focusX=e.x;G.focusY=e.y}
    if(e.type==='impact'&&e.power>.7||e.type==='blast'){G.shake=e.type==='blast'?6:3;G.freeze=s.level.armor?0:pref.motion?.038:0}
    if(e.type==='phase')toast('Phase '+s.phase+'  ·  '+s.level.phases[s.phase-1].objective,2100)
   }

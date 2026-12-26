@@ -4,10 +4,9 @@ async function fullscreen(){
   if(document.fullscreenElement)return await document.exitFullscreen()
   if(!document.documentElement.requestFullscreen)return toast('Use your browser’s full screen or Add to Home Screen.')
   await document.documentElement.requestFullscreen({navigationUI:'hide'})
-  try{await screenOrientation()?.lock?.('landscape')}catch{} // portrait overlay remains the fallback
+  try{await window.screen?.orientation?.lock?.('landscape')}catch{} // portrait overlay remains the fallback
  }catch{toast('Full screen is unavailable in this window.')}
 }
-function screenOrientation(){return window.screen?.orientation}
 // Android's browser Back goes through the same safe cancellation paths as
 // the on-screen controls. Only one extra history entry, removed at Home.
 function backInGame(){

@@ -3,12 +3,14 @@ process.chdir(__dirname)
 const read=f=>fs.readFileSync(f,'utf8')
 const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','showcase','mobile','runtime']
 const script=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>\n'
-const engine=script(read('node_modules/planck/dist/planck.min.js').replace(/\/\/# sourceMappingURL=.*/g,''))
-// Keep shared top-level names for the editor, browser QA and classic scripts.
+// The published Planck UMD retains long local names. Minify without
+// property renaming, unsafe arithmetic rewrites, or removing license notices.
 const {minify_sync}=require('terser')
-const client=scripts.map(f=>script(minify_sync(read('src/'+f+'.js'),{
- compress:{passes:2,unsafe:false},mangle:{toplevel:false},format:{comments:/^!/}
-}).code)).join('')
+const compact=source=>script(minify_sync(source,{
+ compress:{passes:2,unsafe:false},mangle:{toplevel:false},format:{comments:/^!|@license|copyright|@preserve/i}
+}).code)
+const engine=compact(read('node_modules/planck/dist/planck.min.js'))
+const client=scripts.map(f=>compact(read('src/'+f+'.js'))).join('')
 const uri=(n,type)=>'data:'+type+';base64,'+fs.readFileSync('assets/'+n).toString('base64')
 fs.mkdirSync('assets/overrides',{recursive:true})
 const overrides=Object.fromEntries(fs.readdirSync('assets/overrides').filter(n=>/^(hero|boss)\d+\.png$/.test(n)).map(n=>[n.slice(0,-4),uri('overrides/'+n,'image/png')]))
@@ -16,12 +18,14 @@ const sprites=require('./tools/sprites.cjs')()
 
 // Keep the portable build self-contained. Sites can cache the original files
 // separately and fetch only the score, paintings and actors needed for play.
+const shipped=new Set()
 function build(hosted){
  const out=hosted?'dist/site/index.html':'dist/Smug-Cats.html'
  fs.mkdirSync(path.dirname(out),{recursive:true})
  const asset=(n,type)=>{
   if(!hosted)return uri(n,type)
   const url='assets/'+n
+  shipped.add(url)
   fs.mkdirSync(path.dirname('dist/site/'+url),{recursive:true})
   fs.copyFileSync(url,'dist/site/'+url)
   return url
@@ -44,8 +48,10 @@ build(true)
 const site='dist/site/'
 const mobile=['manifest.webmanifest','paw-192.png','paw-512.png']
 for(const f of mobile)fs.copyFileSync('mobile/'+f,site+f)
-const payload=['index.html',...mobile,...fs.readdirSync(site+'assets',{recursive:true})
- .filter(f=>fs.statSync(site+'assets/'+f).isFile()).map(f=>'assets/'+f.replaceAll('\\','/')).sort()]
+const payload=['index.html',...mobile,...[...shipped].sort()]
+const unexpected=fs.readdirSync(site,{recursive:true}).map(f=>f.replaceAll('\\','/'))
+ .filter(f=>fs.statSync(site+f).isFile()&&f!=='sw.js'&&!payload.includes(f))
+if(unexpected.length)throw Error('Unexpected production files. Use an empty output folder: '+unexpected)
 const hash=require('node:crypto').createHash('sha256')
 const worker=read('mobile/sw.js')
 hash.update(worker)

@@ -15,14 +15,15 @@ function paintHeads(){
  }
 }
 window.addEventListener('portraitschange',()=>{for(const cv of ui.querySelectorAll('[data-head]'))cv.painted=false;paintHeads()})
-function screen(scene,s){
+function renderScreen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
  const resize=isWideMenu(G.scene)!==isWideMenu(scene)
- if(!s.includes('id="demo"'))G.lesson=null
  G.scene=scene;if(resize)fit()
  guardBack()
- ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
+ ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'')
+ if(!$('demo'))G.lesson=null
+ sceneAssets(()=>{paintHeads();demoFrame()})
  sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
 }
 const wrap=(s,cls='')=>'<div class="veil"><div class="panel '+cls+'">'+s+'</div></div>'
@@ -63,7 +64,7 @@ function home(){
  const playLabel=done||need?'Moon road':next?'Continue':'First flight'
  const note=done?'Dawn restored':need?'Chapter '+pad(l.chapter)+' needs '+moonGates[l.chapter]+' moons':('Level '+l.chapter+'–'+pad(l.stage)+' · '+l.name)
  const nav=[['map','Moon road'],['heroes','Heroes'],['modes','Challenges'],['practice','Practice'],['badges','Honors']]
- screen('home',`<div class="home">
+ renderScreen('home',`<div class="home">
  <canvas id="castArt" width="700" height="550" aria-hidden="true"></canvas>
  <div class="wordmark">
  <h1 aria-label="Smug Cats"><span>Smug</span><span>Cats</span></h1>
@@ -140,7 +141,7 @@ function worldMap(){
    .replace('<button ','<button aria-label="Chapter '+(i+1)+', '+regions[i]+', '+cost+'" ')
  })
  const goal=need?'Earn '+need+' more '+(need===1?'moon':'moons')+' for Chapter '+pad(ch):n+' / 78 cleared'
- screen('map','<section class="journey">'+roadHeader('Moon Road',0,roadTotal(total(),234))+
+ renderScreen('map','<section class="journey">'+roadHeader('Moon Road',0,roadTotal(total(),234))+
  '<div class="itinerary">'+islands+'</div><footer>'+button(menuIcon('modes')+'Demon duels','duels','roadAlt')+
  '<div class="roadProgress">'+goal+(need?'':'<progress value="'+n+'" max="78"></progress>')+'</div>'+
  button((need?'Replay':'Chapter')+' '+pad(here)+'  ›','map:'+here,'prime roadAction')+'</footer></section>')
@@ -167,18 +168,18 @@ function selectStage(ch){
  const target=ch===13?'':need?crescent+total()+' / '+moonGates[next]+' for Chapter '+pad(next):!nextOpen?'Beat the boss to advance':''
  const prev=gated(ch>1,roadArrow+'Previous','map:'+(ch-1),'roadAlt')
  const forward=ch<13?gated(nextOpen,'Next'+(nextOpen?roadArrow:roadLock),'map:'+next,'roadAlt forward'):button('Moon road','map','roadAlt')
- screen('select','<section class="journey chapter">'+roadHeader(chapters[ch-1].name,ch,roadTotal(total(list),18))+
+ renderScreen('select','<section class="journey chapter">'+roadHeader(chapters[ch-1].name,ch,roadTotal(total(list),18))+
   '<div class="encounters">'+cards+'</div><footer>'+prev+'<div class="roadProgress">'+(target||chapters[ch-1].boss)+'</div>'+forward+'</footer></section>')
  const board=ui.querySelector('.encounters'),im=sky(ch-1)
  const decorate=()=>{if(board.isConnected)board.style.setProperty('--scene','url("'+im.src+'")')}
  if(im.complete&&im.naturalWidth)decorate()
- else im.decode().then(decorate,()=>{})
+ else im.loaded.then(decorate,()=>{})
  paintRoad()
 }
 // Secondary destinations share the road's header and an anchored action row.
 function court(scene,title,body,actions='',right='',back='home'){
  const left=button(roadArrow+(back==='home'?'Home':'Back'),back,'roadBack')
- screen(scene,'<section class="court '+scene+'"><header>'+left+'<div class="roadTitle"><h1>'+title+'</h1></div>'+right+'</header>'+
+ renderScreen(scene,'<section class="court '+scene+'"><header>'+left+'<div class="roadTitle"><h1>'+title+'</h1></div>'+right+'</header>'+
   '<div class="courtBody">'+body+'</div>'+(actions?'<footer>'+actions+'</footer>':'')+'</section>')
 }
 function duels(){
@@ -206,7 +207,6 @@ const joinLines=[
  'Has been banned from three leaf piles.',
  'Took the scenic route. Twice.'
 ]
-const weak=['Keep away from thick iron.','Stone resists the flame.','A bad angle sends the dash wide.','Avoid flat stone faces.','The release takes a moment.','Aim past the wall, not at it.','Start close enough to reach timber.','Leave room for the charges to spread.','Get within 410 pixels of an anchor.','Return before passing your target.','Line up before diving.','Iron barely budges.','Leave four ticks between bends.']
 function collection(i=0,trial=false){
  const open=unlocked(i),l=trials[i],earned=!!record(l)||data.mastery[i]>=5
  const [name,ability,color]=heroes[i],tab=trial?'trials:':'heroes:'
@@ -222,7 +222,7 @@ function collection(i=0,trial=false){
  const status=!open?'Joins at '+hunts[joins[i]].chapter+'–'+pad(hunts[joins[i]].stage):trial?(medal?marks(medal)+' '+scoreText(record(l).score)+' pts':l.name):mastery
  const extra=trial?(record(l)?.moves.length?button('Watch best','watch:trial-'+i):''):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)
  const play=open?button(trial?'Start trial':'Solo trial','trial:'+i,'prime')+extra:button('Moon Road','map','prime')
- screen(trial?'trials':'heroes',`<section class="dojo" style="--aura:${color}">
+ renderScreen(trial?'trials':'heroes',`<section class="dojo" style="--aura:${color}">
   <header>${button(roadArrow+'Home','home','roadBack')}
    <h1>${title}</h1>
    <nav>${button(menuIcon('practice'),'practice','square').replace('<button ','<button aria-label="Practice" ')}
@@ -280,7 +280,7 @@ function prepare(){
 function ending(){
  G.chapter=1
  const band=heroes.map((_,i)=>heroIcon(i,180))
- screen('ending','<div class="dawn court"><div class="choir">'+row(...band.slice(0,7))+row(...band.slice(7))+'</div>'+
+ renderScreen('ending','<div class="dawn court"><div class="choir">'+row(...band.slice(0,7))+row(...band.slice(7))+'</div>'+
  '<h1>At last, breakfast.</h1><p>The sun returns. Thirteen heroes settle into the same patch of light.</p><p>By unanimous vote, breakfast is postponed until after the nap.</p>'+
  row(button('Moon road','map'),button('Credits','credits','prime'))+'</div>')
 }
@@ -294,7 +294,7 @@ function classic(ch=1){
  G.chapter=ch
  const a=(ch-1)*16
  const points=Array.from({length:16},(_,j)=>[114+((j<6?j:j<11?10.5-j:j-10.5))*199,194+Math.floor((j+(j>=11?1:0))/6)*153+22*Math.sin(j*1.75)])
- screen('classic','<div class="atlas"><div class="top">'+heading('Classic · '+chapters[ch-1].name,button('‹ Back','modes'),button('Home','home'))+'</div>'+
+ renderScreen('classic','<div class="atlas"><div class="top">'+heading('Classic · '+chapters[ch-1].name,button('‹ Back','modes'),button('Home','home'))+'</div>'+
  road(points,j=>{
   const l=levels[a+j]
   return gated(available(l),pad(j+1)+'<span class="tag">'+l.name+'</span><span class="rating">'+marks(record(l)?.moons||0)+'</span>','old:'+(a+j),'pin '+(a+j===classicFront()?'here':''))
@@ -302,7 +302,8 @@ function classic(ch=1){
 }
 
 function lessonScreen(i){
- screen('timing',wrap(cap(heroes[i][0])+'<h1>'+heroes[i][1]+'</h1>'+lessonCanvas(i)+
- '<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p><small>Tap a target in flight to aim, or press Space to cast forward.</small>'+
- row(button('Squad','prepare'),button('To sling','begin','prime')),'large'))
+ G.focus=i
+ court('timing',heroes[i][1],'<div class="briefing"><div>'+lessonCanvas(i)+'</div><div>'+
+  cap(heroes[i][0])+'<h3>'+lessons[i][0]+'</h3><p>'+lessons[i][1]+'</p><small>Tap the ring to practice. The shot waits for you.</small></div></div>',
+  row(button('Squad','prepare'),button('Try again','preview'),button('To sling','begin','prime')))
 }
