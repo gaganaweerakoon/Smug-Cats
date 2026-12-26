@@ -5,7 +5,7 @@ const LIMIT=1_000_000, own=(v,k)=>Object.prototype.hasOwnProperty.call(v,k);
 const defaults=()=>({
   version:2, records:{}, mastery:Array(13).fill(0), cosmetics:Array(13).fill(false),
   rewards:[], daily:{}, challenges:{}, tutorials:[],
-  settings:{music:.35,sfx:.7,ambience:.4,mute:false,low:false,motion:true,
+  settings:{music:.35,sfx:.7,ambience:.4,mute:false,haptics:false,low:false,motion:true,
     flash:true,shake:true,contrast:false,slow:false,aim:1}
 });
 function check(condition,field){
@@ -91,6 +91,9 @@ function parse(raw){
   try{data=JSON.parse(raw)}catch{throw Error('The save file is not valid JSON.')}
   object(data,'profile');
   if(data.version>2)throw Error('This save needs a newer version of Smug Cats.');
+  // Existing version 2 files predate opt-in vibration. Keep strict validation
+  // of present values and all other settings, including imported backups.
+  if(data.version===2&&data.settings&&typeof data.settings==='object'&&!own(data.settings,'haptics'))data.settings.haptics=false;
   return validate(data.version===1?migrate(data):data);
 }
 function encode(data){

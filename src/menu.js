@@ -21,6 +21,7 @@ function screen(scene,s){
  const resize=isWideMenu(G.scene)!==isWideMenu(scene)
  if(!s.includes('id="demo"'))G.lesson=null
  G.scene=scene;if(resize)fit()
+ guardBack()
  ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
  sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
 }
@@ -55,7 +56,7 @@ function menuIcon(key){
  return '<svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56" stroke="#271724" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+menuArt[key]+'</svg>'
 }
 function home(){
- G.chapter=12;G.sim=null;G.replay=null;toast('')
+ G.chapter=12;G.arena=G.sim=G.replay=null;toast('')
  const next=frontier(),done=next===hunts.length,l=hunts[Math.min(next,hunts.length-1)]
  G.titleHero=next?joins.filter(v=>v<=next).length-1:0
  const need=missingMoons(l.chapter)
@@ -249,7 +250,7 @@ function collection(i=0,trial=false){
 function intro(manual=false){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index
  const kind=G.mode==='campaign',teach=manual||!familiarCat(i)
- G.focus=i;G.demo=G.anim
+ G.focus=i;G.demo=G.anim;G.repeatCoach=manual
  const lesson=!l.boss&&teach
  const art=l.boss?'<div class="rivals">'+portrait(l.chapter-1,226)+(l.chapter===7?portrait(13,226):'')+'</div><p>“'+ch.taunt+'”</p>':
   lesson?lessonCanvas(i)+'<p>'+(n===0?'Pull left and release. Tap in flight at the ring.':lessons[i][1])+'</p>':heroIcon(i,336)

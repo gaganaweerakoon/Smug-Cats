@@ -22,8 +22,9 @@ function familiarCat(i){
 }
 function startCoaching(i){
  G.prompt=null
- G.coaching=!G.replay&&!familiarCat(i)
- if(G.coaching){
+ G.coaching=!G.replay&&(G.repeatCoach||!familiarCat(i))
+ G.repeatCoach=false
+ if(G.coaching&&!data.tutorials.includes('cast-'+i)){
   data.tutorials.push('cast-'+i)
   save()
  }

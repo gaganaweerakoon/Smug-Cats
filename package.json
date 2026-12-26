@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node build.cjs",
     "gallery": "node tools/gallery.cjs dist",
-    "test": "node tests/flight.cjs && node tests/armor.cjs && node tests/physics.cjs && node tests/content.cjs && node tests/solve.cjs verify && node tests/profile.cjs && node tests/hunts.cjs && node tests/hunt-balance.cjs",
+    "test": "node tests/flight.cjs && node tests/armor.cjs && node tests/guard-response.cjs && node tests/keep-loads.cjs && node tests/physics.cjs && node tests/content.cjs && node tests/solve.cjs verify && node tests/profile.cjs && node tests/hunts.cjs && node tests/hunt-balance.cjs",
     "test:browser": "node tests/browser-replays.cjs && node tests/sprites.cjs",
     "test:hunts": "node tests/coaching.cjs && node tests/journey.cjs && node tests/client.cjs"
   },
@@ -18,16 +18,12 @@
   "license": "UNLICENSED",
   "type": "commonjs",
   "dependencies": {
-    "@fontsource/alegreya": "^6.0.0",
-    "@fontsource/kaushan-script": "^6.0.0",
-    "@fontsource/lacquer": "^6.0.0",
-    "@fontsource/nunito-sans": "^6.0.0",
-    "@fontsource/permanent-marker": "^6.0.0",
     "planck": "^1.4.2"
   },
   "devDependencies": {
     "@sparticuz/chromium": "^158.0.1",
-    "playwright": "^1.66.1"
+    "playwright": "^1.66.1",
+    "terser": "5.51.4"
   },
   "private": true
 }

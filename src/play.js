@@ -64,7 +64,7 @@ function enter(l,mode='campaign',preview=false,replay=null){
   const need=l&&missingMoons(l.chapter)
   return toast(need?'Earn '+need+' more '+(need===1?'moon':'moons')+' to open Chapter '+l.chapter+'.':'Finish the earlier stages first.')
  }
- G.hop=null;G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=hunts.indexOf(l)
+ G.openedChapter=null;G.repeatCoach=false;G.hop=null;G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=hunts.indexOf(l)
  Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,coaching:false,prompt:null,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
  G.camera={x:640,y:360,z:1};pointers.clear();toast('')
  if(preview&&!replay&&(l.stage===1||l.boss||joins.includes(G.index))&&!data.tutorials.includes(l.id))intro()
@@ -77,14 +77,14 @@ function retry(){
 function restartAttempt(){if(G.mode==='rush'||G.mode==='endless'){G.seq=0;G.run=0;enter(G.series[0],G.mode)}else enter(G.level,G.mode,false,G.replay)}
 function launch(i=G.selected,a=G.angle,p=G.power){
  if(!G.sim.launch(i,a,p))return false
- startCoaching(i)
+ pulse(12);startCoaching(i)
  G.timed=null
  G.angle=a;G.power=p;G.active=i;G.moves.push({i,a,p,actions:[]});G.aiming=G.drag=false;G.reticle=null;G.queuePage=0;G.manual=false;G.camera={x:640,y:360,z:1};G.breaking=0
  hud();return true
 }
 function activate(x=null,y=null){
  const s=G.sim
- if(s.activate(x,y)){G.coaching=false;G.prompt=null;G.moves.at(-1).actions.push([s.tick,x,y]);updateDock();return true}
+ if(s.activate(x,y)){pulse(8);G.coaching=false;G.prompt=null;G.moves.at(-1).actions.push([s.tick,x,y]);updateDock();return true}
  if(s.hero?.index===8&&s.hero.uses)toast('Move closer to a beam',900)
  return false
 }
@@ -140,7 +140,7 @@ function simulation(dt){
   s.step();G.step--
   for(const e of s.events.splice(0)){
    G.arena.event(e);sound.effect(e)
-   if(e.type==='break'){G.breaking++;G.focusX=e.x;G.focusY=e.y}
+   if(e.type==='break'){if(e.mat==='enemy'&&!G.breaking)pulse(16);G.breaking++;G.focusX=e.x;G.focusY=e.y}
    if(e.type==='impact'&&e.power>.7||e.type==='blast'){G.shake=e.type==='blast'?6:3;G.freeze=s.level.armor?0:pref.motion?.038:0}
    if(e.type==='phase')toast('Phase '+s.phase+'  ·  '+s.level.phases[s.phase-1].objective,2100)
   }
@@ -184,7 +184,7 @@ function drawPlay(c,dt){
   const f=clamp((t-G.hop.start)/.26,0,1)
   cradle[0]=G.hop.x+(sx-G.hop.x)*f;cradle[1]=G.hop.y+(sy-G.hop.y)*f-86*Math.sin(Math.PI*f)
  }
- const assistance=G.mode==="practice"?G.practice.aim:pref.aim
+ const assistance=ready&&G.aiming&&(G.mode==="practice"?G.practice.aim:(G.repeatCoach||!familiarCat(i)?pref.aim:0))
  if(ready&&G.aiming&&assistance&&!(G.mode==='rush'&&G.hard)){
   const dots=s.preview(i,G.angle,G.power)
   for(let n=0;n<dots.length&&n<(assistance===1?11:30);n++){
@@ -217,4 +217,8 @@ function drawPlay(c,dt){
  }
  if(h&&h.uses&&G.reticle){let [x,y]=G.reticle;c.beginPath();c.arc(x,y,16,0,Math.PI*2);c.strokeStyle='white';c.lineWidth=3;c.stroke()}
  c.restore()
+}
+
+function pulse(ms){
+ if(pref.haptics&&!G.replay&&G.scene==='play'&&!document.hidden)navigator.vibrate?.(ms)
 }

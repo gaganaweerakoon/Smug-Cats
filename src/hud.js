@@ -201,7 +201,7 @@ ui.onclick=e=>{
   aim:()=>{pref.aim=(pref.aim+1)%3;save();options()},begin,prepare,lead:()=>{G.selected=i;sound.effect({type:'pick',index:i});prepare()},
   heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>replayLesson(),showcase:()=>toggleShowcase(),
   stars:()=>{data.cosmetics[i]=!data.cosmetics[i];save();collection(i)},
-  badges:honors,modes,history,practice:playground,yard,daily:()=>challenge(key),rush:()=>challenge(key),endless:()=>challenge(key),
+  badges:honors,modes,history:localRecords,practice:playground,yard,daily:()=>challenge(key),rush:()=>challenge(key),endless:()=>challenge(key),
   run:()=>startRun(i),nextRun,ending,credits,guide,lesson:()=>{enter(hunts[0]);intro(true)},leave,watch:()=>watch(arg),live:()=>enter(G.level,G.mode),
   camera:()=>{if(G.manual)resetCamera();else zoom(1.55,890,360);updateDock()},
   plan:planner,fire:()=>applyShot(true),adjust:()=>applyShot(false),

@@ -9,6 +9,15 @@ class Store{
 let passed=0;
 function test(title,fn){fn();passed++;console.log('PASS',title)}
 const record=(score=5000)=>({score,remaining:3,time:5.68,moons:3,moves:[{i:0,a:18,p:.95,actions:[[12,null,null]]}]});
+test('Pre-haptics v2 backups retain records, settings and tutorial history',()=>{
+  const db=new Store(),source=new Profile(1,db),dest=new Profile(2,db);
+  const old=JSON.parse(source.export());delete old.settings.haptics;
+  old.settings.mute=true;old.records['A01-01']=record();old.tutorials.push('cast-0','A04-01');
+  dest.import(JSON.stringify(old));
+  assert.deepEqual(dest.data,{...old,settings:{...old.settings,haptics:false}});
+  dest.data.settings.haptics=true;assert(dest.save());
+  assert.equal(new Profile(2,db).data.settings.haptics,true);
+});
 test('Fresh profile, local roundtrip and independent slots',()=>{
   const db=new Store(),p=new Profile(1,db);assert.equal(p.warning,'');assert.equal(p.data.version,2);
   p.data.records['01-01']=record();p.data.settings.music=.15;p.data.mastery[2]=3;

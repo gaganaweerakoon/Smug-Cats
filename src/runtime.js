@@ -12,7 +12,7 @@ function sky(index,revisit=false){
  if(revisit||!paintings.has(index)){
   paintings.delete(index)
   paintings.set(index,im)
-  if(paintings.size>3)paintings.delete([...paintings.keys()].find(k=>k!==11))
+  if(paintings.size>(navigator.deviceMemory<=2?2:3))paintings.delete([...paintings.keys()].find(k=>k!==11))
  }
  return im
 }
@@ -186,7 +186,7 @@ document.addEventListener('keydown',e=>{
  else return
  e.preventDefault()
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!G.loading&&G.scene==='play'&&!G.finish)pause()})
+
 addEventListener('blur',()=>{if(!G.loading&&G.scene==='play'&&!G.finish)pause()})
 let last=0,lastPad=0,previousButtons=[]
 function controller(now){
@@ -231,7 +231,7 @@ function drawTitle(){
  pose(main,348,226,128,-.06,0)
 }
 function frame(now){
- if(portraitScreen.matches||G.loading){last=now;return requestAnimationFrame(frame)}
+ if(document.hidden||portraitScreen.matches||G.loading){last=now;return requestAnimationFrame(frame)}
  if(pref.low&&now-last<32)return requestAnimationFrame(frame)
  if(!pref.low&&G.scene==='play'&&last){
   G.debt=clamp((G.debt||0)+(now-last>30?2:-1),0,70)
@@ -245,7 +245,8 @@ function frame(now){
  // or the fixed-step accumulator during a shot.
  if(!['pause','plan'].includes(G.scene)&&pref.motion)G.anim+=dt
  const quiet=G.scene!=='play'
- if(quiet&&now-(G.lastScenePaint||0)<32&&ui.firstChild===G.lastScreen)return requestAnimationFrame(frame)
+ const interval=G.lesson&&!G.lesson.paused?32:!pref.motion||['pause','plan','restart'].includes(G.scene)?250:G.scene==='home'?40:65
+ if(quiet&&now-(G.lastScenePaint||0)<interval&&ui.firstChild===G.lastScreen)return requestAnimationFrame(frame)
  G.lastScreen=ui.firstChild;G.lastScenePaint=now
  if(G.scene!=='pause'&&pref.motion&&now-(G.paintTime||0)>(pref.low?125:50)){
   G.paintTime=now;paintHeads()

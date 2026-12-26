@@ -1,10 +1,14 @@
 const fs=require('node:fs'),path=require('node:path')
 process.chdir(__dirname)
 const read=f=>fs.readFileSync(f,'utf8')
-const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','showcase','runtime']
+const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','showcase','mobile','runtime']
 const script=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>\n'
 const engine=script(read('node_modules/planck/dist/planck.min.js').replace(/\/\/# sourceMappingURL=.*/g,''))
-const client=scripts.map(f=>script(read('src/'+f+'.js'))).join('')
+// Keep shared top-level names for the editor, browser QA and classic scripts.
+const {minify_sync}=require('terser')
+const client=scripts.map(f=>script(minify_sync(read('src/'+f+'.js'),{
+ compress:false,mangle:{toplevel:false},format:{comments:/^!/}
+}).code)).join('')
 const uri=(n,type)=>'data:'+type+';base64,'+fs.readFileSync('assets/'+n).toString('base64')
 fs.mkdirSync('assets/overrides',{recursive:true})
 const overrides=Object.fromEntries(fs.readdirSync('assets/overrides').filter(n=>/^(hero|boss)\d+\.png$/.test(n)).map(n=>[n.slice(0,-4),uri('overrides/'+n,'image/png')]))

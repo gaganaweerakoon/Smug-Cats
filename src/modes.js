@@ -23,7 +23,7 @@ function modes(){
  tile('practice','Practice','Build a training arena','practice')+'</div>',
  row(button('Moon road','map'),button('Heroes','heroes'),button('Classic road','classic'),button('Local records','history')),button('Honors','badges','roadBack'))
 }
-function history(){
+function localRecords(){
  const d=Object.entries(data.daily).sort().reverse().slice(0,7)
  court('history','Local records','<div class="records"><div>'+menuIcon('badges')+
  '<h3>Boss rush</h3>'+scoreText(data.challenges.rush||0)+' pts<h3>Endless</h3>'+scoreText(data.challenges.endless||0)+' pts</div>'+
