@@ -6,7 +6,7 @@
 | Cancel | Return to the cradle before release | Escape |
 | Launch | Release a valid pull | Enter |
 | Precise launch | Pause → Precision aim opens a numeric form. Preview returns to the sling | P, then Tab between fields |
-| Ability | Tap a point in flight when the red prompt appears | Space. In flight use arrows to position the reticle first |
+| Ability | Tap a point in flight to aim your ability | Space. In flight use arrows to position the reticle first |
 | Choose a head | Tap a hopping reserve, select its icon, or open Pause → Squad & timing to see all choices | 1–9 select by position, or Tab and Enter |
 | Inspect | Wheel or pinch, drag empty space while zoomed, tap the crosshair to reset | + or −, 0 restores the overview |
 | Pause | Top left | Escape after canceling inspection or aim |
@@ -17,9 +17,9 @@ A standard mapped gamepad uses the D-pad to navigate or aim, A to select or laun
 
 Aim accepts −55° to 89° and up to 100% power. A timed cast fires before the chosen physics tick advances. Tick 0 means immediately after launch. Enter both coordinates in the 1280 × 720 world, measured from the top left, or leave both blank for a forward cast. A shot can end before a late cast. The first guard is near (890, 578). Dots follow free flight and cannot predict impacts, powers or wind.
 
-Two-finger input cancels a pending pull. Power input begins on a new tap. Dropping focus pauses ordinary play. Slower ability timing stretches the input window while keeping every physics tick intact. Low detail limits draw frequency and particles. Motion, shake and flashes are separate controls. Warnings include countdown arcs and triangles. In Classic, a gold chevron or sun identifies a target. A shield marks a protected relic.
+Two-finger input cancels a pending pull. Power input begins on a new tap. Dropping focus pauses ordinary play. Normal flight runs at 70% speed. Extra slow flight runs at 50%. Both keep every physics tick intact. Low detail limits draw frequency and particles. Motion, shake and flashes are separate controls. Warnings include countdown arcs and triangles. In Classic, a gold chevron or sun identifies a target. A shield marks a protected relic.
 
-Tap the flashing ring in flight when the red cue appears. You can also cast earlier or later. In Heroes, tap each ring to advance the rehearsal. In a level, open Pause → Squad & timing and choose Try the timing to rehearse your current cat.
+The red prompt and target ring appear only on the first launch of a new cat in each save slot. You can cast at any time in flight while the ability is available. In Heroes, tap each ring to advance the rehearsal. In a level, open Pause → Squad & timing and choose Try the timing to rehearse your current cat.
 
 ## Moon road armor
 

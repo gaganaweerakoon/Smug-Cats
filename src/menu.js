@@ -113,14 +113,14 @@ function collection(i=0,trial=false){
  row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?button('Preview','preview'):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+hunts[joins[i]].id+'</p>')+
  '</div></div>'+row(button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide'))
 }
-function intro(){
+function intro(manual=false){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index
- const kind=G.mode==='campaign'
+ const kind=G.mode==='campaign',teach=manual||!familiarCat(i)
  G.focus=i;G.demo=G.anim
  screen('intro',wrap(cap((kind?'Chapter '+pad(l.chapter)+'   /   ':'')+l.name)+'<h1>'+(l.boss?ch.boss:kind&&l.stage===1?ch.name:heroes[i][1])+'</h1>'+
  (l.boss?row(portrait(l.chapter-1,126),l.chapter===7?portrait(13,126):'',heroIcon(i,134))+'<p>“'+ch.taunt+'” &nbsp; “'+ch.retort+'”</p>':
- lessonCanvas(i)+(n===0?'<p>Pull left and release. Tap in flight when the ring appears.</p>':''))+
- '<p class="gold">'+(l.armor?l.hint:l.phases[0].objective)+'</p><p>'+(l.boss?l.phases[0].objective:heroes[i][1]+' · '+lessons[i][0]+' · '+lessons[i][1])+'</p>'+
+ !teach?heroIcon(i,128):lessonCanvas(i)+(n===0?'<p>Pull left and release. Tap in flight when the ring appears.</p>':''))+
+ '<p class="gold">'+(l.armor?l.hint:l.phases[0].objective)+'</p><p>'+(l.boss||!teach?l.phases[0].objective:heroes[i][1]+' · '+lessons[i][0]+' · '+lessons[i][1])+'</p>'+
  '<small>'+(l.fixed?'Fixed order':'Choose any queued head before each throw')+' · Three moons at '+scoreText(l.medals[2])+'</small>'+
  row(button('Home','home'),button('Prepare','prepare'),button('Skip to sling','begin','prime')),'large'))
 }

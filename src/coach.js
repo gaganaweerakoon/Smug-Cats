@@ -14,6 +14,26 @@ const lessons=[
  ['Beside loose blocks','Tap to gather debris and throw it outward.',211],
  ['Before each turn','Tap a waypoint to steer. Make up to three turns.',390]
 ]
+// Reuse the per-slot tutorial list, including in backups and exported saves.
+// Winning moves and mastery cover cats already used before this update.
+function familiarCat(i){
+ return data.tutorials.includes('cast-'+i)||data.mastery[i]>0||
+  Object.values(data.records).some(record=>record.moves.some(move=>move.i===i))
+}
+function startCoaching(i){
+ G.prompt=null
+ G.coaching=!G.replay&&!familiarCat(i)
+ if(G.coaching){
+  data.tutorials.push('cast-'+i)
+  save()
+ }
+}
+function updatePrompt(s){
+ const cue=G.coaching?castCue(s):null
+ // One continuous window, even for ricochets and multi-tap abilities.
+ if(!cue?.now&&G.prompt)G.coaching=false
+ G.prompt=cue?.now?cue:null
+}
 function castCue(s){
  const h=s.hero
  if(!h?.uses||h.cd||s.status!=='flight')return null

@@ -93,7 +93,8 @@ function updateDock(){
  if(paint.dataset.key!==key){
   battleUI.draw(paint,s,left);paint.dataset.key=key
  }
- const cue=$('timingCue'),show=!G.replay&&castCue(s)?.now
+ updatePrompt(s)
+ const cue=$('timingCue'),show=G.prompt
  cue.style.display=show?'':'none'
  if(show){
   const cam=G.camera,x=clamp(640+(h.x-cam.x)*cam.z,123,1157),y=clamp(360+(h.y-cam.y)*cam.z-86,150,548)
@@ -174,7 +175,7 @@ ui.onclick=e=>{
   heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>{G.lesson.start=performance.now();G.lesson.wait=G.lesson.pressed=0;sound.effect({type:'ability',index:G.focus})},
   stars:()=>{data.cosmetics[i]=!data.cosmetics[i];save();collection(i)},
   badges:honors,modes,history,practice:playground,yard,daily:()=>challenge(key),rush:()=>challenge(key),endless:()=>challenge(key),
-  run:()=>startRun(i),nextRun,ending,credits,guide,lesson:()=>{enter(hunts[0]);intro()},leave,watch:()=>watch(arg),live:()=>enter(G.level,G.mode),
+  run:()=>startRun(i),nextRun,ending,credits,guide,lesson:()=>{enter(hunts[0]);intro(true)},leave,watch:()=>watch(arg),live:()=>enter(G.level,G.mode),
   camera:()=>{if(G.manual)resetCamera();else zoom(1.55,890,360);updateDock()},
   plan:planner,fire:()=>applyShot(true),adjust:()=>applyShot(false),
   saves,slot:()=>{if(i!==profile.slot)useProfile(new Profile(i))},export:exportSave,import:()=>$('saveFile').click(),
