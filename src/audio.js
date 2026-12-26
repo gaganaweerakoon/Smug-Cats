@@ -1,0 +1,66 @@
+// Local recordings for the score. Effects use short envelopes and a shared noise buffer.
+const sound=(()=>{
+let ac,noise,bus,air,song,track=-1,want=0,prefs={},gated=0,visible=true
+function init(){
+ if(!ac)try{
+  ac=new AudioContext();bus=ac.createGain();bus.connect(ac.destination)
+  noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);let a=noise.getChannelData(0)
+  for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
+  air=ac.createGain();air.connect(ac.destination)
+  let w=ac.createBufferSource(),f=ac.createBiquadFilter()
+  w.buffer=noise;w.loop=true;f.type='lowpass';f.frequency.value=399;w.connect(f);f.connect(air);w.start()
+  tune(want,prefs)
+ }catch{return}
+ if(ac.state==='suspended')ac.resume().catch(()=>{})
+ if(song?.paused&&visible&&!prefs.mute)song.play().catch(()=>{})
+}
+function tune(n,opt){
+ prefs=opt;want=n;if(!ac)return
+ if(n!==track&&pack.tracks[n]){
+  song?.pause();track=n;song=new Audio(pack.tracks[n]);song.loop=true
+ }
+ let m=opt.mute||!visible?0:1
+ if(song){song.volume=opt.music*m;if(!m||!opt.music)song.pause();else if(song.paused)song.play().catch(()=>{})}
+ bus.gain.value=m*opt.sfx*.6;air.gain.value=m*opt.ambience*.19
+}
+function tone(a,b,len,v=.25,kind='sine',delay=0){
+ if(!ac||!visible||prefs.mute)return
+ let start=ac.currentTime+delay,g=ac.createGain(),o=kind==='noise'?ac.createBufferSource():ac.createOscillator(),p=o
+ if(kind==='noise'){o.buffer=noise;p=ac.createBiquadFilter();p.type='bandpass';o.connect(p)}
+ else o.type=kind
+ p.frequency.setValueAtTime(a,start);p.frequency.exponentialRampToValueAtTime(Math.max(10,b),start+len)
+ g.gain.setValueAtTime(.001,start);g.gain.exponentialRampToValueAtTime(v,start+.007);g.gain.exponentialRampToValueAtTime(.0001,start+len)
+ p.connect(g);g.connect(bus);o.start(start);o.stop(start+len+.015)
+}
+const meow=(pitch)=>{tone(pitch*.7,pitch,.115,.14,'triangle');tone(pitch,pitch*.53,.32,.15,'triangle',.087)}
+function effect(e){
+ if(!ac||prefs.mute)return
+ let {type,mat,index=0}=e,p=1+Math.random()*.11
+ if(['impact','break','blast'].includes(type)){
+  if(ac.currentTime<gated&&type==='impact')return
+  if(ac.currentTime<gated-.016)return
+  gated=ac.currentTime+.028
+ }
+ switch(type){
+ case 'menu':tone(720,380,.115,.14);break
+ case 'pull':tone(210,330,.23,.14,'triangle');tone(300,1200,.2,.16,'noise');break
+ case 'launch':tone(315,65,.27,.36,'triangle');tone(1900,330,.38,.31,'noise');meow(510+index*26);break
+ case 'ability':tone(210+index*29,990-index*39,.4,.29,'triangle');tone([1700,660,4210,2200,800,3200,560,310,1500,2800,160,1220,3900][index],115,.52,.45,'noise');break
+ case 'alert':tone(310,575,.15,.13);break
+ case 'cast':tone(690,215,.29,.2,'triangle');break
+ case 'break':case 'impact':{
+  const f=({wood:260,bamboo:520,reinforced:180,stone:93,iron:840,glass:2460,ice:1900,crystal:1570,seal:1200,mirror:2130,paper:3500,clay:440,barrel:180})[mat]||124
+  if(mat==='enemy'&&type==='break')meow(330)
+  let v=type==='break'?.42:.15
+  tone(f*p,f*.55,.25,v,'triangle');tone(f*3,170,.29,v,'noise')
+  if(f>800)tone(f*1.6,f*1.4,.39,.11,'sine',.043);break
+ }
+ case 'cut':tone(680,140,.18,.24,'triangle');break
+ case 'blast':tone(155,28,.55,.56);tone(1650,38,.75,.6,'noise');break
+ case 'chain':tone(4150,415,.18,.25,'noise');break
+ case 'phase':case 'won':tone(440,880,.57,.23);tone(1200,1180,.79,.12,'sine',.15);break
+ case 'lost':meow(245);break
+ }}
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden;tune(want,prefs)})
+return {init,tune,effect}
+})()

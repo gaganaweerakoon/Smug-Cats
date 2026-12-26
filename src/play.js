@@ -1,0 +1,146 @@
+const $=id=>document.getElementById(id), ui=$('ui'), world=$('world'), ctx=world.getContext('2d',{alpha:false})
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),pad=n=>String(n).padStart(2,'0')
+const scoreText=n=>n.toLocaleString('en-US'),chapterOf=n=>Math.floor(Math.min(n,207)/16)+1
+let profile=new Profile(1),data=profile.data,pref=data.settings
+if(!profile._seen&&matchMedia('(prefers-reduced-motion:reduce)').matches)Object.assign(pref,{shake:false,flash:false,motion:false})
+const G={scene:'home',chapter:12,time:0,anim:0,sim:null,angle:25,power:.94,mode:'campaign',map:1,focus:0,step:0,camera:{x:640,y:360,z:1},aiming:false,queuePage:0,fail:{},seq:0,run:0}
+const frontier=()=>{let n=levels.findIndex(l=>!data.records[l.id]);return n<0?208:n}
+const total=(arr=levels)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
+const dateKey=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+const unlocked=i=>unlocks[i]<=frontier(), beat=i=>!!data.records[levels[i].id]
+const badges=[
+ ['First dent','Win a campaign stage',()=>frontier()>0],
+ ['Quiet paws','Leave two heads in reserve',()=>Object.values(data.records).some(r=>r.remaining>=2)],
+ ['Moon collector','Collect 50 moons',()=>total()>=50],
+ ['Bell keeper','Defeat Kamanue',()=>frontier()>=16],
+ ['All aboard','Clear the Midnight Express',()=>frontier()>=96],
+ ['Full house','Unlock every hero',()=>unlocked(12)],
+ ['Master stroke','Win a mastery trial',()=>trials.some(l=>data.records[l.id])],
+ ['Dawn patrol','Win three different dailies',()=>Object.keys(data.daily).length>=3],
+ ['Second wind','Win two bosses in a rush',()=>data.challenges.rushCount>=2],
+ ['Demolition crew','Chain five endless victories',()=>data.challenges.endlessCount>=5],
+ ['Breakfast time','Bring back the sun',()=>frontier()===208],
+ ['Perfect orbit','Collect all 624 moons',()=>total()===624]
+]
+let toastTimer
+function toast(s,ms=2800){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').classList.toggle('show',!!s);if(s)toastTimer=setTimeout(()=>toast(''),ms)}
+function save(){profile.save();if(profile.warning)toast(profile.warning,6000)}
+function choose(i){
+ if(G.sim.status!=='ready'||G.sim.level.fixed||!G.sim.squad.includes(i)||G.replay)return
+ G.selected=i;G.aiming=false;hud()
+}
+function enter(l,mode='campaign',preview=false,replay=null){
+ G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=levels.indexOf(l)
+ Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
+ G.camera={x:640,y:360,z:1};pointers.clear();toast('')
+ if(preview&&!replay&&(l.stage===1||l.boss||unlocks.includes(G.index))&&!data.tutorials.includes(l.id))intro()
+ else hud()
+}
+function retry(){if(G.mode==='rush'||G.mode==='endless'){G.seq=0;G.run=0;enter(G.series[0],G.mode)}else enter(G.level,G.mode,false,G.replay)}
+function launch(i=G.selected,a=G.angle,p=G.power){
+ if(!G.sim.launch(i,a,p))return false
+ G.angle=a;G.power=p;G.active=i;G.moves.push({i,a,p,actions:[]});G.aiming=G.drag=false;G.reticle=null;G.queuePage=0;G.manual=false;G.camera={x:640,y:360,z:1}
+ hud();return true
+}
+function activate(x=null,y=null){
+ const s=G.sim
+ if(s.activate(x,y)){G.moves.at(-1).actions.push([s.tick,x,y]);updateDock();return true}
+ if(s.hero?.index===8&&s.hero.uses)toast('Move closer to a beam',900)
+ return false
+}
+function finish(){
+ let l=G.level,s=G.sim,won=s.status==='won'
+ G.finish=.76;G.won=won;G.earned=[];G.newHero=-1
+ if(G.replay)return
+ if(!won){G.fail[l.id]=(G.fail[l.id]||0)+1;return}
+ if(G.mode==='practice')return
+ let score=s.score,remaining=s.squad.length,moons=1+Number(score>=l.medals[1])+Number(score>=l.medals[2])
+ G.moons=moons;G.old=data.records[l.id];let old=frontier()
+ if(['campaign','trial','extra'].includes(G.mode)){
+  const r=G.old
+  data.records[l.id]={score,remaining,time:Math.round(G.elapsed*100)/100,moons,moves:G.moves}
+  if(r){
+   let q=data.records[l.id]
+   if(r.score>score){q.moves=r.moves;q.score=r.score}
+   q.moons=Math.max(moons,r.moons);q.remaining=Math.max(remaining,r.remaining);if(r.time>0)q.time=Math.min(r.time,q.time)
+  }
+  if(frontier()>old)G.newHero=unlocks.indexOf(frontier())
+ }
+ if(G.mode==='daily')data.daily[G.date]=Math.max(data.daily[G.date]||0,score)
+ if(['endless','rush'].includes(G.mode)){
+  G.run+=score
+  for(const [k,v] of [[G.mode,G.run],[G.mode+'Count',G.seq+1]])data.challenges[k]=Math.max(data.challenges[k]||0,v)
+ }
+ for(const m of G.moves)if(m.actions.length)data.mastery[m.i]+=1
+ if(G.mode==='trial')data.mastery[l.squad[0]]+=5
+ for(const [n,,check] of badges)if(check()&&!data.rewards.includes(n)){G.earned.push(n);data.rewards.push(n)}
+ save()
+}
+function simulation(dt){
+ const s=G.sim
+ if(G.scene!=='play'||!s)return
+ if(G.finish){G.finish-=dt;if(G.finish<=0){G.finish=0;results()}return}
+ G.elapsed+=dt
+ if(G.replay&&s.status==='ready'){
+  if((G.replayDelay-=dt)>0)return
+  const m=G.replay[G.replayN++]
+  if(!m||!launch(m.i,m.a,m.p)){G.won=false;results();return}
+ }
+ if(s.status!=='flight')return
+ if(G.freeze>0){G.freeze-=dt;return}
+ G.step+=dt*60*(pref.slow&&!G.replay&&s.hero?.uses? .58:1)
+ while(G.step>=1&&s.status==='flight'){
+  if(G.replay){const m=G.replay[G.replayN-1];for(const [tick,x,y] of m.actions)if(s.tick===tick)activate(x,y)}
+  s.step();G.step--
+  for(const e of s.events.splice(0)){
+   G.arena.event(e);sound.effect(e)
+   if(e.type==='break'){G.breaking++;G.focusX=e.x;G.focusY=e.y}
+   if(e.type==='impact'&&e.power>.7||e.type==='blast'){G.shake=e.type==='blast'?6:3;G.freeze=pref.motion?.038:0}
+   if(e.type==='phase')toast('Phase '+s.phase+'  ·  '+s.level.phases[s.phase-1].objective,2100)
+  }
+ }
+ if(s.status==='ready'){G.selected=s.squad[0];G.replayDelay=.84;G.step=0;hud()}
+ else if(s.status==='won'||s.status==='lost'){finish();ui.innerHTML=''}
+ else updateDock()
+}
+function zoom(z,x=640,y=360){
+ let c=G.camera;G.manual=true
+ let v=clamp(z,1,2.6)
+ c.x+=(x-640)*(1/c.z-1/v);c.y+=(y-360)*(1/c.z-1/v);c.z=v;boundCamera()
+}
+function boundCamera(){
+ let c=G.camera
+ c.x=clamp(c.x,640/c.z,1280-640/c.z);c.y=clamp(c.y,360/c.z,720-360/c.z)
+}
+function drawPlay(c,dt){
+ let s=G.sim,cam=G.camera,h=s.hero,ready=s.status==='ready',active=G.scene==='play',t=pref.motion?G.anim:0
+ if(!G.manual&&active){
+  let follow=h&&s.status==='flight'&&pref.motion,above=follow&&h.y<100
+  let factor=1-Math.exp(-dt*(above?15:6)),z=above?Math.max(.54,585/(699-h.y)):follow?1.11:1
+  cam.z+=(z-cam.z)*factor
+  cam.x+=((follow?clamp(h.x+110,560,845):640)-cam.x)*factor
+  cam.y+=((follow?clamp(h.y,210,385):360)-cam.y)*factor
+  if(cam.z>=1)boundCamera();else{cam.x=640;cam.y=720-360/cam.z}
+ }
+ let shake=pref.motion&&pref.shake&&active?G.shake:0;G.shake*=Math.exp(-dt*14)
+ c.save();c.translate(640-cam.x*cam.z+shake*Math.sin(t*157),360-cam.y*cam.z+shake*Math.cos(t*183));c.scale(cam.z,cam.z)
+ const i=ready?G.selected:G.active,dir=G.angle*Math.PI/180,[sx,sy]=s.sling
+ const p=G.aiming?G.power:0,cradle=[sx-p*145*Math.cos(dir),sy+p*145*Math.sin(dir)]
+ if(ready&&G.aiming&&pref.aim&&!(G.mode==='rush'&&G.hard)){
+  const dots=s.preview(i,G.angle,G.power)
+  for(let n=0;n<dots.length&&n<(pref.aim===1?11:30);n++){
+   const d=dots[n];c.beginPath();c.arc(d.x,d.y,Math.max(3,6-n*.13),0,Math.PI*2);c.fillStyle='#fff6ca';c.fill();c.lineWidth=2;c.strokeStyle='#201c34';c.stroke()
+  }
+ }
+ G.arena.draw(c,s,{time:t,dt:active?dt:0,selected:i,cradle,pull:p,contrast:pref.contrast,low:pref.low,motion:pref.motion,flash:pref.flash,cosmetic:data.cosmetics[i],head:drawHead})
+ if(ready&&G.aiming){
+  c.fillStyle='#0a1327e8';c.fillRect(sx-105,sy-175,210,42)
+  c.font='23px sans';c.textAlign='center';c.fillStyle=p===1?'#ffd276':'#fff4db';c.fillText(G.angle.toFixed(1)+'°    '+(100*p).toFixed(1)+'%',sx,sy-146)
+ }
+ if(ready&&!G.aiming&&G.index===0&&!data.records['01-01']){
+  c.strokeStyle='#fff1b4';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';c.shadowColor='#241321';c.shadowBlur=5
+  let k=15*Math.sin(t*4);c.beginPath();c.moveTo(sx-42+k,sy+22);c.lineTo(sx-106+k,sy+56);c.lineTo(sx-96+k,sy+33);c.moveTo(sx-106+k,sy+56);c.lineTo(sx-81+k,sy+60);c.stroke()
+ }
+ if(h&&h.uses&&G.reticle){let [x,y]=G.reticle;c.beginPath();c.arc(x,y,16,0,Math.PI*2);c.strokeStyle='white';c.lineWidth=3;c.stroke()}
+ c.restore()
+}
