@@ -132,6 +132,55 @@ function tone(a,b,len,v=.25,kind='sine',delay=0){
  p.connect(g);g.connect(bus);o.start(start);o.stop(start+len+.015)
 }
 const meow=(pitch)=>{tone(pitch*.7,pitch,.115,.14,'triangle');tone(pitch,pitch*.53,.32,.15,'triangle',.087)}
+// Opening pitch, yowl peak, tail, seconds, peak position, vocal tract scale,
+// trill rate and depth. Cast order follows cast.js. Shared by every sling release.
+const calls=[
+ [370,640,293,.58,.36,1.00, 7,.023], // Tanjiro
+ [515,790,442,.50,.41,1.16, 9,.030], // Nezuko
+ [420,940,335,.40,.26,1.23,12,.044], // Zenitsu
+ [245,490,172,.49,.30,.86,26,.083],  // Inosuke
+ [330,510,300,.66,.47,.97, 5,.012], // Giyu
+ [575,845,515,.38,.50,1.20, 8,.019], // Shinobu
+ [320,680,224,.60,.29,.94,17,.049], // Rengoku
+ [391,715,351,.52,.32,1.05, 6,.072], // Tengen
+ [495,870,473,.64,.44,1.17, 7,.041], // Mitsuri
+ [453,623,334,.57,.24,1.10, 4,.017], // Muichiro
+ [210,393,165,.71,.39,.80, 8,.034], // Gyomei
+ [273,599,232,.43,.35,.91,21,.059], // Sanemi
+ [425,675,281,.54,.54,1.08,11,.046] // Obanai
+]
+function launchMeow(index){
+ const [low,peak,tail,length,crest,size,rate,depth]=calls[index]
+ // Start behind the sling snap. Bend the same vocal source continuously from
+ // a closed nasal onset through an open vowel to a soft, rounded falling tail.
+ const start=ac.currentTime+.045,voice=ac.createOscillator(),mouth=ac.createGain()
+ voice.type='sawtooth'
+ const curve=new Float32Array(96)
+ for(let i=0;i<curve.length;i++){
+  const u=i/(curve.length-1),v=u<crest?u/crest:(u-crest)/(1-crest)
+  const glide=u<crest?low+(peak-low)*Math.sin(v*Math.PI/2):peak+(tail-peak)*v*v*(3-2*v)
+  curve[i]=glide*(1+depth*Math.sin(2*Math.PI*rate*u*length)*Math.sin(Math.PI*u))
+ }
+ voice.frequency.setValueCurveAtTime(curve,start,length)
+ function formant(q,closed,ee,ah,ow){
+  const f=ac.createBiquadFilter()
+  f.type='bandpass';f.Q.value=q
+  f.frequency.setValueAtTime(closed*size,start)
+  f.frequency.exponentialRampToValueAtTime(ee*size,start+.19*length)
+  f.frequency.exponentialRampToValueAtTime(ah*size,start+.49*length)
+  f.frequency.exponentialRampToValueAtTime(ow*size,start+length)
+  voice.connect(f);f.connect(mouth)
+ }
+ formant(1.45,420,620,1140,490)
+ formant(2.65,1350,2930,2050,915)
+ const env=mouth.gain
+ env.setValueAtTime(0,start)
+ env.linearRampToValueAtTime(.16,start+.04)
+ env.linearRampToValueAtTime(.41,start+.26*length)
+ env.linearRampToValueAtTime(.33,start+.64*length)
+ env.exponentialRampToValueAtTime(.001,start+length)
+ mouth.connect(bus);voice.start(start);voice.stop(start+length)
+}
 // Resonant pitch, release, transient colour and break detail.
 const timbres={
  bamboo:[600,.086,3500,'split'], wood:[276,.14,1830,'split'], reinforced:[168,.19,1280,'split'],
@@ -180,7 +229,7 @@ function effect(e){
    [655,986,492,.145,0],[810,620,240,.18,0],[172,108,53,.19,1],[350,923,555,.095,2],[740,410,877,.105,1]
   ][index],kind=['sine','triangle','sawtooth'][wave],v=wave===2?.075:.22
   tone(start,peak,pace*1.6,v,kind);tone(peak,end,pace*2.7,v,kind,pace)
-  if(type==='launch'){tone(315,65,.27,.28,'triangle');tone(1200+peak,140,.32,.23,'noise')}
+  if(type==='launch'){launchMeow(index);tone(315,65,.27,.28,'triangle');tone(1200+peak,140,.32,.23,'noise')}
   if(index===3)tone(260,86,.41,.36,'noise')
   break
  }
