@@ -1,6 +1,6 @@
 // One gesture-unlocked Web Audio graph for the score, effects and ambience.
 const sound=(()=>{
-let ac,noise,bus,air,music,song,scoreMeter,fxMeter,loading=-1,want=0,prefs={},gated=0,visible=!document.hidden,problem=false
+let ac,noise,bus,air,music,song,scoreMeter,fxMeter,airMeter,loading,want=0,prefs={},gates={},visible=!document.hidden,problem=false
 function channel(){
  const gain=ac.createGain(),meter=ac.createAnalyser()
  meter.fftSize=2048;gain.gain.value=0;gain.connect(meter);meter.connect(ac.destination)
@@ -17,31 +17,48 @@ function resume(){
  if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().then(refresh,refresh)
 }
 function init(){
+ if(prefs.mute)return
  if(!ac||ac.state==='closed')try{
   const Context=window.AudioContext||window.webkitAudioContext
   ac=new Context();ac.onstatechange=refresh
   ;[bus,fxMeter]=channel()
   ;[music,scoreMeter]=channel()
+  ;[air,airMeter]=channel()
   noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate)
   let a=noise.getChannelData(0)
   for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
-  air=ac.createGain();air.gain.value=0;air.connect(ac.destination)
   let w=ac.createBufferSource(),f=ac.createBiquadFilter()
   w.buffer=noise;w.loop=true;f.type='lowpass';f.frequency.value=399;w.connect(f);f.connect(air);w.start()
-  song=null;loading=-1;gated=0
+  song=null;loading?.abort();loading=null;gates={}
   tune(want,prefs)
  }catch(err){ac=null;console.warn('Audio initialization failed',err);refresh();return}
  resume()
- if(problem&&loading===-1)tune(want,prefs)
+ if(problem&&!loading)tune(want,prefs)
+}
+async function scoreBytes(url,signal){
+ if(!url.startsWith('data:')){
+  const response=await fetch(url,{signal})
+  if(!response.ok)throw Error('Music HTTP '+response.status)
+  return response.arrayBuffer()
+ }
+ // Avoid an intermediate array of hundreds of thousands of boxed numbers on mobile.
+ const encoded=url.slice(url.indexOf(',')+1)
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(encoded).buffer
+ const binary=atob(encoded),bytes=new Uint8Array(binary.length)
+ for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
+ return bytes.buffer
 }
 async function startScore(n){
- if(song?.track===n||loading===n)return
- const context=ac
- loading=n
+ if(loading?.track===n)return
+ loading?.abort();loading=null
+ if(song?.track===n){problem=false;return}
+ const context=ac,job=loading=new AbortController()
+ job.track=n
  try{
-  const bytes=Uint8Array.from(atob(pack.tracks[n].split(',')[1]),c=>c.charCodeAt(0))
-  const buffer=await context.decodeAudioData(bytes.buffer)
-  if(context!==ac||want!==n||song?.track===n)return
+  const bytes=await scoreBytes(pack.tracks[n],job.signal)
+  if(job.signal.aborted)return
+  const buffer=await context.decodeAudioData(bytes)
+  if(job.signal.aborted||context!==ac||want!==n||song?.track===n)return
   const source=ac.createBufferSource(),volume=ac.createGain(),now=ac.currentTime
   source.buffer=buffer;source.loop=true;source.connect(volume);volume.connect(music)
   volume.gain.setValueAtTime(0,now);volume.gain.linearRampToValueAtTime(1,now+.35)
@@ -53,8 +70,8 @@ async function startScore(n){
   }
   song={source,volume,track:n};problem=false
  }catch(err){
-  if(want===n){problem=true;console.warn('Could not decode the score',err)}
- }finally{if(loading===n)loading=-1}
+  if(!job.signal.aborted&&want===n){problem=true;console.warn('Could not play the score',err)}
+ }finally{if(loading===job)loading=null}
 }
 function tune(n,opt){
  prefs=opt;want=n;refresh()
@@ -62,7 +79,12 @@ function tune(n,opt){
  const m=opt.mute||!visible?0:1
  bus.gain.value=m*opt.sfx*.8;air.gain.value=m*opt.ambience*.19
  music.gain.value=m*opt.music
- if(m&&opt.music)startScore(n)
+ // The first click unlocks audio and can change scene in the same task.
+ // Defer only the download, so First flight skips the unused title track.
+ if(m&&opt.music)queueMicrotask(()=>{
+  if(visible&&!prefs.mute&&prefs.music&&want===n)startScore(n)
+ })
+ else if(loading){loading.abort();loading=null}
 }
 function toggle(){
  const enable=label()==='Enable sound'
@@ -82,21 +104,22 @@ function test(){
   return meterData.some(v=>Math.abs(v)>.00001)
  }
  const started=performance.now()
- let musicOK=false,fxOK=false,played=false
+ let musicOK=false,fxOK=false,airOK=false,played=false
  function sample(){
   if(document.hidden||G.scene!=='options')return
   if(ac.state==='running'&&!played){effect({type:'unlock'});played=true}
   musicOK=musicOK||signal(scoreMeter)
   fxOK=fxOK||signal(fxMeter)
-  if(performance.now()-started<2200&&(!musicOK||!fxOK))return setTimeout(sample,25)
+  airOK=airOK||signal(airMeter)
+  if(performance.now()-started<3200&&(prefs.music&&!musicOK||prefs.sfx&&!fxOK||prefs.ambience&&!airOK))return setTimeout(sample,25)
   if(ac.state!=='running')return toast('Audio paused. Tap Test sound again.')
   const status=(value,ok)=>!value?'off':ok?'playing':'no signal'
-  toast('Music '+status(prefs.music,musicOK)+'  ·  Effects '+status(prefs.sfx,fxOK),4200)
+  toast('Music '+status(prefs.music,musicOK)+'  ·  Effects '+status(prefs.sfx,fxOK)+'  ·  Ambience '+status(prefs.ambience,airOK),4200)
  }
  sample()
 }
 function tone(a,b,len,v=.25,kind='sine',delay=0){
- if(!ac||!visible||prefs.mute)return
+ if(!ac||!visible||prefs.mute||!prefs.sfx)return
  let start=ac.currentTime+delay,g=ac.createGain(),o=kind==='noise'?ac.createBufferSource():ac.createOscillator(),p=o
  if(kind==='noise'){o.buffer=noise;p=ac.createBiquadFilter();p.type='bandpass';o.connect(p)}
  else o.type=kind
@@ -105,14 +128,43 @@ function tone(a,b,len,v=.25,kind='sine',delay=0){
  p.connect(g);g.connect(bus);o.start(start);o.stop(start+len+.015)
 }
 const meow=(pitch)=>{tone(pitch*.7,pitch,.115,.14,'triangle');tone(pitch,pitch*.53,.32,.15,'triangle',.087)}
-function effect(e){
- if(!ac||prefs.mute)return
- let {type,mat,index=0}=e,p=1+Math.random()*.11
- if(['impact','break','blast'].includes(type)){
-  if(ac.currentTime<gated&&type==='impact')return
-  if(ac.currentTime<gated-.016)return
-  gated=ac.currentTime+.028
+// Resonant pitch, release, transient colour and break detail.
+const timbres={
+ bamboo:[600,.086,3500,'split'], wood:[276,.14,1830,'split'], reinforced:[168,.19,1280,'split'],
+ glass:[2790,.28,5800,'shatter'], ice:[1850,.22,4050,'shatter'], glacier:[1160,.34,2700,'shatter'],
+ stone:[116,.13,930,'crumble'], granite:[75,.21,620,'crumble'],
+ iron:[820,.31,2700,'ring'], steel:[550,.46,3800,'ring'], barrel:[198,.23,720,'hoop']
+}
+function contact(mat,breaking,power){
+ const [f,len,hiss,detail]=timbres[mat]||[({crystal:1570,seal:1200,mirror:2130,paper:3500,clay:440})[mat]||124,.22,1360,'']
+ const pitch=f*(.96+Math.random()*.08),v=breaking?.26:.065+.11*power
+ const ring=detail==='ring'||detail==='shatter'
+ tone(pitch,pitch*(ring?.98:.55),len,v,ring?'sine':'triangle')
+ tone(hiss,hiss*.18,len*.8,v,'noise')
+ if(ring)tone(pitch*1.64,pitch*1.48,len*.9,v*.55,'sine',.012)
+ if(!breaking)return
+ switch(detail){
+  case 'split':
+   tone(hiss*1.65,450,.1,.32,'noise',.025);tone(pitch*2,pitch*.6,.08,.19,'triangle',.073);break
+  case 'shatter':
+   for(let i=0;i<3;i++)tone(pitch*(1.7-i*.31),pitch*(1.61-i*.32),.21,.13,'sine',.04+i*.048)
+   break
+  case 'crumble':
+   tone(hiss*1.5,110,.41,.37,'noise',.042);tone(pitch*1.8,52,.21,.22,'triangle',.088);break
+  case 'ring':
+   tone(3950,260,.2,.31,'noise',.04);tone(pitch*.77,pitch*.44,.43,.23,'triangle',.062);break
+  case 'hoop':tone(720,310,.16,.21,'triangle',.05);break
  }
+}
+// A collapsing wall mustn't mask the helmet crack, barrel or final defeat in the same frame.
+function admit(group,seconds){
+ if(ac.currentTime<gates[group])return false
+ gates[group]=ac.currentTime+seconds
+ return true
+}
+function effect(e){
+ if(!ac||!visible||prefs.mute||!prefs.sfx)return
+ const {type,mat,index=0}=e
  switch(type){
  case 'menu':tone(720,380,.115,.14);break
  case 'pull':tone(210,330,.23,.14,'triangle');tone(300,1200,.2,.16,'noise');break
@@ -142,26 +194,38 @@ function effect(e){
  }
  case 'alert':tone(310,575,.15,.13);break
  case 'cast':tone(690,215,.29,.2,'triangle');break
- case 'break':case 'impact':{
-  const f=({wood:260,bamboo:520,reinforced:180,stone:93,iron:840,glass:2460,ice:1900,crystal:1570,seal:1200,mirror:2130,paper:3500,clay:440,barrel:180})[mat]||124
-  if(mat==='enemy'&&type==='break')meow(330)
-  let v=type==='break'?.42:.15
-  tone(f*p,f*.55,.25,v,'triangle');tone(f*3,170,.29,v,'noise')
-  if(f>800)tone(f*1.6,f*1.4,.39,.11,'sine',.043);break
- }
+ case 'wound':
+  if(e.armorBreak&&admit('armor',.055)){
+   tone(1320,795,.19,.25,'triangle');tone(4200,350,.22,.4,'noise')
+   tone(830,804,.28,.14,'sine',.07);tone(550,530,.33,.15,'sine',.12)
+  }
+  break
+ case 'break':
+  if(mat==='enemy'){
+   if(admit('defeat',.048)){
+    meow(520-65*(e.tier||2));tone(760,1510,.24,.16,'sine',.09)
+    if(e.boss)tone(171,61,.59,.37,'triangle')
+   }
+  }else if(admit('break',.038))contact(mat,true,1)
+  break
+ case 'impact':
+  if(admit('impact',.044))contact(mat,false,e.power??.6)
+  break
  case 'cut':tone(680,140,.18,.24,'triangle');break
- case 'blast':tone(155,28,.55,.56);tone(1650,38,.75,.6,'noise');break
+ case 'blast':if(admit('blast',.09)){tone(155,28,.55,.47);tone(1650,38,.75,.47,'noise')}break
  case 'chain':tone(4150,415,.18,.25,'noise');break
  case 'phase':case 'won':tone(440,880,.57,.23);tone(1200,1180,.79,.12,'sine',.15);break
  case 'unlock':for(let i=0;i<4;i++)tone([330,440,554,880][i],[330,440,554,880][i],.33,.2,'triangle',.08*i);meow(590);break
  case 'lost':meow(245);break
  }}
-document.addEventListener('visibilitychange',()=>{
- visible=!document.hidden;tune(want,prefs)
+function visibility(){
+ visible=!document.hidden
+ tune(want,prefs)
  if(visible)resume()
-})
-window.addEventListener('pageshow',resume)
-window.addEventListener('focus',resume)
+}
+document.addEventListener('visibilitychange',visibility)
+window.addEventListener('pageshow',visibility)
+window.addEventListener('focus',visibility)
 document.addEventListener('pointerup',()=>{if(ac&&ac.state!=='running')resume()},{capture:true,passive:true})
 return {init,tune,effect,label,toggle,test}
 })()
