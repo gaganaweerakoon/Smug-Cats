@@ -34,7 +34,7 @@ function guardRank(r){
 }
 // One plan per encounter or boss wave. Space separates independent bays,
 // '/' seats a lintel room across two adjacent piles of equal height.
-// s,m,l,e = guard size, G = glass, X = fuse, B and D = the two boss slots.
+// s,m,l,e = guard size, G = cargo, X = fuse, B and D = the two boss slots.
 const plans=[
  // Cedar web, with suspended screens and a cable bridge
  ['Xm m Gl','G/X/m Xl m','mG Xs Gm l','m Gm/XG/l s','Xm mX Gl Xm','m/X/B Gl','Xs GB m','l G/X/B m'],
@@ -45,7 +45,7 @@ const plans=[
  // Quarry, narrow trenches under granite
  ['mG Gl Xm','Xs G/X/l m','l Xm Gm s','XG/Gm/l Xm','Gm l Xl Gs','X/B/l Gm','mG Gl XB','l Gm X/B/m'],
  // Train cars, a dream ward in the middle carriage
- ['m m Xl Gs','Xm Gm/Xs/l','Gm Xl mG s','m/X/s GGl Xm','mG l Gm Xl','m X B Gm','Gl mX GB','m/X/B Gl s'],
+ ['m m Xl Gs','Xm Gm/Xs/l','Gm/Xl/s mG','m/X/s GGl Xm','mG l Gm Xl','m X B Gm','Gl mX GB','m/X/B Gl s'],
  // Lantern street, paired gates and a two-guardian finale
  ['m/G/m Xl s','l Gs Xm Gm','Xm XG/Gl/m','Gm l Xs Xm','Gm/Xs/l mXl','Xs GB l','m G/X/B l','GD m XB'],
  // Porcelain, paired portal shortcuts
@@ -59,15 +59,15 @@ const plans=[
  // Sword hall, interlocked armored decks
  ['Xl Gs e Xm','mG/Gl/m Xl','Xs Xl Gm e','l mX Gs Ge','Gm/Xl/l Xm s','GB Xs m l','Xe Gm B','mG/Xl/B Gs'],
  // Dawn, four separate seals in the final siege
- ['e Gs Xm Gl','Xm l Gm Xe','Gm/Xs/e l Xl','ml XG/Gm/e','Gm Xl e mXl','Gm Xl B s','Xe m GB','B Gm Xl m','Xs/Gm/B Ge l']
+ ['e Gs Xm Gl','Xm l Gm/Xe/G','Gm/Xs/e l Xl','ml XG/Gm/e','Gm Xl e mXl','Gm Xl B s','Xe m GB','B Gm Xl m','Xs/Gm/B Ge l']
 ]
 const masonry=['wood','reinforced','mirror','wood','granite','iron','reinforced','clay','glacier','steel','glacier','iron','steel']
 const chapterHints=[
  '', 'Cut the suspended screen or slip under the web.', 'Use the mirror to bank a shot into the next bay.',
  'Watch the arrows. A dash can cross the gust.', 'Strike the light posts above the granite.',
- 'Shatter the crystal to clear the dream field.', 'Break the paper screen to silence the sash.',
+ 'Break the dream crystal to stop the walls healing.', 'Break the paper screen to silence the sash.',
  'Send a shot into the lower portal to skip the gate.', 'Cross on the downbeat or dash through the wind.',
- 'Draw the counter before the next cast.', 'Flame melts the blue joints. Cross the frost on a dash.',
+ 'Watch for the counter. Iron weights conduct lightning.', 'Flame melts the blue joints. Cross the frost on a dash.',
  'Chain lightning through the iron. Leave a clean line for the second shot.', 'Break the seal before the eclipse returns.'
 ]
 function towers(ch,stage,phase){
@@ -101,11 +101,23 @@ function phaseFor(ch,stage,p){
   for(const side of [-1,1]){
    const seat=x+side*(w/2-7.5)
    const below=objects.findIndex(o=>o.y-o.h/2===b&&o.w>=80&&Math.abs(o.x-seat)<o.w/2)
+   if(b!==600&&below<0)throw Error('Unsupported post at '+[ch,stage,p,seat,b])
    posts.push(box(seat,b-30,hard?13:12,60,mat,{static:b===600,pins:below>=0?[below]:[]}))
   }
-  box(x,b-67,w,14,hard?mat:['ice','reinforced','stone'].includes(mat)?mat:'wood',{pins:posts})
+  // The marsh reflects plunges off broad horizontal surfaces, while a
+  // brittle roof can release both walls of the room resting on it.
+  const lid=hard||['ice','reinforced','stone','mirror'].includes(mat)?mat:'wood'
+  box(x,b-67,w,14,lid,{pins:posts})
   if(i==='X')box(x,b-18,30,36,'barrel')
-  else if(i==='G'){for(const d of [-1,1])box(x+d*12,b-12,24,24,'glass');box(x,b-36,24,24,'glass')}
+  else if(i==='G'){
+   // Short quarry blocks and iron ballast roll or drop with their deck.
+   if(ch===5||ch===10)box(x,b-17,38,34,ch===5?'stone':'iron')
+   else{
+    const cargo=ch===11?'ice':'glass'
+    for(const d of [-1,1])box(x+d*12,b-12,24,24,cargo)
+    box(x,b-36,24,24,cargo)
+   }
+  }
   else{
    const boss=i==='B'||i==='D'
    const size=ch===1?villageRanks[stage-1][count]:boss?4:({s:1,m:2,l:3,e:4})[i]
@@ -122,21 +134,29 @@ function phaseFor(ch,stage,p){
    const foot=h+offset===0
    const mat=foot?(n===0&&i==='X'?'bamboo':n%2?masonry[ch-1]:ch<5?'stone':ch<10?'iron':'granite'):
     i==='X'?'wood':i==='B'||i==='e'?masonry[ch-1]:['reinforced',finish[ch-1],'ice','wood'][(h+n+p+stage)%4]
-   cell(x,600-(h+offset)*74,i,mat,width)
+   // The crystal keeps the carriage walls alive. In the Mirror Room,
+   // bank a shot off the outer shutters to reach the stepped rear deck.
+   const wall=ch===6&&!foot&&i!=='B'?'flesh':ch===13&&stage===2&&!foot?'mirror':mat
+   cell(x,600-(h+offset)*74,i,wall,width)
   })
  }
  if(bridge){
   const pins=[955,1115].map(x=>box(x,526,13,148,'glacier',{static:true}))
-  box(1035,445,178,14,'reinforced',{pins});cell(1035,438,12,'bamboo',178)
+  box(1035,445,178,14,'ice',{pins});cell(1035,438,12,'bamboo',178)
   for(const x of [985,1085])box(x,420,28,36,'barrel')
  }
  if(ch>1){
   const screen=(mat,y=412)=>box(738,y,18,124,mat,{rope:[738,156]})
-  if(ch===2||stage===4&&![6,7,8,13].includes(ch))screen(ch===2?'wood':finish[ch-1])
+  if(ch===2&&[2,4,6].includes(stage))box(702,390,146,15,'wood',{rope:[702,156]})
+  else if(ch===2||stage===4&&![6,7,8,13].includes(ch))screen(ch===2?'wood':finish[ch-1])
+  if(ch===4&&[2,3,6].includes(stage)){
+   for(const [x,y] of [[658,318],[758,428]])box(x,y,15,82,'bamboo',{rope:[x,156]})
+  }
+  if(ch===10&&[1,3,6].includes(stage))box(729,445,38,48,'iron',{rope:[729,154]})
   if(ch===6)screen('crystal',452)
   if(ch===7)screen('paper',415)
   if(ch===13)screen('seal',385)
-  if(ch===8)for(const [x,y] of [[651,490],[961,268]])objects.push({x,y,r:31,mat:'portal'})
+  if(ch===8)for(const [x,y] of [[651,490],stage%2?[961,268]:[1088,309]])objects.push({x,y,r:31,mat:'portal'})
   if(stage===5&&![2,6,7,8,13].includes(ch))box(710,405,112,15,'reinforced',{motor:ch%2?1.45:-1.7})
  }
  return {objects,objective:stage===6?'Defeat the guards and the boss':'Clear the guarded rooms'}
@@ -146,7 +166,7 @@ const village=[[0,1,0,1],[2,1,0,2,1],[3,0,1,2,3,1],[1,3,2,0,1,3],[2,3,0,1,2,3,1]
 const hints=[
  'Small guards fall in one hit. Break the bamboo, then arc over to the balcony.',
  'One ultimate or two hits. Dash into the iron to conduct lightning.',
- 'Larger demons take more hits and pay more points. Aim above the granite.',
+ 'Shatter the blue bridge between the barrels. The largest guard is on the right.',
  'Cut the bamboo by the barrel to tilt the gatehouse.',
  'Catch multiple guards in a single spin. Save a dash for the back tower.',
  'Break the helmet with an ultimate. Finish the boss with a second one.'
@@ -167,6 +187,19 @@ const squads=[
  ["51320","21386","213785","213801","81320","2138ab457018a"],
  ["1324a0","3129a","b1324a","713260","13241","13297c685ab40132968"]
 ]
+// Use the physical layout to choose advice. Keep the boss reminder visible
+// across waves where the cargo and countermeasures may change.
+function tactic(ch,stage,objects){
+ if(ch===1)return hints[stage-1]
+ if(stage===6)return 'Each boss takes two ultimates. '+chapterHints[ch-1]
+ if(ch===2&&objects.some(o=>o.rope&&o.w>o.h))return 'Cut the long deck free or skim beneath it.'
+ if(ch===4&&objects.some(o=>o.rope&&o.mat==='bamboo'))return 'Cut the hanging bamboo or dash below the chimes.'
+ if(ch===5&&objects.some(o=>o.mat==='stone'&&o.w===38&&o.y<526))return 'Crack the deck under the stone cargo and let it fall.'
+ if(ch===8&&stage%2===0)return 'The low portal opens over the rear rooms. Aim for the far roof.'
+ if(ch===10&&objects.some(o=>o.rope&&o.mat==='iron'))return 'Cut the iron weight free to clear the lower lane.'
+ if(ch===13&&stage===2)return 'The high roofs reflect shots. Strike low or bank off a mirror.'
+ return chapterHints[ch-1]
+}
 const list=[]
 for(let ch=1;ch<=13;ch++)for(let stage=1;stage<=6;stage++){
  const n=list.length,original=levels[(ch-1)*16+(ch===1?stage:routes[ch-2][stage-1])-1]
@@ -175,7 +208,7 @@ for(let ch=1;ch<=13;ch++)for(let stage=1;stage<=6;stage++){
  const squad=ch===1?village[stage-1]:[...squads[ch-2][stage-1]].map(i=>parseInt(i,16))
  const base=phases.reduce((s,p)=>s+p.objects.reduce((a,o)=>a+(o.reward||0),0),0)
  list.push({...original,id,name:ch===1?names[stage-1]:original.name,stage,chapter:ch,boss:stage===6,sling:[190,455],armor:true,squad,phases,spare:1500,fixed:false,
-  hint:ch===1?hints[stage-1]:(stage===6?'Each boss takes two ultimates. ':'')+chapterHints[ch-1],
+  hint:tactic(ch,stage,phases[0].objects),
   medals:globalThis.huntRatings?.[id]||[base,base+1000,base+2000]})
 }
 globalThis.hunts=list
