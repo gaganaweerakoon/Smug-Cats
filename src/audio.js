@@ -221,14 +221,15 @@ const timbres={
 function contact(mat,breaking,power){
  const [f,len,hiss,detail]=timbres[mat]||timbres.ground
  const pitch=f*(.94+Math.random()*.12),v=breaking?.23:.069+.126*power
- const ring=detail==='ring'||detail==='shatter'||detail==='chime'
+ const ring=detail==='ring'||detail==='shatter'||detail==='chime'||detail==='frost'
  const level=ring?.68*v:v
  function hit(a,b,time,volume,wave='triangle',delay=0){
   tone(a,b,time,volume,wave,delay,debris)
  }
- hit(pitch,pitch*(ring?.98:.55),len,level,ring?'sine':'triangle')
+ hit(pitch,pitch*(ring?.98:detail==='crumble'?.81:.55),len,level,ring?'sine':'triangle')
  hit(hiss,hiss*.18,len*.8,v,'noise')
- if(ring)hit(pitch*1.64,pitch*1.48,len*.9,level*.5,'sine',.012)
+ if(detail==='frost')hit(hiss,470,.12,1.2*v,'noise',.016)
+ else if(ring)hit(pitch*1.64,pitch*1.48,len*.9,level*.5,'sine',.012)
  if(!breaking)return
  const gap=.045+Math.random()*.029
  switch(detail){
@@ -243,13 +244,21 @@ function contact(mat,breaking,power){
    for(let i=0;i<3;i++)hit(pitch*(1.33-i*.25),pitch*(1.26-i*.26),.21,.083,'sine',gap+i*.048)
    break
   case 'frost':
-   hit(hiss,200,.32,.32,'noise',.024);hit(pitch*1.6,pitch*.82,.21,.12,'sine',gap)
+   hit(hiss,200,.32,.32,'noise',.024)
+   hit(pitch*1.23,pitch*1.19,.145,.095,'sine',gap)
+   hit(3200,1680,.14,.22,'noise',gap+.05)
+   hit(pitch*.8,pitch*.77,.17,.078,'sine',gap+.081)
    if(mat==='glacier')hit(245,70,.36,.26,'triangle',.105)
    break
   case 'pot':
    hit(825,770,.16,.16,'sine',gap);hit(1620,488,.2,.36,'noise',.14);break
   case 'crumble':
-   hit(hiss*1.5,110,.41,.37,'noise',gap);hit(pitch*1.8,52,.21,.22,'triangle',.088);break
+   hit(hiss*1.5,110,.41,.37,'noise',gap);hit(pitch*1.8,52,.21,.22,'triangle',.088)
+   hit(1270,530,.115,.23,'noise',.136)
+   if(mat==='granite'){
+    hit(176,110,.22,.165,'triangle',.175);hit(940,380,.23,.3,'noise',.207)
+   }
+   break
   case 'ring':
    hit(3950,260,.2,.31,'noise',.04);hit(pitch*.77,pitch*.44,.43,.23,'triangle',gap);break
   case 'hoop':hit(720,310,.16,.21,'triangle',gap);break
@@ -293,7 +302,7 @@ function effect(e){
   let v=wave===2?.075:.22
   if(type==='launch')v*=.34
   tone(start,peak,pace*1.6,v,kind);tone(peak,end,pace*2.7,v,kind,pace)
-  if(type==='launch'){duck();call(index);tone(315,65,.27,.28,'triangle');tone(1200+peak,140,.32,.23,'noise')}
+  if(type==='launch'){gates.yelp=ac.currentTime+calls[index][3]*.78;duck();call(index);tone(315,65,.27,.28,'triangle');tone(1200+peak,140,.32,.23,'noise')}
   if(index===3)tone(260,86,.41,.36,'noise')
   break
  }
@@ -350,7 +359,8 @@ function effect(e){
   }else if(admit('break',.055))contact(mat,true,1)
   break
  case 'impact':
-  if(e.index!=null&&e.power>.42&&admit('yelp',.39)){
+  // Save the reaction for the first heavy collision of each throw.
+  if(e.index!=null&&e.power>.55&&admit('yelp',Infinity)){
    call(index,true);duck()
   }
   if(admit(e.index==null?'impact':'direct',.065))contact(mat,false,e.power??.6)
