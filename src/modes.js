@@ -87,11 +87,11 @@ function honors(){
 }
 function options(){
  const field=([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(['music','sfx','ambience'].includes(k)?'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"':'type="checkbox" '+(pref[k]?'checked':''))+'></label>'
- const group=fields=>'<div>'+Object.entries(fields).map(field).join('')+'</div>'
+ const group=(fields,controls='')=>'<div>'+Object.entries(fields).map(field).join('')+controls+'</div>'
  court('options','Options','<div class="preferences">'+
- group({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',haptics:'Haptics'})+
- group({low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Extra slow flight'})+
- '<div>'+button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Full screen','fullscreen')+button('Test sound','testSound')+button('Portraits','studio')+'</div></div>',
+ group({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute'},button('Test sound','testSound'))+
+ group({low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast'})+
+ group({slow:'Extra slow flight',haptics:'Haptics'},button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Full screen','fullscreen')+button('Portraits','studio'))+'</div>',
  row(button('How to play','guide'),button('Practice','practice','prime')),button('Saves','saves','roadBack'))
 }
 function guide(){

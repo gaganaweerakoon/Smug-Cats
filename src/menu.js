@@ -259,7 +259,7 @@ function intro(manual=false){
  const lead=l.boss?'“'+ch.retort+'”':lesson?heroes[i][0]+' · '+heroes[i][1]:kind&&l.stage===1?ch.name:heroes[i][1]
  const task=l.armor?l.hint:l.phases[0].objective
  court('intro',title,'<div class="briefing"><div class="on">'+art+'</div><div>'+cap(chapter+(l.boss?' · '+l.name:''))+
- '<h3>'+lead+'</h3><p>'+task+'</p><small>Three moons at '+scoreText(l.medals[2])+' pts</small></div></div>',
+ (l.boss?'<div class="answer">'+heroIcon(i,118)+'</div>':'')+'<h3>'+lead+'</h3><p>'+task+'</p><small>Three moons at '+scoreText(l.medals[2])+' pts</small></div></div>',
  row(button(l.fixed?'Squad':'Choose squad','prepare'),button('To sling','begin','prime')))
 }
 function begin(){

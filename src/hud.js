@@ -32,7 +32,7 @@ function panel(){
  ${star(-79,0,1.5)}
  <text x="12" y="9" text-anchor="middle" font-size="28" class="heavy">TAP NOW</text>
  ${star(102,-23,.9)+star(-111,11,.7)}
- </g></g></svg><div class="guardToken">${portrait(0,58)}</div>`+control(18,'pause','Pause')+control(93,'retry','Restart')+control(1187,'camera','Inspect or reset camera')
+ </g></g></svg><div class="guardToken">${portrait(0,58)}</div>`+control(2,'pause','Pause')+control(97,'retry','Restart')+control(1174,'camera','Inspect or reset camera')
 }
 function draw(paint,s,left){
  const l=s.level,d={name:l.name,left},points=s.score,m=l.medals,k=m.filter(v=>points>=v).length
@@ -41,10 +41,10 @@ function draw(paint,s,left){
  const width=k===3?390:130*(k+(points-start)/(m[k]-start)),barX=518,tip=barX+width
  const next=k===3?'All moons lit':num(m[k]-points)+' to next moon'
  paint.innerHTML=`<g class="shadow">
- ${coin(51,52,30,'<path d="M-8-10V10M8-10V10" stroke="#ffe5ac" stroke-width="8" stroke-linecap="round"/>')}
- ${coin(126,52,30,'<path d="M-9-8A13 13 0 1 1-12 5" fill="none" stroke="#ffe5ac" stroke-width="5" stroke-linecap="round"/><path d="M-15-17-15-3-1-5Z" fill="#ffe5ac"/>')}
- <path d="M175 19 L331 18 324 23 338 23 327 40 171 42 179 34 171 35Z" fill="#b83728"/>
- <text x="190" y="36" class="small">${label}</text><text x="175" y="72" class="heavy strong" font-size="${Math.min(21,252/d.name.length)}">${d.name}</text>
+ ${coin(48,52,36,'<path d="M-8-10V10M8-10V10" stroke="#ffe5ac" stroke-width="8" stroke-linecap="round"/>')}
+ ${coin(143,52,36,'<path d="M-9-8A13 13 0 1 1-12 5" fill="none" stroke="#ffe5ac" stroke-width="5" stroke-linecap="round"/><path d="M-15-17-15-3-1-5Z" fill="#ffe5ac"/>')}
+ <path d="M195 19 L331 18 324 23 338 23 327 40 191 42 199 34 191 35Z" fill="#b83728"/>
+ <text x="201" y="36" class="small">${label}</text><text x="193" y="72" class="heavy strong" font-size="${Math.min(21,222/d.name.length)}">${d.name}</text>
  <path d="M362 25H937L955 48 937 72H362L349 48Z" fill="#100e22" stroke="url(#g)" stroke-width="2"/>
  <path d="M366 29H935L949 48 935 68H366L354 48Z" fill="url(#wave)" stroke="#977042"/>
  <path d="M381 15H480L496 32V66L483 82H378L364 65V32Z" fill="url(#jade)" stroke="url(#g)" stroke-width="2.8"/>
@@ -62,7 +62,7 @@ function draw(paint,s,left){
  ${coin(1005,51,31,'','url(#red)')}
  <text x="1039" y="63" class="heavy" font-size="33">${d.left}</text>
  <text x="1086" y="47" font-size="14" letter-spacing="1">${l.armor?"ENEMIES":"TARGETS"}</text><text x="1086" y="65" class="small gold">LEFT</text>
- ${coin(1220,51,30,'<g fill="none" stroke="#ffe3ab" stroke-width="4" stroke-linecap="round"><circle cx="-3" cy="-3" r="11"/><path d="M6 6L15 15M-8-3H2M-3-8V2"/></g>')}
+ ${coin(1220,51,35,'<g fill="none" stroke="#ffe3ab" stroke-width="4" stroke-linecap="round"><circle cx="-3" cy="-3" r="11"/><path d="M6 6L15 15M-8-3H2M-3-8V2"/></g>')}
  </g>
  `
  const note=[l.phases.length>1?'Wave '+s.phase+' / '+l.phases.length:'',s.linkedTimer?'Linked '+(s.linkedTimer/60).toFixed(1)+'s':'',s.items.some(o=>o.protect)?'Spare cyan':''].filter(Boolean).join(' · ')
@@ -146,7 +146,7 @@ function results(){
  const daily=G.mode==='daily',intro=G.newHero>=0&&!G.replay
  const pb=won&&!practice&&!series&&!daily&&!G.replay&&(!G.old||s.score>G.old.score)
  const details=series?'Run · '+scoreText(G.run)+' pts':daily?'Daily best · '+scoreText(data.daily[G.date]||0):practice?'Practice · No record saved':
-  pb?('Personal best!'+(G.old?'  +'+scoreText(s.score-G.old.score):'')):'Best · '+best(l)
+  pb?('Personal best!'+(G.old?'  +'+scoreText(s.score-G.old.score):'')):record(l)?'Best · '+best(l):'No record yet'
  const caption=l.name+(l.phases.length>1?' · Wave '+s.phase+' / '+l.phases.length:'')
  const bonusLine=won?'<small>'+scoreText(s.score-bonus)+' pts + '+s.squad.length+(s.squad.length===1?' cat':' cats')+' × '+scoreText(spare)+'</small>':''
  const tally='<div class="tally">'+cap(caption)+'<strong>'+scoreText(s.score)+' pts</strong>'+bonusLine+
@@ -158,7 +158,7 @@ function results(){
  const feed=news.length?'<div class="spoils">'+news.join('　◆　')+'</div>':''
  const victor=heroIcon(intro?G.newHero:G.active,276)+(intro?'<h3>'+heroes[G.newHero][0]+' joins!</h3><p>'+joinLines[G.newHero]+'</p>':
   '<h3>'+heroes[G.active][0]+'</h3><p>'+s.level.phases[s.phase-1].objective+' ✓</p>')
- const retryTip='<h3>'+s.reason+'</h3><p>'+l.hint+'</p>'+(G.fail[l.id]>=2?'<small>'+heroes[l.squad[0]][3]+' Pause to fine-tune your aim.</small>':'')
+ const retryTip=heroIcon(G.active,154)+'<h3>'+s.reason+'</h3><p>'+l.hint+'</p>'+(G.fail[l.id]>=2?'<small class="advice">'+heroes[l.squad[0]][3]+' Pause to fine-tune your aim.</small>':'')
  const watchBest=record(l)?.moves.length&&!practice&&!series&&!daily?button('Watch best','watch:'+l.id):''
  if(intro||opened||G.mastered.length)sound.effect({type:'unlock'})
  court('results',title,'<div class="verdict"><div class="outcome on">'+(won?victor:retryTip)+'</div>'+tally+'</div>'+feed,
