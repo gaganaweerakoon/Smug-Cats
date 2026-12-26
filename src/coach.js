@@ -30,13 +30,7 @@ function startCoaching(i){
  }
 }
 function updatePrompt(s){
- const cue=G.coaching||G.assist?castCue(s):null
- const tap=G.assist&&G.suggested?.taps?.[G.moves.at(-1)?.actions.length]
- if(cue&&tap&&s.tick<=tap[0]+5){
-  cue.now=s.tick>=tap[0]-9
-  // The gold reticle marks the suggested input. Avoid a second target ring.
-  if(Number.isFinite(tap[1]))cue.target=null
- }
+ const cue=G.coaching?castCue(s):null
  // One continuous window, even for ricochets and multi-tap abilities.
  if(!cue?.now&&G.prompt)G.coaching=false
  G.prompt=cue?.now?cue:null

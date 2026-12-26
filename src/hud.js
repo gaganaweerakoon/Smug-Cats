@@ -32,7 +32,7 @@ function panel(){
  ${star(-79,0,1.5)}
  <text x="12" y="9" text-anchor="middle" font-size="28" class="heavy">TAP NOW</text>
  ${star(102,-23,.9)+star(-111,11,.7)}
- </g></g></svg><div class="guardToken">${portrait(0,58)}</div>`+control(2,'pause','Pause')+control(97,'retry','Restart')+control(1174,'camera','Inspect or reset camera')
+ </g></g></svg><div class="guardToken">${portrait(0,58)}</div>`+control(2,'pause','Pause')+control(97,'retry','Restart')+(G.replay?'':control(1082,'heroHelp','Help and next shot hint'))+control(1174,'camera','Inspect or reset camera')
 }
 function draw(paint,s,left){
  const l=s.level,d={name:l.name,left},points=s.score,m=l.medals,k=m.filter(v=>points>=v).length
@@ -60,11 +60,10 @@ function draw(paint,s,left){
  ${m.map((n,i)=>phase(barX+(i+1)*130,i,i<k,n)).join('')}
  <text x="369" y="105" font-size="19" class="strong gold">${next}</text>
  <g class="rightGroup">
- <path d="M993 26H1157L1174 50 1157 76H992Z" fill="url(#jade)" stroke="url(#g)" stroke-width="2"/>
- <path d="M994 30H1154L1168 50 1154 72H994Z" fill="url(#wave)"/>
+ <path d="M993 26H1066L1083 50 1066 76H992Z" fill="url(#jade)" stroke="url(#g)" stroke-width="2"/>
  ${coin(1005,51,31,'','url(#red)')}
- <text x="1039" y="63" class="heavy" font-size="33">${d.left}</text>
- <text x="1086" y="47" font-size="14" letter-spacing="1">${l.armor?"ENEMIES":"TARGETS"}</text><text x="1086" y="65" class="small gold">LEFT</text>
+ <text x="1055" y="62" text-anchor="middle" class="heavy" font-size="29" aria-label="${d.left} targets left">${d.left}</text>
+ ${G.replay?'':coin(1128,51,35,'<text y="16" text-anchor="middle" class="gold" font-size="46">?</text>')}
  ${coin(1220,51,35,'<g fill="none" stroke="#ffe3ab" stroke-width="4" stroke-linecap="round"><circle cx="-3" cy="-3" r="11"/><path d="M6 6L15 15M-8-3H2M-3-8V2"/></g>')}
  </g></g>
  `
@@ -74,12 +73,11 @@ function draw(paint,s,left){
 return {panel,draw}
 })()
 function hud(){
- refreshAssist()
  const s=G.sim,l=s.level,ready=s.status==='ready',q=[...new Set(s.squad)]
  if(ready&&q.length>8&&G.queuePage>=Math.ceil(q.length/7))G.queuePage=0
  const group=q.length>8?q.slice(G.queuePage*7,G.queuePage*7+7):q
  const queue=group.map(i=>'<button data-act="choose:'+i+'" aria-label="'+heroes[i][0]+'" aria-pressed="'+(ready&&G.selected===i)+'" '+(!ready||G.replay||l.fixed&&s.squad[0]!==i?'disabled':'')+' class="'+(ready&&G.selected===i?'on':'')+'">'+heroIcon(i,88)+'<b>'+s.squad.filter(v=>v===i).length+'</b></button>').join('')+(ready&&q.length>8?button(G.queuePage?'‹ 1':'2 ›','more','square'):'')
- renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div>'+playTools()+'</div>')
+ renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div></div>')
  updateDock()
 }
 function updateDock(){
@@ -130,7 +128,7 @@ function applyShot(fire){
  const read=id=>$(id).value===''?null:$(id).valueAsNumber
  const t=read('tick'),x=read('tx'),y=read('ty')
  if([...ui.querySelectorAll('input')].some(el=>!el.checkValidity())||read('angle')==null||read('strength')==null||(x==null)!==(y==null))return toast('Check the values. Enter both coordinates or neither.')
- G.suggested=G.assist?{manual:true}:null;G.angle=read('angle');G.power=read('strength')/100;G.aiming=true
+ G.angle=read('angle');G.power=read('strength')/100;G.aiming=true
  if(fire){launch();if(t!=null)G.timed=[t,x,y]}else hud()
 }
 function moonAwards(l){
@@ -202,7 +200,7 @@ ui.onclick=e=>{
   classic:()=>classic(i||Math.min(13,1+Math.floor(classicFront()/16))),old:()=>enter(levels[i],'classic'),
   start:()=>enter(hunts[i],'campaign',!authoring),trial:()=>enter(trials[i],'trial',true),duel:()=>pickDuel(i),
   timing:()=>lessonScreen(G.selected),demoTap,pause,resume:hud,retry,choose:()=>choose(i),
-  heroHelp,assist:toggleAssist,assistLaunch:()=>{if(G.assist&&G.sim.status==='ready'&&!G.replay)launch()},
+  heroHelp,
   aim:()=>{pref.aim=(pref.aim+1)%3;save();options()},begin,prepare,lead:()=>{G.selected=i;sound.effect({type:'pick',index:i});prepare()},
   heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>replayLesson(),showcase:()=>toggleShowcase(),
   stars:()=>{data.cosmetics[i]=!data.cosmetics[i];save();collection(i)},

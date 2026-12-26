@@ -35,6 +35,7 @@ select{font:22px sans;border:1px solid var(--edge);color:var(--iv);background:va
 .hud>svg{overflow:visible}
 .hud .leftGroup{transform:translateX(calc(-1 * var(--side-space)))}
 .hud .rightGroup{transform:translateX(var(--side-space))}
+.hud .hudControl[data-act=heroHelp]{right:106px;left:auto!important}
 .hud .hudControl[data-act=camera]{right:14px;left:auto!important}
 .court,.veil{box-shadow:0 0 0 200vmax #07132aa6}
 @keyframes stamp{from{transform:scale(1.8);opacity:0}to{opacity:1;transform:scale(1)}}

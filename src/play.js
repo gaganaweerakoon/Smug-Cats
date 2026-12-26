@@ -46,7 +46,7 @@ function choose(i){
   if(from)G.hop={...from,start:G.anim}
   sound.effect({type:'pick',index:i})
  }
- G.suggested=null;G.beforeAssist=null;G.selected=i;G.queuePage=Math.floor([...new Set(G.sim.squad)].indexOf(i)/7);G.aiming=false;hud()
+ G.selected=i;G.queuePage=Math.floor([...new Set(G.sim.squad)].indexOf(i)/7);G.aiming=false;hud()
 }
 function available(l){
  if(!l)return false
@@ -66,7 +66,7 @@ function enter(l,mode='campaign',preview=false,replay=null){
  }
  if(!replay)enterFullscreen()
  G.openedChapter=null;G.repeatCoach=false;G.hop=null;G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=hunts.indexOf(l)
- Object.assign(G,{assist:false,suggested:null,beforeAssist:null,aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,coaching:false,prompt:null,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
+ Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,coaching:false,prompt:null,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
  G.camera={x:640,y:360,z:1};pointers.clear();toast('')
  if(preview&&!replay&&(l.stage===1||l.boss||joins.includes(G.index))&&!data.tutorials.includes(l.id))intro()
  else hud()
@@ -146,7 +146,7 @@ function simulation(dt){
    if(e.type==='phase')toast('Phase '+s.phase+'  ·  '+s.level.phases[s.phase-1].objective,2100)
   }
  }
- if(s.status==='ready'){G.suggested=null;G.beforeAssist=null;G.hop={start:G.anim,x:117,y:562};G.queuePage=0;G.selected=s.squad[0];G.replayDelay=.84;G.step=0;hud()}
+ if(s.status==='ready'){G.hop={start:G.anim,x:117,y:562};G.queuePage=0;G.selected=s.squad[0];G.replayDelay=.84;G.step=0;hud()}
  else if(s.status==='won'||s.status==='lost'){
   finish();updateDock()
   for(const b of ui.querySelectorAll('button'))b.disabled=true
@@ -185,7 +185,7 @@ function drawPlay(c,dt){
   const f=clamp((t-G.hop.start)/.26,0,1)
   cradle[0]=G.hop.x+(sx-G.hop.x)*f;cradle[1]=G.hop.y+(sy-G.hop.y)*f-86*Math.sin(Math.PI*f)
  }
- const assistance=G.assist?2:ready&&G.aiming&&(G.mode==="practice"?G.practice.aim:(G.repeatCoach||!familiarCat(i)?pref.aim:0))
+ const assistance=G.mode==='practice'?G.practice.aim:pref.aim
  if(ready&&G.aiming&&assistance&&!(G.mode==='rush'&&G.hard)){
   const dots=s.preview(i,G.angle,G.power)
   for(let n=0;n<dots.length&&n<(assistance===1?11:30);n++){
@@ -193,17 +193,11 @@ function drawPlay(c,dt){
   }
  }
  G.arena.draw(c,s,{view:G.view,time:t,dt:active?dt:0,selected:i,cradle,pull:p,contrast:pref.contrast,low:pref.low||G.light,motion:pref.motion,flash:pref.flash,cosmetic:data.cosmetics[i],head:drawHead})
- assistMarker(c,t)
  if(ready&&G.aiming){
-  const suggested=G.assist&&G.suggested&&!G.suggested.manual
-  c.fillStyle='#0a1327e8';c.fillRect(sx-105,sy-(suggested?204:175),210,suggested?71:42)
-  if(suggested){
-   c.font='21px sans';c.textAlign='center';c.fillStyle='#ffdb65'
-   c.fillText('Suggested shot',sx,sy-179)
-  }
+  c.fillStyle='#0a1327e8';c.fillRect(sx-105,sy-175,210,42)
   c.font='23px sans';c.textAlign='center';c.fillStyle=p===1?'#ffd276':'#fff4db';c.fillText(G.angle.toFixed(1)+'°    '+(100*p).toFixed(1)+'%',sx,sy-146)
  }
- if(ready&&!G.aiming&&!G.assist&&G.mode==='campaign'&&G.index===0&&!G.replay&&!G.moves.length&&!data.records['A01-01']&&!data.tutorials.some(key=>key.startsWith('cast-'))){
+ if(ready&&!G.aiming&&G.mode==='campaign'&&G.index===0&&!G.replay&&!G.moves.length&&!data.records['A01-01']&&!data.tutorials.some(key=>key.startsWith('cast-'))){
   c.strokeStyle='#fff1b4';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';c.shadowColor='#241321';c.shadowBlur=5
   let k=15*Math.sin(t*4);c.beginPath();c.moveTo(sx-42+k,sy+22);c.lineTo(sx-106+k,sy+56);c.lineTo(sx-96+k,sy+33);c.moveTo(sx-106+k,sy+56);c.lineTo(sx-81+k,sy+60);c.stroke()
  }

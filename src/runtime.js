@@ -109,7 +109,7 @@ function fit(){
  Object.assign(world.style,{left:-x+'px',top:-y+'px',width:cw+'px',height:ch+'px'})
 }
 function resizeStage(){
- pointers.clear();G.drag=false;G.aiming=!!(G.assist&&G.suggested&&G.sim?.status==='ready');fit()
+ pointers.clear();G.drag=G.aiming=false;fit()
  if(portraitScreen.matches&&!G.loading&&G.scene==='play'&&!G.finish)pause()
 }
 addEventListener('resize',resizeStage)
@@ -121,7 +121,6 @@ function point(e){
 }
 function pull(e){
  const [x,y]=point(e),[sx,sy]=G.sim.sling
- G.suggested=G.assist?{manual:true}:null
  G.power=clamp(Math.hypot(sx-x,y-sy)/145,0,1)
  G.angle=clamp(Math.atan2(y-sy,sx-x)*180/Math.PI,-55,89)
  G.aiming=sx>x&&G.power>.09
@@ -177,7 +176,6 @@ world.onpointerup=e=>{
  if(mode==='pull'){
   pull(e);G.drag=false
   if(G.aiming)launch()
-  else if(G.assist){G.suggested=null;refreshAssist()}
  }
  if(G.manual&&G.camera.z===1)resetCamera()
 }
@@ -193,10 +191,9 @@ document.addEventListener('keydown',e=>{
  if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' ')&&e.target.matches(':focus-visible'))return
  sound.init()
  if(k==='Escape'){
-  if(G.manual){resetCamera()}else if(G.assist&&G.sim.status==='ready'&&!G.drag)toggleAssist()
+  if(G.manual){resetCamera()}
   else if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}else pause()
  }else if(k==='r'||k==='R')retry()
- else if(k.toLowerCase()==='a')toggleAssist()
  else if(k.toLowerCase()==='h')heroHelp()
  else if(k===' ')activate(...(G.reticle||[]))
  else if(k==='+'||k==='=')zoom(G.camera.z+.3)
@@ -209,7 +206,7 @@ document.addEventListener('keydown',e=>{
  }
  else if(k==='Enter'&&!G.drag)launch()
  else if(k.startsWith('Arrow')&&G.sim.status==='ready'){
-  G.suggested=G.assist?{manual:true}:null;G.aiming=true
+  G.aiming=true
   const a=e.shiftKey?.1:1,p=e.shiftKey?.001:.01
   G.angle=clamp(G.angle+(k==='ArrowUp'?a:k==='ArrowDown'?-a:0),-55,89)
   G.power=clamp(G.power+(k==='ArrowRight'?p:k==='ArrowLeft'?-p:0),.01,1)

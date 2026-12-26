@@ -22,8 +22,7 @@ function backInGame(){
  if(G.loading){home();return}
  switch(G.scene){
   case 'play':
-   if(G.assist&&G.sim.status==='ready'&&!G.drag)toggleAssist()
-   else if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}
+   if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}
    else if(G.manual)resetCamera()
    else if(!G.finish)pause()
    break

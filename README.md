@@ -6,7 +6,7 @@ The dawn bell is missing. The village has missed breakfast. Launch a squad of sm
 
 [Play on ChatGPT Sites](https://smug-cats-thirteen-moons.bountifulchant16.chatgpt.site) · Access follows the existing Site sharing settings. Use the slot menu to export before switching sites.
 
-**Aim assist** previews the next shot. Tap **Launch** to fire or adjust your aim manually. **Help** pauses the action and explains your current cat. Sound starts automatically where supported and respects saved mute settings.
+Aiming dots stay visible on every pull. Tap **?** beside the camera at the top for a suggested angle and power, plus tips for your current cat. Sound starts automatically where supported and respects saved mute settings.
 
 ## Android
 
