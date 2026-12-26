@@ -412,13 +412,27 @@ globalThis.Sim=class Sim{
   // The arena and simulation read the same moving hazards. Windup uses live
   // physics ticks, so a player can inspect a corridor for as long as needed.
   fields(){
-    if(!this.level.boss)return [];
+    if(!this.level.boss&&!this.level.armor)return [];
     const c=this.level.chapter,p=this.phase,t=this.clock,fields=[];
     const field=(type,x,y,w,h,dx,dy,period=126,phase=0)=>{
       const tick=(t+phase)%period;
       fields.push({type,x,y,w,h,dx,dy,warning:tick<30,active:tick>=30&&tick<68,tick});
     };
     const alive=m=>this.items.some(o=>o.mat===m&&!o.dead);
+    if(this.level.armor){
+      const stage=this.level.stage
+      if(c===2&&stage>=3&&this.items.some(o=>o.rope))field('silk',710,368+80*Math.sin(t/43),28,202,-5,1,124)
+      if(c===4||c===9){
+        field('updraft',536,385,96,340,0,-6,152)
+        if(stage>=3)field('downdraft',805,385,90,340,0,6,152,78)
+      }
+      if(c===6&&alive('crystal'))field('dream',690,375,165,346,-3,1,144)
+      if(c===7&&alive('paper'))field('sash',670+65*Math.sin(t/27),360,30,352,-6,-3)
+      if(c===7&&p===2&&this.items.some(o=>o.boss))field('venom',925+105*Math.cos(t/24),358+95*Math.sin(t/24),74,74,-9,6)
+      if(c===11&&stage>=2&&alive('glacier'))field('frost',790,400,120+72*Math.sin(t/30),240,-4,1,150)
+      if(c===13&&alive('seal'))field('eclipse',685+88*Math.sin(t/46),356,46,416,-6,4,120)
+      return fields
+    }
     if(c===2&&p===2){
       for(const o of this.items)if(o.motor)field('silk',o.x,350+110*Math.sin(t/43),18,206,-4,1,124);
     }
@@ -531,7 +545,7 @@ globalThis.Sim=class Sim{
     this.tick++;this.clock++;this.time++;
     if(this.hero)this.updateHero(this.hero);
     for(const o of this.items)this.upkeep(o,this.hero);
-    if(this.level.boss)this.crossFields(this.hero);
+    if(this.level.boss||this.level.armor&&this.level.chapter>1)this.crossFields(this.hero);
     this.world.step(1/60,8,4);
     for(const o of this.items)sync(o);
     // Keep armored survivors within reach, including after barrel explosions.

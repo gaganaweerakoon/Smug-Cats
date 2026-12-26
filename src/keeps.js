@@ -32,23 +32,64 @@ function guardRank(r){
  if(tier<1)throw Error('Missing demon size')
  return {tier,reward:payouts[tier]}
 }
-const layouts=[[2,1,3],[1,3,2],[3,2,1],[2,3,2],[1,4,2],[3,1,3],[2,2,3],[4,1,2],[1,2,4],[2,3,3],[3,2,3],[3,3,2]]
+// One plan per encounter or boss wave. Space separates independent bays,
+// '/' seats a lintel room across two adjacent piles of equal height.
+// s,m,l,e = guard size, G = glass, X = fuse, B and D = the two boss slots.
+const plans=[
+ // Cedar web, with suspended screens and a cable bridge
+ ['Xm m Gl','G/X/m Xl m','mG Xs Gm l','m Gm/XG/l s','Xm mX Gl Xm','m/X/B Gl','Xs GB m','l G/X/B m'],
+ // Marsh, mirrored shutters guarding low water and raised islands
+ ['m Gl Xm','X/G/m l Gm','Gm m GXl','ms XG/Gl/m','l s/X/m Gm','GB m Xs','Xl Gm B','mG/GX/B l'],
+ // Ridge, gusts split the approach into high and low lanes
+ ['Gs m GXl','m Gl mX','G/X/l Xm Gm','Xl m sG Gm','m Xm/GG/l Xs','l B Gs','Gm XB m','s/G/l XGB'],
+ // Quarry, narrow trenches under granite
+ ['mG Gl Xm','Xs G/X/l m','l Xm Gm s','XG/Gm/l Xm','Gm l Xl Gs','X/B/l Gm','mG Gl XB','l Gm X/B/m'],
+ // Train cars, a dream ward in the middle carriage
+ ['m m Xl Gs','Xm Gm/Xs/l','Gm Xl mG s','m/X/s GGl Xm','mG l Gm Xl','m X B Gm','Gl mX GB','m/X/B Gl s'],
+ // Lantern street, paired gates and a two-guardian finale
+ ['m/G/m Xl s','l Gs Xm Gm','Xm XG/Gl/m','Gm l Xs Xm','Gm/Xs/l mXl','Xs GB l','m G/X/B l','GD m XB'],
+ // Porcelain, paired portal shortcuts
+ ['Gl Xs m Xm','s/G/l mX Gm','m Gm XGl m','Xs mX/GG/l Gm','m l mX GXl','Gm XB l','X/G/m B Gl','mG/Xs/B Gm'],
+ // Tempest, wind tunnels and the first ordinary elite
+ ['Gs m Xe m','mX l Gm Xm','Xm/Gs/l Gl','l GXe m Xs','m Gm lX Xl','Xl m B','B Xs Gl m','m/G/B Xl Gs'],
+ // Compass, heavy counterweights guarding the lower passages
+ ['m Xl Gm e','Gm Xs mXl','Xs/Gm/e Gl','l mG Gm Xl','Ge l Xm Xs','m Gs BX l','GB l Xm','X/G/l Gm B'],
+ // Frost lattice, thaw the loaded joints
+ ['mX Gm Xl m','Gl/Xm/m Xs','Xs e Gl Gm','m Gm/Xl/e','Gm Xl mX l','Gm l XB','Gl G/B/m','B Xl Gm s'],
+ // Sword hall, interlocked armored decks
+ ['Xl Gs e Xm','mG/Gl/m Xl','Xs Xl Gm e','l mX Gs Ge','Gm/Xl/l Xm s','GB Xs m l','Xe Gm B','mG/Xl/B Gs'],
+ // Dawn, four separate seals in the final siege
+ ['e Gs Xm Gl','Xm l Gm Xe','Gm/Xs/e l Xl','ml XG/Gm/e','Gm Xl e mXl','Gm Xl B s','Xe m GB','B Gm Xl m','Xs/Gm/B Ge l']
+]
+const masonry=['wood','reinforced','mirror','wood','granite','iron','reinforced','clay','glacier','steel','glacier','iron','steel']
+const chapterHints=[
+ '', 'Cut the suspended screen or slip under the web.', 'Use the mirror to bank a shot into the next bay.',
+ 'Watch the arrows. A dash can cross the gust.', 'Strike the light posts above the granite.',
+ 'Shatter the crystal to clear the dream field.', 'Break the paper screen to silence the sash.',
+ 'Send a shot into the lower portal to skip the gate.', 'Cross on the downbeat or dash through the wind.',
+ 'Draw the counter before the next cast.', 'Flame melts the blue joints. Cross the frost on a dash.',
+ 'Chain lightning through the iron. Leave a clean line for the second shot.', 'Break the seal before the eclipse returns.'
+]
 function towers(ch,stage,phase){
  if(ch===1)return blueprints[stage-1]
- const boss=stage===6,n=ch*11+stage*3+phase
- const row=layouts[(ch*5+stage+phase*3)%layouts.length]
- const xs=[846+(n%4)*12,1030+(n%3-1)*31,1190-n%5*7]
- return row.map((height,i)=>{
-  const cargo=Array.from({length:height},(_,k)=>((k+n+i)%2?'X':'G'))
-  cargo[(n+i)%height]=(n+i*7)%13
-  if(!boss&&stage>=3&&height>=2&&(i+stage)%2===0)cargo[(n+i+1)%height]=(n+i+6)%13
-  if(boss&&i===phase%3)cargo[height-1]='B'
-  if(boss&&ch===7&&phase===2&&i===0)cargo[height-1]='D'
-  // Give each tall keep an occupied upper floor.
-  if(height>1&&typeof cargo[0]==='number'&&['X','G'].includes(cargo[height-1]))
-   [cargo[0],cargo[height-1]]=[cargo[height-1],cargo[0]]
-  return [xs[i],cargo]
- })
+ const plan=plans[ch-2][stage-1+phase].split(' ')
+ const count=plan.reduce((n,s)=>n+(s.includes('/')?2:1),0)
+ const width=count===5?82:count===4?86:96
+ const span=count*width+(count-plan.length)*2, gap=(432-span)/(plan.length-1)
+ let x=810+width/2
+ const bays=[]
+ for(const token of plan){
+  const [left,right,cap]=token.split('/')
+  bays.push([x,[...left],0,null,width])
+  if(right){
+   if(left.length!==right.length||!cap)throw Error('Uneven arch '+token)
+   x+=width+2
+   // Seat the upper guard just right of the expansion gap so it cannot roll along the seam.
+   bays.push([x,[...right],0,null,width],[x-width/2-1+5,[...cap],left.length,null,width])
+  }
+  x+=width+gap
+ }
+ return bays
 }
 function phaseFor(ch,stage,p){
  const objects=[],bridge=ch===1&&stage===3
@@ -67,10 +108,9 @@ function phaseFor(ch,stage,p){
   else if(i==='G'){for(const d of [-1,1])box(x+d*12,b-12,24,24,'glass');box(x,b-36,24,24,'glass')}
   else{
    const boss=i==='B'||i==='D'
-   const size=ch===1?villageRanks[stage-1][count]:boss||ch>=9&&count%4===0?4:
-    count%3===1?2:count%5===3?1:3
+   const size=ch===1?villageRanks[stage-1][count]:boss?4:({s:1,m:2,l:3,e:4})[i]
    const r=radii[size],{tier,reward}=guardRank(r)
-   const index=boss?(i==='D'?13:ch-1):i
+   const index=boss?(i==='D'?13:ch-1):ch===1?i:(ch+count*5+stage+p)%13
    const ai=boss?guards[ch-1]:ch===1?['fear','shield','poison'][(stage+count)%3]:[guards[ch-1],'wind','poison','shield'][count%4]
    objects.push({x,y:b-r,r,w:r*2,h:r*2,mat:'enemy',hp:100,tier,reward,boss,index,ai,target:true,helmet:tier>1&&(tier===4||count%2===0)})
    count++
@@ -79,10 +119,10 @@ function phaseFor(ch,stage,p){
  for(const [n,[x,cargo,offset=0,schedule,width=84]] of towers(ch,stage,p).entries()){
   cargo.forEach((i,h)=>{
    if(schedule)return cell(x,600-(h+offset)*74,i,schedule[h],width)
-   let mat=[finish[ch-1],'wood','bamboo',finish[ch-1],'glass','reinforced'][(n+h+p+stage)%6]
-   if(h+offset===0&&(n>0||stage>=4))mat=['glacier','granite','iron'][(ch+stage+p+n)%3]
-   else if(h===1&&!offset&&cargo.length>=3&&n!==0)mat=(ch+stage+n+p)%2?'glacier':'granite'
-   cell(x,600-(h+offset)*74,i,mat,82)
+   const foot=h+offset===0
+   const mat=foot?(n===0&&i==='X'?'bamboo':n%2?masonry[ch-1]:ch<5?'stone':ch<10?'iron':'granite'):
+    i==='X'?'wood':i==='B'||i==='e'?masonry[ch-1]:['reinforced',finish[ch-1],'ice','wood'][(h+n+p+stage)%4]
+   cell(x,600-(h+offset)*74,i,mat,width)
   })
  }
  if(bridge){
@@ -90,8 +130,15 @@ function phaseFor(ch,stage,p){
   box(1035,445,178,14,'reinforced',{pins});cell(1035,438,12,'bamboo',178)
   for(const x of [985,1085])box(x,420,28,36,'barrel')
  }
- if(ch>1&&stage===4)box(746,532,19,136,finish[ch-1])
- if(ch>1&&stage===5)objects.push({x:737,y:421,w:114,h:15,mat:'wood',motor:ch%2?1.3:-1.6})
+ if(ch>1){
+  const screen=(mat,y=412)=>box(738,y,18,124,mat,{rope:[738,156]})
+  if(ch===2||stage===4&&![6,7,8,13].includes(ch))screen(ch===2?'wood':finish[ch-1])
+  if(ch===6)screen('crystal',452)
+  if(ch===7)screen('paper',415)
+  if(ch===13)screen('seal',385)
+  if(ch===8)for(const [x,y] of [[651,490],[961,268]])objects.push({x,y,r:31,mat:'portal'})
+  if(stage===5&&![2,6,7,8,13].includes(ch))box(710,405,112,15,'reinforced',{motor:ch%2?1.45:-1.7})
+ }
  return {objects,objective:stage===6?'Defeat the guards and the boss':'Clear the guarded rooms'}
 }
 const names=['Twin Lanterns','Copper Storm','The Ice Bridge','Split Gate','The Copper Steps','The Bell Thief']
@@ -104,17 +151,31 @@ const hints=[
  'Catch multiple guards in a single spin. Save a dash for the back tower.',
  'Break the helmet with an ultimate. Finish the boss with a second one.'
 ]
+// Each row is a chapter. Hex digits select a specific available hero.
+// Duplicate picks are intentional. Leave room for recovery after a miss.
+const squads=[
+ ["4132","3120","312031","132401","31243","31240312411"],
+ ["5132","5132","513241","513241","513240","5132405132401"],
+ ["61320","6140","61324","513240","6132503","6132540613251"],
+ ["7130","1321","21341","2134","41321","71325640713250"],
+ ["81320","61324","2130","31278","813240","81324675081"],
+ ["913287","913248","9132","4136","91325","913284567013"],
+ ["a1326","1320","413a","81340","a13260","a13286947513"],
+ ["b132","31256","91326","71340","b1327a","b1326a794801"],
+ ["c13247","b1326","41320","c13260","413204","c13298b457013"],
+ ["a139","5132","51324","2134","613a90","61324c870613"],
+ ["51320","21386","213785","213801","81320","2138ab457018a"],
+ ["1324a0","3129a","b1324a","713260","13241","13297c685ab40132968"]
+]
 const list=[]
 for(let ch=1;ch<=13;ch++)for(let stage=1;stage<=6;stage++){
  const n=list.length,original=levels[(ch-1)*16+(ch===1?stage:routes[ch-2][stage-1])-1]
  const id='A'+String(ch).padStart(2,'0')+'-0'+stage
  const phases=Array.from({length:ch>1&&stage===6?(ch===13?4:3):1},(_,p)=>phaseFor(ch,stage,p))
- const intro=joins.indexOf(n),starter=intro>=0?intro:original.squad[0]
- const roster=[...new Set([starter,1,3,2,...original.squad,0])]
- const squad=ch===1?village[stage-1]:Array.from({length:stage===6?phases.length*4+1:stage<3?5:6},(_,i)=>roster[i%roster.length])
+ const squad=ch===1?village[stage-1]:[...squads[ch-2][stage-1]].map(i=>parseInt(i,16))
  const base=phases.reduce((s,p)=>s+p.objects.reduce((a,o)=>a+(o.reward||0),0),0)
  list.push({...original,id,name:ch===1?names[stage-1]:original.name,stage,chapter:ch,boss:stage===6,sling:[190,455],armor:true,squad,phases,spare:1500,fixed:false,
-  hint:ch===1?hints[stage-1]:stage===6?'Each wave draws from one squad. A boss takes two ultimates.':hints[2],
+  hint:ch===1?hints[stage-1]:(stage===6?'Each boss takes two ultimates. ':'')+chapterHints[ch-1],
   medals:globalThis.huntRatings?.[id]||[base,base+1000,base+2000]})
 }
 globalThis.hunts=list

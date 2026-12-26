@@ -485,7 +485,7 @@ function telegraph(o,sim,t){
    poly([u,v-12,u+12,v+10,u-12,v+10],ruby,ink,2)
    line(u,v-5,u,v+2,ivory,3);dot(u,v+6,1.5,ivory)
    if(ai==='frost'||ai==='summon'){
-     if(!o.spawned){
+     if(!o.spawned&&!o.tier){
        c.save();c.strokeStyle=ai==='frost'?aqua:'#f09cff';c.lineWidth=2;c.setLineDash([6,4])
        c.strokeRect(x-91,y-65,18,86);c.restore()
      }
@@ -507,7 +507,7 @@ function telegraph(o,sim,t){
      c.restore()
    }
    const chapter=sim.level.chapter
-   if(sim.hero&&(ai==='poison'||o.boss&&(chapter===7&&sim.phase>=2||chapter===12||chapter===13&&sim.phase===3))){
+   if(sim.hero&&(ai==='poison'||o.tier&&(ai==='frost'||ai==='summon'||o.y>550&&o.hp<o.maxHp)||o.boss&&(chapter===7&&sim.phase>=2||chapter===12||chapter===13&&sim.phase===3))){
      const a=Math.atan2(sim.hero.y-y,sim.hero.x-x)
      const offsets=chapter===12||chapter===13&&sim.phase===3?[-.42,0,.42]:chapter===7&&sim.phase>=2?[0,.23]:[0]
      for(const offset of offsets){
