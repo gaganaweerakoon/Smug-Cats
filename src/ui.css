@@ -32,7 +32,6 @@ select{font:22px sans;border:1px solid var(--edge);color:var(--iv);background:va
 .foot{position:absolute;left:48px;bottom:22px;right:48px;min-height:76px}
 .galleryGrid{width:638px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap}.portrait{min-width:109px;height:123px;padding:0;display:flex;flex-direction:column;gap:1px;font-size:19px}.portrait.on{border-bottom:4px solid var(--gold);background:#f5c77119}.portrait:disabled canvas{filter:grayscale(.9);opacity:.68}
 .hud{position:absolute;inset:0}
-.medals{display:flex;gap:18px;align-items:center;justify-content:center;margin:19px 0}.medals .moon{width:61px;height:61px}.medals .full{animation:stamp .35s both}.medals .full:nth-child(2){animation-delay:.16s}.medals .full:nth-child(3){animation-delay:.32s}
 @keyframes stamp{from{transform:scale(1.8);opacity:0}to{opacity:1;transform:scale(1)}}
 .noMotion *{transition:none!important;animation:none!important}
 .stageEntry{min-height:99px;font-size:20px;padding:4px}.stageEntry b{color:var(--gold)}
@@ -65,9 +64,6 @@ select{font:22px sans;border:1px solid var(--edge);color:var(--iv);background:va
 .roster .galleryGrid{gap:12px;width:600px}
 .sealed canvas{opacity:.55}
 @keyframes bob{50%{transform:translateY(-13px)}}
-.result p{margin:6px auto}
-.result .row{margin-top:8px}
-.result .medals{margin:0}
 input[type=number]{background:#07162b;color:#fff0cd;border:2px solid var(--edge);font:24px sans;padding:8px;width:120px}
 #demo{display:block;margin:0 auto;max-width:100%}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -314,3 +310,24 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .choir .row+.row{margin-top:-57px}
 .choir canvas{animation:bob 3s infinite ease-in-out}
 .choir canvas:nth-child(even){animation-delay:-1.6s}
+
+/* The earned moon phases mirror the live score track. */
+.court.results h1{font-size:57px;line-height:1.15}
+.results .courtBody{gap:8px}
+.verdict{width:1180px;display:flex;align-items:center;justify-content:space-evenly;text-wrap:balance}
+.outcome{width:470px}
+.outcome canvas{display:block;margin:-14px auto -10px}
+.outcome p{margin:10px auto;font-size:25px}
+.tally{width:625px;display:flex;align-items:center;flex-direction:column;gap:9px}
+.tally strong{font:68px/1.24 brush;color:#fff3c1;text-shadow:0 5px #8d2628}
+.tally .personal{font:35px serifA;color:#ffe088}
+.awards{display:flex;justify-content:center;gap:42px;margin-top:12px}
+.awards>div{display:grid;place-items:center;gap:9px;font-size:24px;color:#c9cfe0}
+.awards svg{width:96px;height:96px;border:3px solid #9e895e;background:#0c1428;border-radius:50%;fill:#596989}
+.awards svg path+path{display:none}
+.awards .lit{color:#ffe390}
+.awards .lit svg{animation:stamp .32s both;border-color:#ffd779;fill:#ffd561;background:#2b1d33;box-shadow:0 0 22px #ffae4d99,inset 0 0 16px #be722e99}
+.awards .lit svg path+path{display:block}
+.awards .lit:nth-child(2) svg{animation-delay:.15s}
+.awards .lit:nth-child(3) svg{animation-delay:.3s}
+.spoils{padding:7px 40px;max-width:1150px;text-wrap:balance;background:linear-gradient(90deg,transparent,#9c2329e3 8%,#9c2329e3 92%,transparent);border-block:2px solid #fdb65e;font:26px/1.1 serifA;color:#ffedaf;animation:stamp .24s .46s both}

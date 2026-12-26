@@ -129,25 +129,40 @@ function applyShot(fire){
  G.angle=read('angle');G.power=read('strength')/100;G.aiming=true
  if(fire){launch();if(t!=null)G.timed=[t,x,y]}else hud()
 }
+function moonAwards(l){
+ const faces=['M62 10A42 42 0 1 0 90 68Q34 87 62 10','M50 8A42 42 0 0 0 50 92Z','M50 8A42 42 0 1 0 50 92A42 42 0 1 0 50 8']
+ return '<div class="awards" aria-label="'+G.moons+' of 3 moons">'+faces.map((d,i)=>
+  '<div class="'+(i<G.moons?'lit':'')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+d+'"/>'+
+  '<path fill="#fff6cc" d="M76 4Q78 20 91 21Q78 23 76 38Q74 23 61 21Q74 19 76 4Z"/></svg>'+
+  (i?scoreText(l.medals[i]):'Clear')+'</div>').join('')+'</div>'
+}
 function results(){
  const s=G.sim,l=G.level,practice=G.mode==='practice',series=['rush','endless'].includes(G.mode)
  const won=G.won,finished=G.index===77&&G.mode==='campaign'&&won
- const title=G.replay?won?'Run replayed':'Replay diverged':!won?'One more throw?':finished?'The bell rings':practice?'A clean hit':series?'Arena '+(G.seq+1)+' clear':'Unreasonably smug'
+ const three=won&&!practice&&G.moons===3,opened=G.openedChapter
+ const title=G.replay?won?'Run replayed':'Replay diverged':!won?'One more throw?':finished?'The bell rings':practice?'A clean hit':series?'Arena '+(G.seq+1)+' clear':three?'Three moons!':'Stage clear!'
  const next=finished?button('Sunrise','ending','prime'):G.mode==='campaign'&&won?stageButton(G.index+1):G.mode==='classic'&&won&&levels.indexOf(l)<207?gated(available(levels[levels.indexOf(l)+1]),'Next stage','old:'+(levels.indexOf(l)+1),'prime'):series&&won&&(G.mode==='endless'||G.seq+1<G.series.length)?button('Next fight','nextRun','prime'):won?button('Challenges','modes','prime'):''
  const spare=l.spare||1000,bonus=won?spare*s.squad.length:0
- const details=series?'Run · '+scoreText(G.run)+' pts':G.mode==='daily'?'Daily best · '+scoreText(data.daily[G.date]||0):practice?'Practice · No record saved':'Best · '+best(l)
- const intro=G.newHero>=0&&!G.replay
- if(intro||G.mastered.length)sound.effect({type:'unlock'})
- screen('results',wrap(cap(l.name+' · '+s.phase+' / '+l.phases.length+(l.phases.length===1?' wave':' waves'))+'<h1>'+title+'</h1>'+
- (won?row(heroIcon(G.active,112),practice?'':'<div class="medals">'+marks(G.moons)+'</div>')+'<small>'+s.level.phases[s.phase-1].objective+' ✓</small>':
- '<p>'+s.reason+'</p><p>'+l.hint+'</p>'+(G.fail[l.id]>=2?'<small>'+heroes[l.squad[0]][3]+' Pause to fine-tune your aim.</small>':''))+
- '<p>'+scoreText(s.score-bonus)+' pts + '+s.squad.length+(s.squad.length===1?' cat × ':' cats × ')+(won?scoreText(spare):'0')+' = <b class="gold">'+scoreText(s.score)+'</b></p><small>'+details+'</small>'+
- (!practice?'<p>Two moons · '+scoreText(l.medals[1])+' &nbsp; Three · '+scoreText(l.medals[2])+'</p>':'')+
- (intro?row(heroIcon(G.newHero,108),'<div><h3>'+heroes[G.newHero][0]+' joins!</h3><small>'+joinLines[G.newHero]+'</small></div>'):'')+
- (G.mastered.length?'<small>Star charm earned · '+G.mastered.map(i=>heroes[i][0]).join(', ')+'</small>':'')+
- (G.earned.length?'<div class="gold">◆ '+G.earned.join(' · ')+'</div>':'')+
- row(button('Home','home'),button(G.mode==='campaign'?'Map':'Back','leave'),button(series?'New run':'Retry',G.replay?'live':'retry',won?'br':'prime'),
- record(l)?.moves.length&&!practice&&!series&&G.mode!=='daily'?button('Watch best','watch:'+l.id):'',next),'wide result'))
+ const daily=G.mode==='daily',intro=G.newHero>=0&&!G.replay
+ const pb=won&&!practice&&!series&&!daily&&!G.replay&&(!G.old||s.score>G.old.score)
+ const details=series?'Run · '+scoreText(G.run)+' pts':daily?'Daily best · '+scoreText(data.daily[G.date]||0):practice?'Practice · No record saved':
+  pb?('Personal best!'+(G.old?'  +'+scoreText(s.score-G.old.score):'')):'Best · '+best(l)
+ const caption=l.name+(l.phases.length>1?' · Wave '+s.phase+' / '+l.phases.length:'')
+ const bonusLine=won?'<small>'+scoreText(s.score-bonus)+' pts + '+s.squad.length+(s.squad.length===1?' cat':' cats')+' × '+scoreText(spare)+'</small>':''
+ const tally='<div class="tally">'+cap(caption)+'<strong>'+scoreText(s.score)+' pts</strong>'+bonusLine+
+  (!practice?moonAwards(l):'')+'<div class="'+(pb?'personal':'')+'">'+details+'</div></div>'
+ const news=[]
+ if(opened)news.push('Chapter '+pad(opened)+' unlocked · '+regions[opened-1])
+ if(G.mastered.length)news.push('Star charm · '+G.mastered.map(i=>heroes[i][0]).join(', '))
+ news.push(...G.earned)
+ const feed=news.length?'<div class="spoils">'+news.join('　◆　')+'</div>':''
+ const victor=heroIcon(intro?G.newHero:G.active,276)+(intro?'<h3>'+heroes[G.newHero][0]+' joins!</h3><p>'+joinLines[G.newHero]+'</p>':
+  '<h3>'+heroes[G.active][0]+'</h3><p>'+s.level.phases[s.phase-1].objective+' ✓</p>')
+ const retryTip='<h3>'+s.reason+'</h3><p>'+l.hint+'</p>'+(G.fail[l.id]>=2?'<small>'+heroes[l.squad[0]][3]+' Pause to fine-tune your aim.</small>':'')
+ const watchBest=record(l)?.moves.length&&!practice&&!series&&!daily?button('Watch best','watch:'+l.id):''
+ if(intro||opened||G.mastered.length)sound.effect({type:'unlock'})
+ court('results',title,'<div class="verdict"><div class="outcome on">'+(won?victor:retryTip)+'</div>'+tally+'</div>'+feed,
+  row(button(G.mode==='campaign'?'Map':'Back','leave'),watchBest,button(series?'New run':'Retry',G.replay?'live':'retry',won?'br':'prime'),next))
 }
 function watch(id){
  const l=[...hunts,...levels,...trials,...extras].find(v=>v.id===id)
