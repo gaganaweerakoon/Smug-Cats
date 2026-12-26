@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smug Cats · Arena workshop</title>
+<style>
+@font-face{font-family:ink;src:url(../assets/brush.woff2)}
+@font-face{font-family:body;src:url(../assets/sans.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#121820;color:#fff5de;font:15px body,system-ui}main{max-width:1680px;margin:auto;padding:18px 22px}
+header,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{margin-bottom:15px}h1{font:30px ink,serif;margin:0 22px 0 0;color:#ffcb77}
+button,.button,input,select{font:inherit;color:inherit;background:#253441;border:1px solid #455364;border-radius:6px;padding:7px 10px;min-width:0}
+button,.button,select{cursor:pointer}button:hover,.button:hover,select:hover{background:#3e5060}button:disabled{opacity:.35;cursor:auto}
+.primary,.primary:hover{background:#fdd079;color:#171e27;font-weight:bold}button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid #ffce80}#stage{max-width:290px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:15px}
+section,aside{background:#1c2731;border:1px solid #334552;border-radius:12px;padding:14px;min-width:0}
+#arena{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:crosshair;border-radius:6px;margin:14px 0;background:#131c27}
+small,#tip{color:#abc3d6}p{margin:10px 0;line-height:1.4}h2{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px;color:#8adddc}
+hr{border:none;border-top:1px solid #395364;margin:15px 0}#inspector,#level{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:13px;color:#bed3dc;display:block}label input:not([type=checkbox]), label select{width:100%;display:block;color:#fff1da;margin-top:3px}
+input[type=checkbox]{accent-color:#ffcc80}input[type=number]{width:77px;padding:7px 5px}.wide{grid-column:1/-1}#readout{font:13px monospace;color:#ffe2a9;line-height:1.45;min-height:19px}
+[hidden]{display:none!important}#tip{min-height:22px}#notice{color:#ffbea2;max-width:100%}#status{font-size:13px;color:#abe4d9;margin-left:auto}
+@media(max-width:900px){.layout{grid-template-columns:1fr}main{padding:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:16px}aside hr{display:none}}@media(max-width:480px){aside{display:block}aside hr{display:block}}
+</style>
+<main>
+<header><h1>Arena workshop</h1><select id="stage" aria-label="Source stage"></select><button id="load">Open copy</button>
+<label class="button">Import JSON<input type="file" accept=".json,application/json" id="file" hidden></label><button id="save">Save level</button>
+<button id="export" disabled>Save attempt</button><span id="status">Local workspace</span></header>
+<div class="layout">
+<section>
+<div class="flex"><select id="phase" aria-label="Phase"></select>
+<div id="editbar" class="flex"><button id="addPhase">+ Phase</button><button id="undo">Undo</button><button id="stability">Check drift</button><button id="add">+ Beam</button><button id="enemy">+ Guard</button><button id="seal">+ Seal</button></div>
+<div id="playbar" class="flex" hidden><button id="reset">Restart</button><button id="pause">Pause</button><button id="step">Step</button></div>
+<button class="primary" id="test">Playtest</button></div>
+<canvas id="arena" width="1280" height="720" aria-label="Level editor preview"></canvas>
+<div id="launchbar" class="flex" hidden>
+<select id="squad" aria-label="Available heads"></select><label>Angle ° <input id="angle" type="number" value="18" step=".5" min="-55" max="89"></label>
+<label>Power % <input id="power" type="number" value="95" min="1" max="100"></label><button id="launch" class="primary">Launch</button><button id="ability">Ability</button></div>
+<p id="tip"></p><div id="readout"></div><div id="notice" role="status"></div>
+<hr><h2>Event log</h2><div id="log"></div>
+</section>
+<aside>
+<div><h2 id="details">Selection</h2><div id="inspector"></div><div id="actions" class="flex" style="margin-top:10px"><button id="dup">Duplicate</button><button id="remove">Remove</button></div></div>
+<div><hr><h2>Encounter</h2><div id="level"></div></div>
+</aside>
+</div></main>
+<script src="../node_modules/planck/dist/planck.min.js"></script>
+<script src="../src/ratings.js"></script><script src="../src/levels.js"></script><script src="../src/cast.js"></script><script src="../src/sim.js"></script><script src="../src/heads.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('arena'), c=canvas.getContext('2d'), copy=structuredClone;
+const pool=[...levels,...trials,...extras], colors={paper:'#ffe298',wood:'#cb814b',reinforced:'#9b5a51',glass:'#92e9fd',ice:'#d2f7ff',iron:'#8b96aa',stone:'#667188',crystal:'#cb7efd',seal:'#ffbb46',barrel:'#eb6654',bamboo:'#8ea95c',mirror:'#80c5f2',ground:'#425569',flesh:'#ef7da9',clay:'#d17d54',portal:'#866ce0'};
+const mats=[...Object.keys(colors),'enemy'],ais=['fear','thread','wind','shield','regen','teleport','drum','mirror','frost','summon','magnet','bomb','counter','poison'];
+globalThis.art={};
+for(const key of ['hero','demon']){const im=art[key]=new Image();im.src='../assets/'+key+'.jpg';im.onload=()=>draw()}
+for(const [i,l] of pool.entries())$('stage').add(new Option(l.id+'   '+l.name,i));
+let draft, phase=0, selected=0, historyStack=[], sim=null, paused=false, drag=null, moves=[], log=[], timer=0,last=0;
+const current=()=>draft.phases[phase],selectedBody=()=>current().objects[selected];
+function note(msg=''){$('notice').textContent=msg}
+function openLevel(l){draft=copy(l);historyStack=[];phase=selected=0;sim=null;moves=[];log=[];note();refresh()}
+function saveUndo(){historyStack.push([copy(draft),phase,selected]);if(historyStack.length>60)historyStack.shift();moves=[];note()}
+function edit(op){if(sim)return;saveUndo();op();refresh()}
+$('load').onclick=()=>openLevel(pool[+$('stage').value]);
+$('undo').onclick=()=>{if(historyStack.length){[draft,phase,selected]=historyStack.pop();moves=[];refresh()}};
+$('phase').onchange=()=>{phase=+$('phase').value;selected=0;refresh()};
+$('addPhase').onclick=()=>edit(()=>{draft.phases.push(copy(current()));phase=draft.phases.length-1;draft.boss=true});
+function add(o){edit(()=>{selected=current().objects.push(o)-1;})}
+$('add').onclick=()=>add({x:610,y:270,w:136,h:20,mat:'wood'});
+$('enemy').onclick=()=>add({x:610,y:220,r:22,w:44,h:44,mat:'enemy',ai:'fear',target:true});
+$('seal').onclick=()=>add({x:610,y:220,r:24,w:48,h:48,mat:'seal',static:true,target:true});
+$('dup').onclick=()=>{const b=copy(selectedBody());b.x+=40;b.y-=40;if(b.rope)b.rope[0]+=40;add(b)};
+$('remove').onclick=()=>edit(()=>{current().objects.splice(selected,1);selected=Math.max(0,selected-1)});
+function field(parent,title,value,onSet,type='number',wide=false){
+ const label=document.createElement('label'),list=Array.isArray(type),input=document.createElement(list?'select':'input');label.textContent=title;
+ if(list){for(const v of type)input.add(new Option(v,v));input.value=value}
+ else{input.type=type;if(type==='checkbox')input.checked=value;else input.value=value;if(type==='number')input.step='any'}
+ if(wide)label.className='wide';label.append(input);$(parent).append(label);input.disabled=!!sim;
+ input.onchange=()=>{if(type==='number'&&!Number.isFinite(input.valueAsNumber)){refresh();return}
+ edit(()=>onSet(type==='checkbox'?input.checked:type==='number'?input.valueAsNumber:input.value))};
+}
+function fields(){
+ const o=selectedBody(),put=(...args)=>field('inspector',...args),meta=(...args)=>field('level',...args);
+ $('inspector').replaceChildren();$('level').replaceChildren();$('actions').hidden=!o||!!sim;
+ $('details').textContent=o?'Body '+(selected+1):'Selection';
+ if(o){
+ put('Material',o.mat,v=>{o.mat=v;if(v==='enemy'||v==='portal'){o.r=v==='enemy'?22:30;o.w=o.h=2*o.r;if(v==='enemy')o.ai='fear'}else{delete o.ai;delete o.boss}},mats,true);
+ if(o.mat==='enemy'){
+ put('Response',o.ai||'fear',v=>o.ai=v,ais);put('Boss',o.boss,v=>{o.boss=v;o.r=v?32:22;o.w=o.h=o.r*2},'checkbox');
+ }
+ for(const k of ['x','y'])put(k.toUpperCase(),o[k],v=>o[k]=v);
+ if(!o.r)for(const k of ['w','h'])put(k==='w'?'Width':'Height',o[k],v=>o[k]=Math.max(2,v));
+ put('Radius · 0 = box',o.r||0,v=>{o.r=Math.max(0,v);if(o.r)o.w=o.h=o.r*2});
+ put('Rotation °',+(180*(o.angle||0)/Math.PI).toFixed(2),v=>o.angle=v*Math.PI/180);
+ for(const [k,title] of [['target','Target'],['protect','Protect'],['static','Fixed'],['invincible','Unbreakable']])put(title,o[k],v=>o[k]=v,'checkbox');
+ put('Rope',!!o.rope,v=>{if(v){o.rope=[o.x,Math.max(40,o.y-140)];o.static=false;delete o.move;delete o.motor}else delete o.rope},'checkbox');
+ put('Spin rad/s',o.motor||0,v=>{o.motor=v;if(v)delete o.rope});
+ if(o.rope)for(let i=0;i<2;i++)put('Anchor '+(i?'Y':'X'),o.rope[i],v=>o.rope[i]=v);
+ put('Oscillate',!!o.move,v=>{if(v){o.move=[40,0,3];delete o.rope}else delete o.move},'checkbox');
+ if(o.move)for(let i=0;i<3;i++)put(['Travel X','Travel Y','Period s'][i],o.move[i],v=>o.move[i]=i===2?Math.max(.3,v):v);
+ }
+ meta('Level name',draft.name,v=>draft.name=v,'text',true);
+ meta('Objective',current().objective,v=>current().objective=v,'text',true);
+ meta('Squad IDs · 0–12',draft.squad.join(' '),v=>{const ids=v.trim().split(/[ ,]+/).map(Number);if(ids.every(n=>Number.isInteger(n)&&n>=0&&n<=12))draft.squad=ids;else note('Choose IDs from 0 through 12.')},'text',true);
+ meta('Fixed order',draft.fixed,v=>draft.fixed=v,'checkbox');
+ meta('Linked',current().linked,v=>current().linked=v,'checkbox');
+ for(let i=0;i<2;i++)meta('Launcher '+(i?'Y':'X'),draft.sling[i],v=>draft.sling[i]=v);
+}
+function refresh(){
+ $('phase').replaceChildren();draft.phases.forEach((_,i)=>$('phase').add(new Option('Phase '+(i+1),i)));$('phase').value=phase;
+ $('test').textContent=sim?'Edit level':'Playtest';$('phase').disabled=!!sim;
+ $('editbar').hidden=!!sim;$('playbar').hidden=$('launchbar').hidden=!sim;
+ $('undo').disabled=!historyStack.length;$('export').disabled=!moves.length;
+ $('tip').textContent=sim?'Pull from the launcher or use the controls. Click a point in flight to target an ability. Pause to step one tick.':'Drag a body, rope anchor or launcher. Arrow keys nudge the selection. A gold dot marks a target. Red marks a protected body.';
+ fields();draw()
+}
+function point(e){const r=canvas.getBoundingClientRect();return {x:Math.round((e.clientX-r.left)*1280/r.width),y:Math.round((e.clientY-r.top)*720/r.height)}}
+function contains(o,p){const a=o.angle||0,x=p.x-o.x,y=p.y-o.y;return o.r?Math.hypot(x,y)<=o.r:Math.abs(Math.cos(a)*x+Math.sin(a)*y)<=o.w/2+3&&Math.abs(Math.cos(a)*y-Math.sin(a)*x)<=o.h/2+3}
+canvas.onpointerdown=e=>{
+ const p=point(e),dist=([x,y])=>Math.hypot(x-p.x,y-p.y);
+ if(sim&&sim.status==='flight'){activate(p.x,p.y);return}
+ if(sim&&sim.status!=='ready')return;
+ canvas.setPointerCapture(e.pointerId);
+ if(dist(draft.sling)<=35)drag={kind:sim?'aim':'sling'};
+ else if(!sim){
+ const objects=current().objects;let idx=objects.findLastIndex(b=>b.rope&&dist(b.rope)<12);
+ if(idx>=0){selected=idx;drag={kind:'rope'}}
+ else{idx=objects.findLastIndex(b=>contains(b,p));if(idx<0)return;selected=idx;const o=objects[idx];drag={kind:'body',x:p.x-o.x,y:p.y-o.y}}
+ fields();draw()
+ }
+};
+canvas.onpointermove=e=>{
+ if(!drag)return;const p=point(e),o=selectedBody();
+ if(!sim&&!drag.changed)saveUndo();drag.changed=true;
+ if(drag.kind==='aim'){const dx=draft.sling[0]-p.x,dy=p.y-draft.sling[1];$('angle').value=Math.max(-55,Math.min(89,Math.atan2(dy,dx)*180/Math.PI)).toFixed(2);$('power').value=Math.min(100,Math.round(Math.hypot(dx,dy)*100/135))}
+ else if(drag.kind==='rope')o.rope=[p.x,p.y];
+ else if(drag.kind==='sling')draft.sling=[p.x,p.y];
+ else{o.x=p.x-drag.x;o.y=p.y-drag.y}draw()
+};
+canvas.onpointerup=()=>{if(drag?.kind==='aim'&&drag.changed&&+$('power').value>=8)fire();drag=null;refresh()};
+canvas.onpointercancel=()=>{drag=null;refresh()};
+document.onkeydown=e=>{
+ if(sim||!selectedBody()||e.target.matches('input,select'))return;
+ const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(d){e.preventDefault();edit(()=>{selectedBody().x+=d[0]*(e.shiftKey?10:1);selectedBody().y+=d[1]*(e.shiftKey?10:1)})}
+};
+function circle(x,y,r,col,stroke){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(col){c.fillStyle=col;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}
+}
+function line(x,y,x2,y2,col,w=1){
+ c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=w;c.stroke()
+}
+function draw(){
+ if(!draft)return;
+ c.fillStyle='#141d27';c.fillRect(0,0,1280,720);
+ for(let i=0;i<1280;i+=40)line(i,0,i,600,'#1e303e');
+ for(let i=0;i<600;i+=40)line(0,i,1280,i,'#1e303e');
+ c.fillStyle='#2b4050';c.fillRect(0,600,1280,120);line(0,600,1280,600,'#84b2be',3);
+ c.font='16px monospace';c.fillStyle='#abc3d6';for(let i=0;i<1280;i+=160)c.fillText(i,i+5,623);
+ const [x,y]=draft.sling;
+ line(x,600,x,y,'#826442',20);circle(x,y,27,'#ffcf80','#f6d4a3');
+ if(!sim||sim.status==='ready'){
+ const idx=sim?+$('squad').value:draft.squad[0];drawHead(c,'hero',idx,x,y,23);
+ if(sim)for(const p of sim.preview(idx,+$('angle').value,+$('power').value/100))circle(p.x,p.y,4,'#fff2ba');
+ }
+ const all=sim?sim.items:current().objects;
+ for(const o of all){
+ if(o.rope){line(...o.rope,o.x,o.y,'#d4c491',3);circle(...o.rope,7,'#ffce80')}
+ if(o.link)line(o.x,o.y,o.link.x,o.link.y,'#f8a6df',3);
+ if(o.move)line(o.x-o.move[0],o.y-o.move[1],o.x+o.move[0],o.y+o.move[1],'#81e0df',2);
+ }
+ all.forEach((o,i)=>{
+ const active=!sim&&selected===i;
+ c.save();c.translate(o.x,o.y);c.rotate(o.angle||0);
+ c.fillStyle=colors[o.mat]||'#f2cb9c';c.strokeStyle=active?'#fff9d2':o.protect?'#ff6c6e':'#111a23';c.lineWidth=active?4:2;
+ if(o.r)circle(0,0,o.r,c.fillStyle,c.strokeStyle);
+ else{c.fillRect(-o.w/2,-o.h/2,o.w,o.h);c.strokeRect(-o.w/2,-o.h/2,o.w,o.h)}
+ if(o.mat==='hero'||o.mat==='enemy')drawHead(c,o.mat==='hero'?'hero':'boss',o.index??draft.chapter-1,0,0,o.r);
+ c.restore();
+ if(o.target||o.protect)circle(o.x,o.y-(o.r||o.h/2)-10,6,o.protect?'#ff6560':'#ffdc58','#111a23');
+ if(sim&&o.mat==='enemy'){c.fillStyle='#ffdaa3';c.fillText(o.state,o.x-32,o.y-50)}
+ if(sim&&o.hp<o.maxHp){const yy=o.y+o.h/2+5;line(o.x-20,yy,o.x+20,yy,'#64192c',5);line(o.x-20,yy,o.x-20+40*Math.max(0,o.hp/o.maxHp),yy,'#8adcb8',5)}
+ 
+ });
+ if(!sim&&selectedBody()){
+ const b=selectedBody(),txt='#'+(selected+1)+' '+b.mat,bx=Math.min(1120,b.x+12),by=Math.max(30,b.y-b.h/2-16);
+ c.fillStyle='#111a23';c.fillRect(bx-5,by-19,c.measureText(txt).width+10,25);
+ c.fillStyle='#ffdc93';c.fillText(txt,bx,by);
+ }
+ c.fillStyle='#f7e6bf';c.font='25px body';c.fillText(current().objective,26,672,1190);
+ const o=sim?sim.hero||sim.items.find(o=>o.target):selectedBody();
+ $('readout').textContent=o?[o.mat, 'x '+o.x.toFixed(1),'y '+o.y.toFixed(1),'v '+Math.hypot(o.vx||0,o.vy||0).toFixed(0)+' px/s','HP '+(o.hp??Sim.materials[o.mat][3]).toFixed(1),o.ai||''].join('   '):'';
+ $('status').textContent=sim?[sim.status,sim.time+' ticks',sim.score+' pts'].join(' · '):all.length+' bodies · local copy';
+ $('log').textContent=log.join('   /   ')||'Playtest to inspect contacts and enemy states.';
+ if(sim){$('ability').disabled=!sim.hero?.uses||sim.status!=='flight';$('launch').disabled=sim.status!=='ready';$('step').disabled=!paused;$('pause').textContent=paused?'Resume':'Pause'}
+}
+function updateSquad(){
+ $('squad').replaceChildren();
+ for(const id of new Set(sim.squad)){$('squad').add(new Option(heroes[id][0],id));if(draft.fixed)break}
+}
+function valid(l){
+ if(!l||!Array.isArray(l.phases)||!l.phases.length||!l.squad?.length||!l.squad.every(i=>Number.isInteger(i)&&i>=0&&i<13))throw Error('Check the phases and hero IDs.');
+ if(!Array.isArray(l.sling)||l.sling.length!==2||!l.sling.every(Number.isFinite))throw Error('Choose a launcher position.');
+ for(const p of l.phases){
+ if(!p.objects.some(o=>o.target||o.mat==='enemy'))throw Error('Each phase needs a target.');
+ if(p.objects.filter(o=>o.mat==='portal').length%2)throw Error('Place portals in pairs.');
+ for(const o of p.objects){
+ if(!mats.includes(o.mat)||!Number.isFinite(o.x+o.y)||!(o.r>0||o.w>0&&o.h>0))throw Error('Invalid body size, position or material.');
+ if(o.target&&(o.invincible||o.protect||['ground','portal'].includes(o.mat)))throw Error('A target must be breakable and unprotected.');
+ if(o.rope&&(o.static||o.move||o.motor||o.mat==='ground'||o.mat==='portal'))throw Error('Only moving rigid bodies can hang from ropes. Clear fixed and motion settings.');
+ }
+ }
+}
+$('stability').onclick=()=>{
+ try{
+ valid(draft);
+ const trial=new Sim(draft);trial.phase=phase+1;trial.load();
+ const before=trial.items.filter(o=>o.target).length;
+ trial.launch(trial.squad[0],89,.2);
+ while(trial.status==='flight')trial.step();
+ const broken=trial.events.filter(e=>e.type==='break');
+ const marks=trial.items.filter(o=>o.target).length;
+ note('Isolated phase '+(phase+1)+' · vertical test shot at 20% · '+trial.time+' ticks · '+broken.length+' broken · '+before+' targets before, '+marks+' after.');
+ log=broken.map(e=>e.mat+' at '+Math.round(e.x)+', '+Math.round(e.y));draw();
+ }catch(e){note(e.message)}
+};
+function restart(){
+ try{valid(draft);sim=new Sim(draft)}catch(e){note(e.message);return}
+ paused=false;timer=0;phase=0;selected=0;moves=[];log=[];note();updateSquad();refresh()
+}
+$('test').onclick=()=>{if(sim){sim=null;refresh()}else restart()};$('reset').onclick=restart;
+$('pause').onclick=()=>{paused=!paused;draw()};
+$('step').onclick=()=>{if(paused){tick();draw()}};
+for(const key of ['squad','angle','power'])$(key).oninput=draw;
+function fire(){
+ const m={hero:+$('squad').value,angle:Math.max(-55,Math.min(89,+$('angle').value)),power:Math.min(1,+$('power').value/100),taps:[]};
+ if(sim.launch(m.hero,m.angle,m.power)){moves.push(m);$('export').disabled=false;draw()}
+}
+function activate(x,y){if(sim.activate(x,y))moves.at(-1).taps.push(x===undefined?[sim.tick]:[sim.tick,x,y]);draw()}
+$('launch').onclick=fire;$('ability').onclick=()=>activate();
+function tick(){
+ if(sim.status!=='flight')return;
+ sim.step();
+ for(const e of sim.events.splice(0)){
+ log.unshift(sim.time+' '+e.type+' '+(e.mat||'')+(e.power?' '+Math.round(e.power*100)+'%':''));if(log.length>6)log.pop();
+ }
+ if(sim.status!=='flight'){phase=sim.phase-1;updateSquad();refresh();note(sim.reason)}
+}
+function frame(now){
+ if(sim&&!paused&&sim.status==='flight'){
+ timer+=Math.min(now-last,100)*.06;
+ while(timer>=1){tick();timer--}
+ draw()
+ }
+ last=now;requestAnimationFrame(frame)
+}
+function download(name,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('save').onclick=()=>{try{valid(draft);download('arena-'+draft.id,draft)}catch(e){note(e.message)}};
+$('export').onclick=()=>download('attempt-'+draft.id,{seed:draft.seed,level:draft,moves,result:sim?.status||'unverified',score:sim?.score});
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text()),l=data.level||data;valid(l);openLevel(l)}catch(err){note(err.message)}
+ e.target.value='';
+};
+openLevel(pool[0]);requestAnimationFrame(frame);
+</script>
+</html>

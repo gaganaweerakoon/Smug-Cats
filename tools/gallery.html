@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Smug Cats · Portrait studio</title>
+<style>
+@font-face{font-family:brush;src:url(@brush@)}@font-face{font-family:sans;src:url(@sans@)}@font-face{font-family:serifA;src:url(@serif@)}
+*{box-sizing:border-box}
+body{margin:0;background:#0b121e;color:#ffedcd;text-align:center;font:17px sans,system-ui}
+nav{position:sticky;top:0;z-index:2;background:#0b121ef5;padding:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+button{background:#1e2e40;border:1px solid #71634c;border-radius:5px;color:#ffedcd;cursor:pointer;font:inherit;padding:9px 17px}
+button:hover,button.on{background:#f3c37c;color:#14141f}
+canvas{display:block;margin:auto;max-width:100%;height:auto;cursor:zoom-in}
+#sheet{width:min(1160px,100vw)}
+dialog{padding:15px;background:radial-gradient(ellipse at 50% 42%,#354658,#101c2a 70%);color:#ffefda;border:1px solid #ca9a5f;width:min(650px,98vw);max-height:98vh}
+dialog::backdrop{background:#040910da}
+#detail{height:min(48vh,90vw);cursor:default}
+h1{font:42px/1 serifA;margin:5px}p{margin:8px 0 18px;color:#edc284}@media(max-width:560px),(max-height:500px){button{font-size:14px;padding:9px 12px}h1{font-size:28px}dialog{padding:8px}p{font-size:15px;margin:2px 0 8px}}footer{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+small{display:block;margin:8px 0;color:#c4d6df}#targets{position:absolute;left:-10000px}#targets:focus-within{position:static}
+</style>
+<nav><button class=on id=hero>Heroes · 13</button><button id=boss>Demons · 16</button><button id=motion>Pause motion</button></nav>
+<small>Choose a portrait to enlarge it. Use the arrow keys to browse.</small>
+<canvas id=sheet></canvas><div id=targets></div>
+<dialog id=modal><h1></h1><canvas id=detail width=840 height=840></canvas><p></p><div style="display:flex;align-items:center;justify-content:center;gap:15px"><small>In the arena</small><canvas id="tiny" width="220" height="190" style="width:110px;height:95px;margin:0"></canvas><button id="freeze">Pause</button></div><footer><button id=prev>‹ Prev</button><button id=base>See base</button><button id=next>Next ›</button><button id=closeBtn>Close</button></footer></dialog>
+<script>
+globalThis.art={hero:new Image(),demon:new Image()};art.hero.src='@hero@';art.demon.src='@demon@';
+</script>
+<script>@cast@</script>
+<script>@heads@</script><script>@demons@</script>
+<script>
+const $=id=>document.getElementById(id),board=$('sheet'),g=board.getContext('2d'),modal=$('modal'),dc=$('detail').getContext('2d');
+let kind='hero',stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,selected=0,raw=false,layout=[],back=document.createElement('canvas');
+const order=[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15],pad=i=>('0'+i).slice(-2);
+function sheet(k){
+kind=k;layout=[];let h=k==='hero',rows=h?[5,4,4]:[4,4,4,4],W=1800,H=h?1390:1780;
+board.width=back.width=W;board.height=back.height=H;let c=back.getContext('2d');
+$('hero').className=h?'on':'';$('boss').className=h?'':'on';
+let bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,h?'#183649':'#392030');bg.addColorStop(1,h?'#0a1728':'#141427');c.fillStyle=bg;c.fillRect(0,0,W,H);
+let state=193;function rand(){state=state*16807%2147483647;return state/2147483647}
+for(let y=0;y<H+100;y+=55)for(let x=-100;x<W+100;x+=200){c.strokeStyle='#ffc7890b';c.lineWidth=2;for(let r=15;r<=100;r+=14){c.beginPath();c.arc(x+(y%110?100:0),y,r,Math.PI,2*Math.PI);c.stroke()}}
+for(let i=0;i<16000;i++){c.fillStyle='#ffdc9821';c.fillRect(rand()*W,rand()*H,rand()*3,rand()*2)}
+const gold='#efc485',ivory='#ffefd3';
+function type(str,x,y,font,col=ivory,align='center'){c.font=font;c.textAlign=align;c.fillStyle=col;c.fillText(str,x,y)}
+c.lineWidth=2;c.strokeStyle='#deb77482';c.strokeRect(23,23,W-46,H-46);
+type('Smug Cats',72,115,'82px brush',ivory,'left');
+type('THE   THIRTEEN   MOONS',76,161,'26px sans',gold,'left');
+type(h?'The launch crew':'The moon court',W-72,116,'77px serifA',ivory,'right');
+type(h?'13   PLAYABLE   HEADS':'14   BOSS   HEADS     /     2   CHALLENGERS',W-76,161,'24px sans',gold,'right');
+c.fillStyle='#deb77485';c.fillRect(70,191,W-140,2);
+let n=0;
+for(let [row,count] of rows.entries()){
+for(let j=0;j<count;j++){
+let i=h?n:order[n],x=900+(j-(count-1)/2)*(count===5?344:419),y=370+row*390,r=count===5?104:108;
+let name=h?heroes[i][0]:foes[i],line=h?heroes[i][1]:i>=14?'Special encounter':i===12?'Final boss':i===13?'Upper Moon 6':(i<6?'Lower Moon ':'Upper Moon ')+(6-i%6);
+layout.push({x,y,r,i,name,line});n++;
+let halo=c.createRadialGradient(x,y,20,x,y,178);halo.addColorStop(0,h?'#69b4b947':'#db724947');halo.addColorStop(1,'#ffffff00');c.fillStyle=halo;c.fillRect(x-180,y-180,360,360);
+type(name,x,y+160,'bold 46px serifA');type(line.toUpperCase(),x,y+198,'23px sans',h?heroes[i][2]:gold);
+}}
+$('targets').replaceChildren(...layout.map((p,n)=>{let b=document.createElement('button');b.textContent=p.name;b.onclick=()=>inspect(n);return b}));paint()
+}
+function paint(){
+if(!modal.open){g.drawImage(back,0,0);
+for(let {x,y,r,i} of layout)drawHead(g,kind,i,x,y-9,i===3&&kind==="hero"?90:r,t,0);
+}else{
+dc.clearRect(0,0,840,840);let p=layout[selected];
+let tiny=$('tiny').getContext('2d');tiny.clearRect(0,0,220,190);drawHead(tiny,kind,p.i,110,95,kind==='hero'?44:64,t,0);if(raw){let k=kind==='hero'?'hero':'demon',img=art[k];dc.save();dc.translate(110,110);dc.scale(620/img.width,620/img.height);cutFaceMaster(dc,k);dc.restore()}
+else drawHead(dc,kind,p.i,420,420,236,t,0);
+}}
+function inspect(n){
+selected=(n+layout.length)%layout.length;let p=layout[selected];raw=false;$('base').hidden=kind==='hero'&&p.i===3;$('base').textContent='See base';
+modal.querySelector('h1').textContent=p.name;modal.querySelector('p').textContent=p.line;
+if(!modal.open)modal.showModal();paint()
+}
+board.onclick=e=>{let b=board.getBoundingClientRect(),x=(e.clientX-b.left)*board.width/b.width,y=(e.clientY-b.top)*board.height/b.height;let n=layout.findIndex(p=>Math.abs(x-p.x)<p.r*1.6&&y-p.y<196&&y-p.y>-163);if(n>=0)inspect(n)};
+$('hero').onclick=()=>sheet('hero');$('boss').onclick=()=>sheet('boss');$('base').onclick=()=>{raw=!raw;$('base').textContent=raw?'See design':'See base';paint()};
+$('prev').onclick=()=>inspect(selected-1);$('next').onclick=()=>inspect(selected+1);$('closeBtn').onclick=()=>modal.close();
+document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')inspect(selected+(e.key==='ArrowRight'?1:-1))};
+modal.onclose=paint;function label(){$('freeze').textContent=stopped?'Play':'Pause';$('motion').textContent=stopped?'Play motion':'Pause motion'}label();$('freeze').onclick=$('motion').onclick=()=>{stopped=!stopped;label()};
+Promise.all([demonsReady,art.hero.decode(),art.demon.decode(),...['brush','sans','serifA'].map(f=>document.fonts.load('40px '+f))]).then(()=>{
+sheet('hero');window.loaded=true;setInterval(()=>{if(!stopped&&!document.hidden){t+=.05;paint()}},50)
+});
+</script></html>
