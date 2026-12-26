@@ -106,7 +106,7 @@ function pause(){
  G.aiming=G.drag=false;pointers.clear()
  screen('pause',wrap(cap('Paused · '+G.level.id)+'<h1>'+G.level.name+'</h1><p>'+G.level.hint+'</p><p class="gold">'+heroes[G.selected][3]+'</p><small>Pull back and release. Return to cancel. Tap a target in flight. Press R to retry.</small>'+
  (G.sim.status==='ready'&&!G.replay?row(button('Precision aim','plan'),button('Squad & timing','prepare')):'')+
- row(button('Home','home'),button('Exit','leave'),button('Restart','retry'),button('Resume','resume','prime')),'large'))
+ row(button(sound.label(),'sound','textBtn'),button('Home','home'),button('Exit','leave'),button('Restart','retry'),button('Resume','resume','prime')),'large'))
 }
 function leave(){
  if(G.mode==='classic')return classic(G.level.chapter)
@@ -161,6 +161,8 @@ function watch(id){
 ui.onclick=e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
  if(G.drag){G.drag=G.aiming=false;pointers.clear();return}
+ if(b.dataset.act==='sound'){sound.toggle();save();return}
+ if(b.dataset.act==='testSound'){sound.test();return}
  sound.init();sound.effect({type:'menu'})
  const [key,arg]=b.dataset.act.split(':'),i=Number(arg)
  const actions={
@@ -184,7 +186,7 @@ ui.onclick=e=>{
 ui.onchange=e=>{
  const el=e.target,k=el.dataset.opt
  if(k){
-  pref[k]=el.type==='checkbox'?el.checked:+el.value;save();sound.tune(0,pref)
+  pref[k]=el.type==='checkbox'?el.checked:+el.value;save();sound.init();sound.tune(0,pref)
   document.body.classList.toggle('noMotion',!pref.motion)
  }
  if(el.id==='pHero'){$('picon').innerHTML=heroIcon(+el.value,144);$('phint').textContent=heroes[+el.value][3];paintHeads()}

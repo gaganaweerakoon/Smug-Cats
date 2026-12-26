@@ -37,7 +37,7 @@ function home(){
  screen('home','<div class="home"><h1 class="logo">Smug Cats</h1><div class="subtitle">THE THIRTEEN MOONS</div>'+
  (done?button('Return to the road','map','prime'):stageButton(n,frontier()?'Continue':'First flight'))+
  '<div class="loc">'+(done?'Dawn restored · '+total()+' / 234 moons':hunts[n].id+' · '+hunts[n].name)+'</div></div>'+
- '<div class="corner">'+button('Slot '+profile.slot+'   /   '+total()+' moons','saves','textBtn')+'</div><div class="nav">'+
+ '<div class="corner">'+button(sound.label(),'sound','textBtn')+button('Slot '+profile.slot+'   /   '+total()+' moons','saves','textBtn')+'</div><div class="nav">'+
  button('Moon road','map')+button('Heroes','heroes')+button('Challenges','modes')+button('Practice','practice')+button('Honors','badges')+button('Options','options')+'</div>')
  if(profile.warning)toast(profile.warning,6000)
 }

@@ -1,42 +1,99 @@
-// Local recordings for the score. Effects use short envelopes and a shared noise buffer.
+// One gesture-unlocked Web Audio graph for the score, effects and ambience.
 const sound=(()=>{
-let retiring,fadeTimer,fadeStart=0
-let ac,noise,bus,air,song,track=-1,want=0,prefs={},gated=0,visible=true
+let ac,noise,bus,air,music,song,scoreMeter,fxMeter,loading=-1,want=0,prefs={},gated=0,visible=!document.hidden,problem=false
+function channel(){
+ const gain=ac.createGain(),meter=ac.createAnalyser()
+ meter.fftSize=2048;gain.gain.value=0;gain.connect(meter);meter.connect(ac.destination)
+ return [gain,meter]
+}
+function label(){
+ return prefs.mute||!prefs.music&&!prefs.sfx&&!prefs.ambience||ac?.state!=='running'?'Enable sound':'Mute sound'
+}
+function refresh(){
+ for(const el of document.querySelectorAll('[data-act="sound"]'))el.textContent=label()
+}
+function resume(){
+ if(!ac||!visible||prefs.mute)return
+ if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().then(refresh,refresh)
+}
 function init(){
- if(!ac)try{
-  ac=new AudioContext();bus=ac.createGain();bus.connect(ac.destination)
-  noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);let a=noise.getChannelData(0)
+ if(!ac||ac.state==='closed')try{
+  const Context=window.AudioContext||window.webkitAudioContext
+  ac=new Context();ac.onstatechange=refresh
+  ;[bus,fxMeter]=channel()
+  ;[music,scoreMeter]=channel()
+  noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate)
+  let a=noise.getChannelData(0)
   for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
-  air=ac.createGain();air.connect(ac.destination)
+  air=ac.createGain();air.gain.value=0;air.connect(ac.destination)
   let w=ac.createBufferSource(),f=ac.createBiquadFilter()
   w.buffer=noise;w.loop=true;f.type='lowpass';f.frequency.value=399;w.connect(f);f.connect(air);w.start()
+  song=null;loading=-1;gated=0
   tune(want,prefs)
- }catch{return}
- if(ac.state==='suspended')ac.resume().catch(()=>{})
- if(song?.paused&&visible&&!prefs.mute&&prefs.music)song.play().catch(()=>{})
+ }catch(err){ac=null;console.warn('Audio initialization failed',err);refresh();return}
+ resume()
+ if(problem&&loading===-1)tune(want,prefs)
+}
+async function startScore(n){
+ if(song?.track===n||loading===n)return
+ const context=ac
+ loading=n
+ try{
+  const bytes=Uint8Array.from(atob(pack.tracks[n].split(',')[1]),c=>c.charCodeAt(0))
+  const buffer=await context.decodeAudioData(bytes.buffer)
+  if(context!==ac||want!==n||song?.track===n)return
+  const source=ac.createBufferSource(),volume=ac.createGain(),now=ac.currentTime
+  source.buffer=buffer;source.loop=true;source.connect(volume);volume.connect(music)
+  volume.gain.setValueAtTime(0,now);volume.gain.linearRampToValueAtTime(1,now+.35)
+  source.start(now)
+  if(song){
+   const gain=song.volume.gain
+   gain.cancelScheduledValues(now);gain.setValueAtTime(gain.value,now)
+   gain.linearRampToValueAtTime(0,now+.28);song.source.stop(now+.3)
+  }
+  song={source,volume,track:n};problem=false
+ }catch(err){
+  if(want===n){problem=true;console.warn('Could not decode the score',err)}
+ }finally{if(loading===n)loading=-1}
 }
 function tune(n,opt){
- prefs=opt;want=n;if(!ac)return
+ prefs=opt;want=n;refresh()
+ if(!ac)return
  const m=opt.mute||!visible?0:1
- if(n!==track&&pack.tracks[n]){
-  clearInterval(fadeTimer);retiring?.pause();retiring=song;track=n
-  song=new Audio(pack.tracks[n]);song.loop=true;song.volume=0
-  fadeStart=performance.now()
+ bus.gain.value=m*opt.sfx*.8;air.gain.value=m*opt.ambience*.19
+ music.gain.value=m*opt.music
+ if(m&&opt.music)startScore(n)
+}
+function toggle(){
+ const enable=label()==='Enable sound'
+ prefs.mute=!enable
+ if(enable&&!prefs.music&&!prefs.sfx&&!prefs.ambience)Object.assign(prefs,{music:.35,sfx:.7,ambience:.4})
+ tune(want,prefs)
+ if(enable){init();effect({type:'pick',index:0})}
+ refresh()
+}
+function test(){
+ if(prefs.mute)return toast('Uncheck Mute to test sound.')
+ init()
+ if(!ac)return toast('Web Audio unavailable. Open in your browser.')
+ const meterData=new Float32Array(2048)
+ function signal(meter){
+  meter.getFloatTimeDomainData(meterData)
+  return meterData.some(v=>Math.abs(v)>.00001)
  }
- const mix=()=>{
-  const f=Math.min(1,(performance.now()-fadeStart)/580)
-  if(retiring)retiring.volume=Math.min(retiring.volume,(1-f)*prefs.music)
-  if(song)song.volume=f*prefs.music
-  if(f>=1){retiring?.pause();retiring=null;clearInterval(fadeTimer)}
+ const started=performance.now()
+ let musicOK=false,fxOK=false,played=false
+ function sample(){
+  if(document.hidden||G.scene!=='options')return
+  if(ac.state==='running'&&!played){effect({type:'unlock'});played=true}
+  musicOK=musicOK||signal(scoreMeter)
+  fxOK=fxOK||signal(fxMeter)
+  if(performance.now()-started<2200&&(!musicOK||!fxOK))return setTimeout(sample,25)
+  if(ac.state!=='running')return toast('Audio paused. Tap Test sound again.')
+  const status=(value,ok)=>!value?'off':ok?'playing':'no signal'
+  toast('Music '+status(prefs.music,musicOK)+'  ·  Effects '+status(prefs.sfx,fxOK),4200)
  }
- clearInterval(fadeTimer)
- if(!m||!opt.music){song?.pause();retiring?.pause();retiring=null}
- else if(song){
-  mix()
-  if(song.paused)song.play().catch(()=>{})
-  if(performance.now()-fadeStart<580)fadeTimer=setInterval(mix,32)
- }
- bus.gain.value=m*opt.sfx*.6;air.gain.value=m*opt.ambience*.19
+ sample()
 }
 function tone(a,b,len,v=.25,kind='sine',delay=0){
  if(!ac||!visible||prefs.mute)return
@@ -99,6 +156,12 @@ function effect(e){
  case 'unlock':for(let i=0;i<4;i++)tone([330,440,554,880][i],[330,440,554,880][i],.33,.2,'triangle',.08*i);meow(590);break
  case 'lost':meow(245);break
  }}
-document.addEventListener('visibilitychange',()=>{visible=!document.hidden;tune(want,prefs)})
-return {init,tune,effect}
+document.addEventListener('visibilitychange',()=>{
+ visible=!document.hidden;tune(want,prefs)
+ if(visible)resume()
+})
+window.addEventListener('pageshow',resume)
+window.addEventListener('focus',resume)
+document.addEventListener('pointerup',()=>{if(ac&&ac.state!=='running')resume()},{capture:true,passive:true})
+return {init,tune,effect,label,toggle,test}
 })()

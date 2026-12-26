@@ -85,7 +85,7 @@ function honors(){
  row(button('Challenges','modes'),button('Credits','credits'),gated(frontier()===78,'Ending','ending')),'large'))
 }
 function options(){
- screen('options',wrap(heading('Options',button('Home','home'),button('Saves','saves'))+'<div class="form">'+Object.entries({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Slower ability timing'}).map(([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(typeof pref[k]==='boolean'?'type="checkbox" '+(pref[k]?'checked':''):'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"')+'></label>').join('')+'</div>'+
+ screen('options',wrap(heading('Options',button('Home','home'),row(button('Test sound','testSound'),button('Saves','saves')))+'<div class="form">'+Object.entries({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Slower ability timing'}).map(([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(typeof pref[k]==='boolean'?'type="checkbox" '+(pref[k]?'checked':''):'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"')+'></label>').join('')+'</div>'+
  row(button('Aim · '+['Off','Short','Long'][pref.aim],'aim'),button('How to play','guide'),button('Portraits','studio')),'large'))
 }
 function guide(){
