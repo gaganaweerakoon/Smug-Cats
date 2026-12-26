@@ -1,0 +1,6028 @@
+{
+ "01-01": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 21.3,
+    "power": 1,
+    "taps": [
+     [
+      38,
+      978,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 48,
+  "score": 3600
+ },
+ "01-02": {
+  "seed": 878,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 27.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 47,
+  "score": 3600
+ },
+ "01-03": {
+  "seed": 1195,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 20.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 43,
+  "score": 3100
+ },
+ "01-04": {
+  "seed": 1512,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 6.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 0,
+    "angle": 23.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 182,
+  "score": 4400
+ },
+ "01-05": {
+  "seed": 1829,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 19,
+    "power": 1,
+    "taps": [
+     [
+      32,
+      822,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 33,
+  "score": 4200
+ },
+ "01-06": {
+  "seed": 2146,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 18.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 38,
+  "score": 3600
+ },
+ "01-07": {
+  "seed": 2463,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 14.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 48,
+  "score": 3700
+ },
+ "01-08": {
+  "seed": 2780,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 14.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 4,
+  "ticks": 59,
+  "score": 7800
+ },
+ "01-09": {
+  "seed": 3097,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 2.9,
+    "power": 0.75,
+    "taps": [
+     [
+      33,
+      741,
+      511
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 20.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 185,
+  "score": 3600
+ },
+ "01-10": {
+  "seed": 3414,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 10.2,
+    "power": 1,
+    "taps": [
+     [
+      31,
+      822,
+      487
+     ]
+    ]
+   },
+   {
+    "hero": 0,
+    "angle": 31.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 173,
+  "score": 4300
+ },
+ "01-11": {
+  "seed": 3731,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 18.8,
+    "power": 1,
+    "taps": [
+     [
+      22,
+      822,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 29,
+  "score": 5200
+ },
+ "01-12": {
+  "seed": 4048,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 12.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 20,
+    "power": 1,
+    "taps": [
+     [
+      57,
+      1204,
+      487
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 170,
+  "score": 4100
+ },
+ "01-13": {
+  "seed": 4365,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 8.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 22.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 223,
+  "score": 4500
+ },
+ "01-14": {
+  "seed": 4682,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 24.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 80,
+  "score": 4600
+ },
+ "01-15": {
+  "seed": 4999,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 25.6,
+    "power": 0.88,
+    "taps": [
+     [
+      28,
+      835,
+      376
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 20.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 226,
+  "score": 6400
+ },
+ "01-16": {
+  "seed": 5316,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 22.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 19.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 27.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 4,
+  "ticks": 202,
+  "score": 10700
+ },
+ "02-01": {
+  "seed": 734,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 13.4,
+    "power": 1,
+    "taps": [
+     [
+      16,
+      666,
+      428
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 41,
+  "score": 4200
+ },
+ "02-02": {
+  "seed": 1051,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 37.1,
+    "power": 0.79,
+    "taps": [
+     [
+      67,
+      978,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 68,
+  "score": 3600
+ },
+ "02-03": {
+  "seed": 1368,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 9.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 17.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 268,
+  "score": 4400
+ },
+ "02-04": {
+  "seed": 1685,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 18.8,
+    "power": 1,
+    "taps": [
+     [
+      32,
+      822,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 114,
+  "score": 6300
+ },
+ "02-05": {
+  "seed": 2002,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 24.9,
+    "power": 0.81,
+    "taps": [
+     [
+      56,
+      978,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 37.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 198,
+  "score": 3400
+ },
+ "02-06": {
+  "seed": 2319,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 17.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 101,
+  "score": 5400
+ },
+ "02-07": {
+  "seed": 2636,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 17.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 31.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 303,
+  "score": 4500
+ },
+ "02-08": {
+  "seed": 2953,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 24.5,
+    "power": 1,
+    "taps": [
+     [
+      42,
+      1134,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 153,
+  "score": 4000
+ },
+ "02-09": {
+  "seed": 3270,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 24.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 104,
+  "score": 5000
+ },
+ "02-10": {
+  "seed": 3587,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 28.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 89,
+  "score": 4300
+ },
+ "02-11": {
+  "seed": 3904,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 18.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 22.4,
+    "power": 0.87,
+    "taps": [
+     [
+      57,
+      1056,
+      392
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 282,
+  "score": 3500
+ },
+ "02-12": {
+  "seed": 4221,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 8.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 35.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 274,
+  "score": 4500
+ },
+ "02-13": {
+  "seed": 4538,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 17.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 31.2,
+    "power": 1,
+    "taps": [
+     [
+      48,
+      1134,
+      303
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 346,
+  "score": 6500
+ },
+ "02-14": {
+  "seed": 4855,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 11.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 30.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 200,
+  "score": 4300
+ },
+ "02-15": {
+  "seed": 5172,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 29.6,
+    "power": 1,
+    "taps": [
+     [
+      19,
+      588,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 10.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 167,
+  "score": 5400
+ },
+ "02-16": {
+  "seed": 5489,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 28.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 21.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 28.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 13.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 0,
+    "angle": 28.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 22.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 753,
+  "score": 9500
+ },
+ "03-01": {
+  "seed": 907,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 20,
+    "power": 1,
+    "taps": [
+     [
+      21,
+      900,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 124,
+  "score": 5300
+ },
+ "03-02": {
+  "seed": 1224,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 7,
+    "power": 1,
+    "taps": [
+     [
+      40,
+      978,
+      578
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 31.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 295,
+  "score": 4700
+ },
+ "03-03": {
+  "seed": 1541,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 12.1,
+    "power": 1,
+    "taps": [
+     [
+      26,
+      900,
+      487
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 36,
+  "score": 3600
+ },
+ "03-04": {
+  "seed": 1858,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": -21,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 3.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 146,
+  "score": 4100
+ },
+ "03-05": {
+  "seed": 2175,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 10.9,
+    "power": 1,
+    "taps": [
+     [
+      21,
+      822,
+      479
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 30,
+  "score": 3200
+ },
+ "03-06": {
+  "seed": 2492,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": -2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 17.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 26.7,
+    "power": 1,
+    "taps": [
+     [
+      35,
+      978,
+      329
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 413,
+  "score": 4900
+ },
+ "03-07": {
+  "seed": 2809,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 28.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 179,
+  "score": 5900
+ },
+ "03-08": {
+  "seed": 3126,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 9.5,
+    "power": 0.77,
+    "taps": [
+     [
+      42,
+      822,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 22.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 279,
+  "score": 4200
+ },
+ "03-09": {
+  "seed": 3443,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 11.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 31.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 334,
+  "score": 7100
+ },
+ "03-10": {
+  "seed": 3760,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 74,
+    "power": 0.98,
+    "taps": [
+     [
+      145,
+      946,
+      487
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 36.4,
+    "power": 0.93,
+    "taps": [
+     [
+      68,
+      1134,
+      305
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 293,
+  "score": 4300
+ },
+ "03-11": {
+  "seed": 4077,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 28.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 21.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 283,
+  "score": 3300
+ },
+ "03-12": {
+  "seed": 4394,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 6.7,
+    "power": 1,
+    "taps": [
+     [
+      25,
+      744,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 30.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 199,
+  "score": 5100
+ },
+ "03-13": {
+  "seed": 4711,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 17.3,
+    "power": 1,
+    "taps": [
+     [
+      22,
+      666,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 26.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 285,
+  "score": 6300
+ },
+ "03-14": {
+  "seed": 5028,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 24.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 27.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 309,
+  "score": 4900
+ },
+ "03-15": {
+  "seed": 5345,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 6.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 38,
+    "power": 1,
+    "taps": [
+     [
+      49,
+      1133,
+      211
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 25.1,
+    "power": 0.96,
+    "taps": [
+     [
+      46,
+      978,
+      370
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 505,
+  "score": 5300
+ },
+ "03-16": {
+  "seed": 5662,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 28.4,
+    "power": 1,
+    "taps": [
+     [
+      30,
+      744,
+      295
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": -1.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 27.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 27.6,
+    "power": 0.93,
+    "taps": [
+     [
+      43,
+      1086,
+      394
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 28.7,
+    "power": 1,
+    "taps": [
+     [
+      57,
+      1134,
+      337
+     ]
+    ]
+   }
+  ],
+  "remaining": 4,
+  "ticks": 557,
+  "score": 10200
+ },
+ "04-01": {
+  "seed": 1080,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 15.9,
+    "power": 1,
+    "taps": [
+     [
+      21,
+      822,
+      427
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 50,
+  "score": 6800
+ },
+ "04-02": {
+  "seed": 1397,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 13.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 18.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 195,
+  "score": 5900
+ },
+ "04-03": {
+  "seed": 1714,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 9.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 21.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 215,
+  "score": 4200
+ },
+ "04-04": {
+  "seed": 2031,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 27.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 31.6,
+    "power": 0.76,
+    "taps": [
+     [
+      65,
+      978,
+      479
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 290,
+  "score": 4000
+ },
+ "04-05": {
+  "seed": 2348,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 14.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 110,
+  "score": 3200
+ },
+ "04-06": {
+  "seed": 2665,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 0.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 22.9,
+    "power": 0.87,
+    "taps": [
+     [
+      63,
+      1134,
+      428
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 424,
+  "score": 3900
+ },
+ "04-07": {
+  "seed": 2982,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 17.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 147,
+  "score": 6400
+ },
+ "04-08": {
+  "seed": 3299,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 36.3,
+    "power": 0.82,
+    "taps": [
+     [
+      52,
+      1037,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 18.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 181,
+  "score": 4300
+ },
+ "04-09": {
+  "seed": 3616,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 32.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 17.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 276,
+  "score": 5000
+ },
+ "04-10": {
+  "seed": 3933,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 24.9,
+    "power": 1,
+    "taps": [
+     [
+      29,
+      1151,
+      290
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 9.4,
+    "power": 0.99,
+    "taps": [
+     [
+      22,
+      750,
+      374
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 135,
+  "score": 4300
+ },
+ "04-11": {
+  "seed": 4250,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 17.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 64.3,
+    "power": 0.92,
+    "taps": [
+     [
+      119,
+      1122,
+      379
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 361,
+  "score": 3200
+ },
+ "04-12": {
+  "seed": 4567,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 24.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 282,
+  "score": 4200
+ },
+ "04-13": {
+  "seed": 4884,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 2.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 22,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 13.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 509,
+  "score": 4400
+ },
+ "04-14": {
+  "seed": 5201,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 4.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 75,
+    "power": 1,
+    "taps": [
+     [
+      137,
+      900,
+      371
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 32.4,
+    "power": 0.98,
+    "taps": [
+     [
+      54,
+      1124,
+      300
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 426,
+  "score": 3400
+ },
+ "04-15": {
+  "seed": 5518,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 29.1,
+    "power": 1,
+    "taps": [
+     [
+      39,
+      1019,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 17.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 351,
+  "score": 6200
+ },
+ "04-16": {
+  "seed": 5835,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 17.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 28.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 19.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 25.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 23.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 585,
+  "score": 8300
+ },
+ "05-01": {
+  "seed": 1253,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 13.6,
+    "power": 1,
+    "taps": [
+     [
+      13,
+      666,
+      427
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 20.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 401,
+  "score": 5200
+ },
+ "05-02": {
+  "seed": 1570,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 30.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 228,
+  "score": 3300
+ },
+ "05-03": {
+  "seed": 1887,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 9.4,
+    "power": 1,
+    "taps": [
+     [
+      30,
+      978,
+      441
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 52,
+  "score": 5700
+ },
+ "05-04": {
+  "seed": 2204,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 10.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 29.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 237,
+  "score": 4300
+ },
+ "05-05": {
+  "seed": 2521,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 16.7,
+    "power": 1,
+    "taps": [
+     [
+      36,
+      967,
+      451
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 175,
+  "score": 3900
+ },
+ "05-06": {
+  "seed": 2838,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": -6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 209,
+  "score": 5100
+ },
+ "05-07": {
+  "seed": 3155,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 1.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 26.3,
+    "power": 1,
+    "taps": [
+     [
+      45,
+      1134,
+      371
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 280,
+  "score": 5400
+ },
+ "05-08": {
+  "seed": 3472,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 21.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 249,
+  "score": 7200
+ },
+ "05-09": {
+  "seed": 3789,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 11,
+    "power": 1,
+    "taps": [
+     [
+      12,
+      510,
+      434
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 27.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 221,
+  "score": 4400
+ },
+ "05-10": {
+  "seed": 4106,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 30.2,
+    "power": 1,
+    "taps": [
+     [
+      37,
+      1121,
+      208
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 30.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 217,
+  "score": 4300
+ },
+ "05-12": {
+  "seed": 4740,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 17.7,
+    "power": 0.96,
+    "taps": [
+     [
+      42,
+      1034,
+      375
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 309,
+  "score": 4500
+ },
+ "05-13": {
+  "seed": 5057,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 17.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 20.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 17.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 387,
+  "score": 5200
+ },
+ "05-14": {
+  "seed": 5374,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 8.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 66.1,
+    "power": 1,
+    "taps": [
+     [
+      126,
+      1217,
+      223
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 372,
+  "score": 5900
+ },
+ "05-15": {
+  "seed": 5691,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 24.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 38,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 196,
+  "score": 4900
+ },
+ "05-16": {
+  "seed": 6008,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 4.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 19.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 31.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 28.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 14.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 4,
+  "ticks": 531,
+  "score": 10600
+ },
+ "06-01": {
+  "seed": 1426,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 20,
+    "power": 1,
+    "taps": [
+     [
+      32,
+      900,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 126,
+  "score": 5400
+ },
+ "06-02": {
+  "seed": 1743,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 27.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 17.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 143,
+  "score": 3200
+ },
+ "06-03": {
+  "seed": 2060,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": -1.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 22.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 221,
+  "score": 4800
+ },
+ "06-04": {
+  "seed": 2377,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 40.8,
+    "power": 0.9,
+    "taps": [
+     [
+      57,
+      1146,
+      304
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 5.3,
+    "power": 0.83,
+    "taps": [
+     [
+      27,
+      736,
+      558
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 17.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 408,
+  "score": 5500
+ },
+ "06-05": {
+  "seed": 2694,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 18.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 17.2,
+    "power": 0.97,
+    "taps": [
+     [
+      36,
+      983,
+      463
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 272,
+  "score": 3300
+ },
+ "06-06": {
+  "seed": 3011,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 15.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 4.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 123,
+  "score": 3800
+ },
+ "06-07": {
+  "seed": 3328,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 42.8,
+    "power": 0.91,
+    "taps": [
+     [
+      68,
+      1128,
+      263
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 11.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 410,
+  "score": 4700
+ },
+ "06-08": {
+  "seed": 3645,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 24.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 20.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 355,
+  "score": 4800
+ },
+ "06-09": {
+  "seed": 3962,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 15.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": -13.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 22.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 367,
+  "score": 3500
+ },
+ "06-10": {
+  "seed": 4279,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 41,
+    "power": 1,
+    "taps": [
+     [
+      57,
+      1136,
+      172
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 64.1,
+    "power": 0.79,
+    "taps": [
+     [
+      115,
+      958,
+      564
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 274,
+  "score": 4300
+ },
+ "06-11": {
+  "seed": 4596,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 8.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 64.7,
+    "power": 0.83,
+    "taps": [
+     [
+      111,
+      939,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 347,
+  "score": 3900
+ },
+ "06-12": {
+  "seed": 4913,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 4.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 16.7,
+    "power": 1,
+    "taps": [
+     [
+      45,
+      1119,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 179,
+  "score": 5200
+ },
+ "06-13": {
+  "seed": 5230,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 2.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 18.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 23.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 475,
+  "score": 4600
+ },
+ "06-14": {
+  "seed": 5547,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 4.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 20.7,
+    "power": 1,
+    "taps": [
+     [
+      40,
+      936,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 270,
+  "score": 6100
+ },
+ "06-15": {
+  "seed": 5864,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": -19.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 16.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 14.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 593,
+  "score": 3900
+ },
+ "06-16": {
+  "seed": 6181,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 17.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 29.4,
+    "power": 0.73,
+    "taps": [
+     [
+      59,
+      900,
+      484
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 32.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 30,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 29.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 31.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 24.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 4,
+  "ticks": 1121,
+  "score": 10100
+ },
+ "07-01": {
+  "seed": 1599,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 19,
+    "power": 1,
+    "taps": [
+     [
+      19,
+      822,
+      394
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 70.4,
+    "power": 1,
+    "taps": [
+     [
+      141,
+      1124,
+      473
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 280,
+  "score": 3800
+ },
+ "07-02": {
+  "seed": 1916,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 35.2,
+    "power": 0.73,
+    "taps": [
+     [
+      56,
+      822,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 18.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 306,
+  "score": 4300
+ },
+ "07-03": {
+  "seed": 2233,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 6.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 21.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 192,
+  "score": 5500
+ },
+ "07-04": {
+  "seed": 2550,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 15.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 18.4,
+    "power": 0.84,
+    "taps": [
+     [
+      47,
+      916,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 307,
+  "score": 5500
+ },
+ "07-05": {
+  "seed": 2867,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 17.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 66,
+  "score": 4300
+ },
+ "07-06": {
+  "seed": 3184,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 9.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 4,
+  "ticks": 101,
+  "score": 10700
+ },
+ "07-07": {
+  "seed": 3501,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 14.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 29.4,
+    "power": 0.85,
+    "taps": [
+     [
+      43,
+      972,
+      399
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 277,
+  "score": 5200
+ },
+ "07-08": {
+  "seed": 3818,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 13,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 13.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 31.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 447,
+  "score": 3900
+ },
+ "07-09": {
+  "seed": 4135,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 28.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 33.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 289,
+  "score": 3800
+ },
+ "07-10": {
+  "seed": 4452,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 25.5,
+    "power": 0.95,
+    "taps": [
+     [
+      51,
+      1152,
+      324
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 91,
+  "score": 5300
+ },
+ "07-11": {
+  "seed": 4769,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 17.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 12.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 270,
+  "score": 6200
+ },
+ "07-12": {
+  "seed": 5086,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 17.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 21.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 225,
+  "score": 5200
+ },
+ "07-13": {
+  "seed": 5403,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 28.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 25.3,
+    "power": 1,
+    "taps": [
+     [
+      47,
+      1170,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 507,
+  "score": 4700
+ },
+ "07-14": {
+  "seed": 5720,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": -1.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 11.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 31.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 273,
+  "score": 6600
+ },
+ "07-15": {
+  "seed": 6037,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 27.4,
+    "power": 1,
+    "taps": [
+     [
+      19,
+      744,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 25.1,
+    "power": 0.96,
+    "taps": [
+     [
+      24,
+      995,
+      375
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 277,
+  "score": 5300
+ },
+ "07-16": {
+  "seed": 6354,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 25.9,
+    "power": 0.94,
+    "taps": [
+     [
+      31,
+      744,
+      337
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 22.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 11.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 31.8,
+    "power": 1,
+    "taps": [
+     [
+      43,
+      1056,
+      276
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 18.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 23.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 774,
+  "score": 11900
+ },
+ "08-01": {
+  "seed": 1772,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 2.4,
+    "power": 1,
+    "taps": [
+     [
+      28,
+      666,
+      518
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 19.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 281,
+  "score": 5100
+ },
+ "08-02": {
+  "seed": 2089,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 13,
+    "power": 0.74,
+    "taps": [
+     [
+      61,
+      870,
+      501
+     ]
+    ]
+   }
+  ],
+  "remaining": 4,
+  "ticks": 144,
+  "score": 8000
+ },
+ "08-03": {
+  "seed": 2406,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 18.1,
+    "power": 1,
+    "taps": [
+     [
+      42,
+      1134,
+      487
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 46,
+  "score": 3900
+ },
+ "08-04": {
+  "seed": 2723,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 14,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 31.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 292,
+  "score": 4300
+ },
+ "08-05": {
+  "seed": 3040,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 25.1,
+    "power": 1,
+    "taps": [
+     [
+      41,
+      1202,
+      411
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 46,
+  "score": 3200
+ },
+ "08-06": {
+  "seed": 3357,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 15.6,
+    "power": 1,
+    "taps": [
+     [
+      64,
+      1142,
+      421
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 27,
+    "power": 0.83,
+    "taps": [
+     [
+      69,
+      1134,
+      428
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 305,
+  "score": 4200
+ },
+ "08-07": {
+  "seed": 3674,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 12.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 226,
+  "score": 5500
+ },
+ "08-08": {
+  "seed": 3991,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 9.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 15.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 276,
+  "score": 6900
+ },
+ "08-09": {
+  "seed": 4308,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": -6.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 13.4,
+    "power": 0.91,
+    "taps": [
+     [
+      46,
+      1134,
+      516
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 205,
+  "score": 5000
+ },
+ "08-10": {
+  "seed": 4625,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 12.3,
+    "power": 1,
+    "taps": [
+     [
+      36,
+      900,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 35,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 253,
+  "score": 3800
+ },
+ "08-11": {
+  "seed": 4942,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 29.2,
+    "power": 1,
+    "taps": [
+     [
+      44,
+      1019,
+      303
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 26.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 290,
+  "score": 3400
+ },
+ "08-12": {
+  "seed": 5259,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 45.1,
+    "power": 0.86,
+    "taps": [
+     [
+      87,
+      1113,
+      320
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 170,
+  "score": 6200
+ },
+ "08-13": {
+  "seed": 5576,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 15.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": -2.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 30,
+    "power": 1,
+    "taps": [
+     [
+      57,
+      1134,
+      214
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 468,
+  "score": 4400
+ },
+ "08-14": {
+  "seed": 5893,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 7.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 29.8,
+    "power": 1,
+    "taps": [
+     [
+      47,
+      1134,
+      322
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 237,
+  "score": 4000
+ },
+ "08-15": {
+  "seed": 6210,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 0.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 3.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 3.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 445,
+  "score": 3900
+ },
+ "08-16": {
+  "seed": 6527,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": -1.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 28.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 26.3,
+    "power": 1,
+    "taps": [
+     [
+      60,
+      1204,
+      394
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 28.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 20.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 9,
+    "angle": 20.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 28.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 1082,
+  "score": 10500
+ },
+ "09-01": {
+  "seed": 1945,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 9.3,
+    "power": 1,
+    "taps": [
+     [
+      26,
+      789,
+      488
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 24.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 240,
+  "score": 5700
+ },
+ "09-02": {
+  "seed": 2262,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 12.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 24.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 284,
+  "score": 5200
+ },
+ "09-03": {
+  "seed": 2579,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 15.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": -7.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 22.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 506,
+  "score": 3800
+ },
+ "09-04": {
+  "seed": 2896,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 24.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 26.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 327,
+  "score": 4100
+ },
+ "09-05": {
+  "seed": 3213,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 12.3,
+    "power": 1,
+    "taps": [
+     [
+      36,
+      900,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 37.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 293,
+  "score": 2800
+ },
+ "09-06": {
+  "seed": 3530,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 25.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 27.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 182,
+  "score": 2200
+ },
+ "09-07": {
+  "seed": 3847,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 1.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 28.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 19,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 62.1,
+    "power": 0.89,
+    "taps": [
+     [
+      106,
+      1128,
+      412
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 666,
+  "score": 3800
+ },
+ "09-08": {
+  "seed": 4164,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": -1.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 13.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 129,
+  "score": 6100
+ },
+ "09-09": {
+  "seed": 4481,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 9.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 24.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 294,
+  "score": 2800
+ },
+ "09-10": {
+  "seed": 4798,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 37.7,
+    "power": 1,
+    "taps": [
+     [
+      54,
+      1134,
+      214
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 383,
+  "score": 3300
+ },
+ "09-11": {
+  "seed": 5115,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 14.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 15.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 67.8,
+    "power": 1,
+    "taps": [
+     [
+      136,
+      1208,
+      325
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 518,
+  "score": 2400
+ },
+ "09-12": {
+  "seed": 5432,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 24.9,
+    "power": 0.83,
+    "taps": [
+     [
+      37,
+      786,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 25.2,
+    "power": 1,
+    "taps": [
+     [
+      57,
+      1165,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 282,
+  "score": 3400
+ },
+ "09-13": {
+  "seed": 5749,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 27.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 313,
+  "score": 4900
+ },
+ "09-14": {
+  "seed": 6066,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 7.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 61.2,
+    "power": 0.92,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 273,
+  "score": 5300
+ },
+ "09-15": {
+  "seed": 6383,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 17.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 38,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 20.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 26.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 659,
+  "score": 3800
+ },
+ "09-16": {
+  "seed": 6700,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 27.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 72,
+    "power": 0.88,
+    "taps": [
+     [
+      137,
+      822,
+      354
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 24.8,
+    "power": 1,
+    "taps": [
+     [
+      44,
+      1134,
+      392
+     ]
+    ]
+   },
+   {
+    "hero": 10,
+    "angle": 13,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 13,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 963,
+  "score": 11400
+ },
+ "10-01": {
+  "seed": 2118,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 24.6,
+    "power": 1,
+    "taps": [
+     [
+      49,
+      1134,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 59,
+  "score": 2100
+ },
+ "10-02": {
+  "seed": 2435,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 35.5,
+    "power": 0.77,
+    "taps": [
+     [
+      78,
+      1148,
+      466
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 66.6,
+    "power": 0.84,
+    "taps": [
+     [
+      114,
+      963,
+      395
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 293,
+  "score": 2700
+ },
+ "10-03": {
+  "seed": 2752,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 27.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 14.2,
+    "power": 1,
+    "taps": [
+     [
+      31,
+      978,
+      485
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 276,
+  "score": 2300
+ },
+ "10-04": {
+  "seed": 3069,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 17.9,
+    "power": 1,
+    "taps": [
+     [
+      27,
+      744,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 11,
+    "angle": 17.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 257,
+  "score": 3900
+ },
+ "10-05": {
+  "seed": 3386,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 71.4,
+    "power": 1,
+    "taps": [
+     [
+      147,
+      1059,
+      297
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 13.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 285,
+  "score": 2800
+ },
+ "10-06": {
+  "seed": 3703,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 11.1,
+    "power": 1,
+    "taps": [
+     [
+      35,
+      978,
+      525
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 66.3,
+    "power": 0.95,
+    "taps": [
+     [
+      118,
+      1093,
+      305
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 343,
+  "score": 2900
+ },
+ "10-07": {
+  "seed": 4020,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 32.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 6.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 17.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 37.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 592,
+  "score": 3200
+ },
+ "10-08": {
+  "seed": 4337,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": -9.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 23.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 182,
+  "score": 2900
+ },
+ "10-09": {
+  "seed": 4654,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 17.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 12.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 304,
+  "score": 3300
+ },
+ "10-10": {
+  "seed": 4971,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 29.6,
+    "power": 1,
+    "taps": [
+     [
+      9,
+      588,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 12,
+    "angle": 20.1,
+    "power": 0.96,
+    "taps": [
+     [
+      50,
+      1134,
+      487
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 286,
+  "score": 3400
+ },
+ "10-11": {
+  "seed": 5288,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 34.7,
+    "power": 0.96,
+    "taps": [
+     [
+      57,
+      1164,
+      303
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 17.4,
+    "power": 1,
+    "taps": [
+     [
+      37,
+      900,
+      426
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 262,
+  "score": 2400
+ },
+ "10-12": {
+  "seed": 5605,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 64.1,
+    "power": 0.76,
+    "taps": [
+     [
+      109,
+      921,
+      500
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 23.6,
+    "power": 1,
+    "taps": [
+     [
+      44,
+      1134,
+      304
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 266,
+  "score": 4800
+ },
+ "10-13": {
+  "seed": 5922,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 28.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 12.3,
+    "power": 1,
+    "taps": [
+     [
+      26,
+      900,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 33.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 487,
+  "score": 3500
+ },
+ "10-14": {
+  "seed": 6239,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 14.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 8.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 31,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 466,
+  "score": 2800
+ },
+ "10-15": {
+  "seed": 6556,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 16.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 15.2,
+    "power": 1,
+    "taps": [
+     [
+      46,
+      1056,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 290,
+  "score": 3800
+ },
+ "10-16": {
+  "seed": 6873,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 16.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 32.8,
+    "power": 1,
+    "taps": [
+     [
+      15,
+      510,
+      303
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 8.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 14.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": -28.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 21.1,
+    "power": 0.97,
+    "taps": [
+     [
+      42,
+      1195,
+      492
+     ]
+    ]
+   }
+  ],
+  "remaining": 4,
+  "ticks": 733,
+  "score": 10600
+ },
+ "11-01": {
+  "seed": 2291,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 13.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 17,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 291,
+  "score": 5300
+ },
+ "11-02": {
+  "seed": 2608,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": 9.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 9,
+    "angle": 6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 25.9,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 486,
+  "score": 4500
+ },
+ "11-03": {
+  "seed": 2925,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 12.2,
+    "power": 1,
+    "taps": [
+     [
+      26,
+      900,
+      486
+     ]
+    ]
+   },
+   {
+    "hero": 10,
+    "angle": 46.3,
+    "power": 0.85,
+    "taps": [
+     [
+      99,
+      1165,
+      377
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 281,
+  "score": 4600
+ },
+ "11-04": {
+  "seed": 3242,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 80.4,
+    "power": 0.99,
+    "taps": [
+     [
+      151,
+      666,
+      484
+     ]
+    ]
+   },
+   {
+    "hero": 12,
+    "angle": 28.1,
+    "power": 1,
+    "taps": [
+     [
+      38,
+      936,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 10,
+    "angle": 27.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 493,
+  "score": 4400
+ },
+ "11-05": {
+  "seed": 3559,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 31.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 64,
+  "score": 2100
+ },
+ "11-06": {
+  "seed": 3876,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 1.2,
+    "power": 1,
+    "taps": [
+     [
+      27,
+      945,
+      533
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 24.8,
+    "power": 1,
+    "taps": [
+     [
+      54,
+      1151,
+      292
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 296,
+  "score": 3800
+ },
+ "11-07": {
+  "seed": 4193,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 32.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 4.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 23.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 39.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 720,
+  "score": 3700
+ },
+ "11-08": {
+  "seed": 4510,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": -8.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 17.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 9,
+    "angle": 29,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 380,
+  "score": 2900
+ },
+ "11-09": {
+  "seed": 4827,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 24.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 66.8,
+    "power": 1,
+    "taps": [
+     [
+      143,
+      1228,
+      399
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 373,
+  "score": 3000
+ },
+ "11-10": {
+  "seed": 5144,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 4.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 20.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 13.8,
+    "power": 0.97,
+    "taps": [
+     [
+      52,
+      1192,
+      494
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 547,
+  "score": 3100
+ },
+ "11-11": {
+  "seed": 5461,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 67.6,
+    "power": 1,
+    "taps": [
+     [
+      138,
+      1143,
+      272
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 77.2,
+    "power": 0.95,
+    "taps": [
+     [
+      146,
+      755,
+      432
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 377,
+  "score": 5500
+ },
+ "11-12": {
+  "seed": 5778,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 25.9,
+    "power": 1,
+    "taps": [
+     [
+      44,
+      1053,
+      355
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 21.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 145,
+  "score": 2900
+ },
+ "11-13": {
+  "seed": 6095,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 15.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 9,
+    "power": 0.92,
+    "taps": [
+     [
+      19,
+      744,
+      394
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 26.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 432,
+  "score": 3800
+ },
+ "11-14": {
+  "seed": 6412,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 4.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 20.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 65.8,
+    "power": 1,
+    "taps": [
+     [
+      133,
+      1209,
+      292
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 508,
+  "score": 5400
+ },
+ "11-15": {
+  "seed": 6729,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 23.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": -1.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 33.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 294,
+  "score": 5800
+ },
+ "11-16": {
+  "seed": 7046,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 25.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 27.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 7.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 24.6,
+    "power": 0.95,
+    "taps": [
+     [
+      39,
+      992,
+      386
+     ]
+    ]
+   },
+   {
+    "hero": 12,
+    "angle": 12.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 29.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 23.7,
+    "power": 1,
+    "taps": [
+     [
+      51,
+      1097,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 4,
+  "ticks": 882,
+  "score": 11100
+ },
+ "12-01": {
+  "seed": 2464,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 28.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 24.5,
+    "power": 1,
+    "taps": [
+     [
+      44,
+      1134,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 277,
+  "score": 3400
+ },
+ "12-02": {
+  "seed": 2781,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 3.3,
+    "power": 1,
+    "taps": [
+     [
+      15,
+      744,
+      428
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 19.7,
+    "power": 0.98,
+    "taps": [
+     [
+      46,
+      1134,
+      372
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 326,
+  "score": 2900
+ },
+ "12-03": {
+  "seed": 3098,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 44.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 31.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 288,
+  "score": 2300
+ },
+ "12-04": {
+  "seed": 3415,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 29.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 30.5,
+    "power": 0.78,
+    "taps": [
+     [
+      40,
+      841,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 29.6,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 392,
+  "score": 3600
+ },
+ "12-05": {
+  "seed": 3732,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 6.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 12.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 65.4,
+    "power": 1,
+    "taps": [
+     [
+      135,
+      1223,
+      300
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 526,
+  "score": 2300
+ },
+ "12-06": {
+  "seed": 4049,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": -12.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 11,
+    "power": 1,
+    "taps": [
+     [
+      16,
+      744,
+      356
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 13.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 9,
+    "angle": 31.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 702,
+  "score": 3000
+ },
+ "12-07": {
+  "seed": 4366,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 32.5,
+    "power": 1,
+    "taps": [
+     [
+      15,
+      510,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 15.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 37.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 399,
+  "score": 3900
+ },
+ "12-08": {
+  "seed": 4683,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 6.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 19.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 25.3,
+    "power": 1,
+    "taps": [
+     [
+      47,
+      1166,
+      395
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 413,
+  "score": 4200
+ },
+ "12-09": {
+  "seed": 5000,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 22.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 21.2,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 280,
+  "score": 4300
+ },
+ "12-10": {
+  "seed": 5317,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 25.3,
+    "power": 1,
+    "taps": [
+     [
+      39,
+      1171,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 40,
+  "score": 2700
+ },
+ "12-11": {
+  "seed": 5634,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 12.8,
+    "power": 1,
+    "taps": [
+     [
+      26,
+      900,
+      479
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 29.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 67.2,
+    "power": 1,
+    "taps": [
+     [
+      152,
+      1209,
+      388
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 442,
+  "score": 3100
+ },
+ "12-12": {
+  "seed": 5951,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 15.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 68.7,
+    "power": 0.95,
+    "taps": [
+     [
+      151,
+      1123,
+      446
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 417,
+  "score": 3500
+ },
+ "12-13": {
+  "seed": 6268,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": -2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 20.6,
+    "power": 1,
+    "taps": [
+     [
+      30,
+      936,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 10,
+    "angle": 31.8,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 512,
+  "score": 3900
+ },
+ "12-14": {
+  "seed": 6585,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 0.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 12.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 60.9,
+    "power": 0.91,
+    "taps": [
+     [
+      126,
+      1193,
+      299
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 392,
+  "score": 4900
+ },
+ "12-15": {
+  "seed": 6902,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 23.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 15.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 12,
+    "angle": 30.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 503,
+  "score": 4600
+ },
+ "12-16": {
+  "seed": 7219,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 19,
+    "power": 1,
+    "taps": [
+     [
+      27,
+      744,
+      386
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 21.5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 3,
+    "angle": 7.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 24.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 28.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 20.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 4,
+  "ticks": 877,
+  "score": 10300
+ },
+ "13-01": {
+  "seed": 2637,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 38,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 9,
+    "angle": 4.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 11,
+    "angle": 31,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 384,
+  "score": 3500
+ },
+ "13-02": {
+  "seed": 2954,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 5,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 4.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 12.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 504,
+  "score": 2300
+ },
+ "13-03": {
+  "seed": 3271,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 41.1,
+    "power": 0.79,
+    "taps": [
+     [
+      59,
+      858,
+      305
+     ]
+    ]
+   },
+   {
+    "hero": 12,
+    "angle": 57.9,
+    "power": 0.9,
+    "taps": [
+     [
+      113,
+      1198,
+      364
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 346,
+  "score": 2700
+ },
+ "13-04": {
+  "seed": 3588,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 23.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 9,
+    "angle": 18.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 12,
+    "angle": 27.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 18.2,
+    "power": 1,
+    "taps": [
+     [
+      42,
+      1134,
+      485
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 585,
+  "score": 3700
+ },
+ "13-05": {
+  "seed": 3905,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 20.1,
+    "power": 1,
+    "taps": [
+     [
+      64,
+      1233,
+      392
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 75.7,
+    "power": 0.94,
+    "taps": [
+     [
+      141,
+      822,
+      389
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 255,
+  "score": 2300
+ },
+ "13-06": {
+  "seed": 4222,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 42.5,
+    "power": 0.99,
+    "taps": [
+     [
+      70,
+      1194,
+      183
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 25.4,
+    "power": 0.92,
+    "taps": [
+     [
+      45,
+      1056,
+      418
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 14,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 12,
+    "angle": 29.5,
+    "power": 0.9,
+    "taps": [
+     [
+      53,
+      1069,
+      391
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 629,
+  "score": 3000
+ },
+ "13-07": {
+  "seed": 4539,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 14,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 31.8,
+    "power": 1,
+    "taps": [
+     [
+      45,
+      1170,
+      305
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 328,
+  "score": 4800
+ },
+ "13-08": {
+  "seed": 4856,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 3.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 12,
+    "angle": 20.6,
+    "power": 0.93,
+    "taps": [
+     [
+      41,
+      978,
+      337
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 17.4,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 438,
+  "score": 3300
+ },
+ "13-09": {
+  "seed": 5173,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 24,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 20.7,
+    "power": 1,
+    "taps": [
+     [
+      49,
+      1228,
+      486
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 285,
+  "score": 3200
+ },
+ "13-10": {
+  "seed": 5490,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 36,
+    "power": 0.76,
+    "taps": [
+     [
+      51,
+      897,
+      396
+     ]
+    ]
+   },
+   {
+    "hero": 10,
+    "angle": 32.5,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 505,
+  "score": 3900
+ },
+ "13-11": {
+  "seed": 5807,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 30.7,
+    "power": 1,
+    "taps": [
+     [
+      39,
+      1199,
+      224
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 108,
+  "score": 4500
+ },
+ "13-12": {
+  "seed": 6124,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 38,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 33.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 1,
+  "ticks": 310,
+  "score": 2800
+ },
+ "13-13": {
+  "seed": 6441,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 14.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 21.7,
+    "power": 1,
+    "taps": [
+     [
+      33,
+      985,
+      392
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 22.4,
+    "power": 1,
+    "taps": [
+     [
+      37,
+      1134,
+      426
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 282,
+  "score": 3400
+ },
+ "13-14": {
+  "seed": 6758,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 11.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 12,
+    "angle": 31.7,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 202,
+  "score": 6100
+ },
+ "13-15": {
+  "seed": 7075,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 32.8,
+    "power": 1,
+    "taps": [
+     [
+      15,
+      510,
+      303
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 8.1,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 181,
+  "score": 5100
+ },
+ "13-16": {
+  "seed": 7392,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 18.1,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 1,
+    "angle": 27.9,
+    "power": 1,
+    "taps": [
+     [
+      27,
+      703,
+      303
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 14.3,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 33.1,
+    "power": 0.81,
+    "taps": [
+     [
+      10,
+      510,
+      327
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 13.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 26.4,
+    "power": 1,
+    "taps": [
+     [
+      37,
+      1014,
+      339
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 45.6,
+    "power": 0.88,
+    "taps": [
+     [
+      61,
+      1135,
+      296
+     ]
+    ]
+   },
+   {
+    "hero": 3,
+    "angle": 19.5,
+    "power": 1,
+    "taps": [
+     [
+      37,
+      978,
+      419
+     ]
+    ]
+   },
+   {
+    "hero": 12,
+    "angle": 23.4,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 8,
+    "angle": 27.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 10,
+    "angle": 22.5,
+    "power": 1,
+    "taps": [
+     [
+      52,
+      1000,
+      385
+     ]
+    ]
+   },
+   {
+    "hero": 11,
+    "angle": 22.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 3,
+  "ticks": 1750,
+  "score": 13100
+ },
+ "trial-0": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 0,
+    "angle": 21.9,
+    "power": 0.95,
+    "taps": [
+     [
+      36,
+      969,
+      413
+     ]
+    ]
+   },
+   {
+    "hero": 0,
+    "angle": 74.6,
+    "power": 0.84,
+    "taps": [
+     [
+      139,
+      731,
+      494
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 245,
+  "score": 2300
+ },
+ "trial-1": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 1,
+    "angle": 6.4,
+    "power": 1,
+    "taps": [
+     [
+      21,
+      666,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 24.6,
+    "power": 1,
+    "taps": [
+     [
+      54,
+      1134,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 279,
+  "score": 5500
+ },
+ "trial-2": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 2,
+    "angle": 19.8,
+    "power": 0.94,
+    "taps": [
+     [
+      20,
+      744,
+      394
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 23,
+    "power": 1,
+    "taps": [
+     [
+      38,
+      1056,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 123,
+  "score": 3300
+ },
+ "trial-3": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 3,
+    "angle": 24.1,
+    "power": 1,
+    "taps": [
+     [
+      23,
+      744,
+      337
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 51,
+  "score": 4300
+ },
+ "trial-4": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 4,
+    "angle": 21.7,
+    "power": 0.95,
+    "taps": [
+     [
+      45,
+      1203,
+      504
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 20.8,
+    "power": 1,
+    "taps": [
+     [
+      41,
+      1196,
+      471
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 318,
+  "score": 2800
+ },
+ "trial-5": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 5,
+    "angle": 21.3,
+    "power": 1,
+    "taps": [
+     [
+      27,
+      978,
+      396
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 78,
+  "score": 4300
+ },
+ "trial-6": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 13.6,
+    "power": 1,
+    "taps": [
+     [
+      11,
+      666,
+      427
+     ]
+    ]
+   }
+  ],
+  "remaining": 4,
+  "ticks": 96,
+  "score": 8200
+ },
+ "trial-7": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 7,
+    "angle": 4,
+    "power": 1,
+    "taps": [
+     [
+      8,
+      588,
+      486
+     ]
+    ]
+   },
+   {
+    "hero": 7,
+    "angle": 24.6,
+    "power": 1,
+    "taps": [
+     [
+      46,
+      1134,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 140,
+  "score": 6100
+ },
+ "trial-8": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 8,
+    "angle": 27.6,
+    "power": 1,
+    "taps": [
+     [
+      9,
+      510,
+      337
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 28.3,
+    "power": 0.94,
+    "taps": [
+     [
+      11,
+      517,
+      337
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 42.7,
+    "power": 1,
+    "taps": [
+     [
+      3,
+      389,
+      301
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 531,
+  "score": 2300
+ },
+ "trial-9": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 9,
+    "angle": 6.4,
+    "power": 1,
+    "taps": [
+     [
+      8,
+      666,
+      485
+     ]
+    ]
+   },
+   {
+    "hero": 9,
+    "angle": 23,
+    "power": 1,
+    "taps": [
+     [
+      35,
+      1056,
+      394
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 278,
+  "score": 2200
+ },
+ "trial-10": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 10,
+    "angle": -5.8,
+    "power": 1,
+    "taps": [
+     [
+      23,
+      588,
+      555
+     ]
+    ]
+   },
+   {
+    "hero": 10,
+    "angle": 7.4,
+    "power": 1,
+    "taps": [
+     [
+      37,
+      822,
+      516
+     ]
+    ]
+   }
+  ],
+  "remaining": 2,
+  "ticks": 262,
+  "score": 3700
+ },
+ "trial-11": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 9.3,
+    "power": 1,
+    "taps": [
+     [
+      26,
+      789,
+      488
+     ]
+    ]
+   }
+  ],
+  "remaining": 3,
+  "ticks": 124,
+  "score": 7300
+ },
+ "trial-12": {
+  "seed": 561,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 23,
+    "power": 1,
+    "taps": [
+     [
+      43,
+      1056,
+      394
+     ]
+    ]
+   },
+   {
+    "hero": 12,
+    "angle": 38,
+    "power": 0.94,
+    "taps": [
+     [
+      69,
+      1204,
+      305
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 202,
+  "score": 2800
+ },
+ "extra-0": {
+  "seed": 6095,
+  "moves": [
+   {
+    "hero": 12,
+    "angle": 16.9,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 2,
+    "angle": 6.2,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 6,
+    "angle": 15.9,
+    "power": 1,
+    "taps": [
+     [
+      41,
+      1134,
+      414
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 418,
+  "score": 3400
+ },
+ "extra-1": {
+  "seed": 6268,
+  "moves": [
+   {
+    "hero": 11,
+    "angle": 27.8,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 68,
+    "power": 1,
+    "taps": [
+     [
+      138,
+      1189,
+      405
+     ]
+    ]
+   }
+  ],
+  "remaining": 1,
+  "ticks": 381,
+  "score": 2800
+ },
+ "05-11": {
+  "seed": 4423,
+  "moves": [
+   {
+    "hero": 6,
+    "angle": 55.7,
+    "power": 0.88,
+    "taps": [
+     [
+      86,
+      1124,
+      297
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 10.3,
+    "power": 1,
+    "taps": []
+   }
+  ],
+  "remaining": 2,
+  "ticks": 214,
+  "score": 3300
+ }
+}

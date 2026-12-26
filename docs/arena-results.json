@@ -1,0 +1,169 @@
+{
+  "browser": "158.0.8127.0",
+  "portraits": true,
+  "overview": {
+    "states": 250,
+    "materials": [
+      "bamboo",
+      "wood",
+      "barrel",
+      "enemy",
+      "clay",
+      "glass",
+      "paper",
+      "seal",
+      "crystal",
+      "iron",
+      "ground",
+      "stone",
+      "reinforced",
+      "flesh",
+      "mirror",
+      "portal",
+      "ice"
+    ],
+    "shapes": [
+      "block",
+      "enemy",
+      "boss"
+    ],
+    "calls": [
+      "hero:0",
+      "enemy:0",
+      "hero:1",
+      "hero:2",
+      "boss:0",
+      "hero:3",
+      "enemy:1",
+      "hero:4",
+      "boss:1",
+      "hero:5",
+      "enemy:2",
+      "boss:2",
+      "hero:6",
+      "enemy:3",
+      "boss:3",
+      "hero:7",
+      "enemy:4",
+      "boss:4",
+      "hero:8",
+      "enemy:5",
+      "boss:5",
+      "hero:9",
+      "enemy:6",
+      "boss:6",
+      "boss:13",
+      "hero:10",
+      "enemy:7",
+      "boss:7",
+      "hero:11",
+      "enemy:8",
+      "boss:8",
+      "hero:12",
+      "enemy:9",
+      "boss:9",
+      "enemy:10",
+      "boss:10",
+      "enemy:11",
+      "boss:11",
+      "enemy:12",
+      "boss:12",
+      "enemy:14",
+      "enemy:15"
+    ]
+  },
+  "abilities": [
+    [
+      0,
+      true
+    ],
+    [
+      1,
+      true
+    ],
+    [
+      2,
+      true
+    ],
+    [
+      3,
+      true
+    ],
+    [
+      4,
+      true
+    ],
+    [
+      5,
+      true
+    ],
+    [
+      6,
+      true
+    ],
+    [
+      7,
+      true
+    ],
+    [
+      8,
+      true
+    ],
+    [
+      9,
+      true
+    ],
+    [
+      10,
+      true
+    ],
+    [
+      11,
+      true
+    ],
+    [
+      12,
+      true
+    ]
+  ],
+  "backgrounds": {
+    "1": true,
+    "2": true,
+    "4": true,
+    "5": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "11": true,
+    "12": true,
+    "13": true
+  },
+  "perf": {
+    "complete": [
+      "01-01",
+      "01-16",
+      "07-16",
+      "13-16",
+      "trial-7",
+      "trial-11"
+    ],
+    "counts": {
+      "launch": 25,
+      "alert": 26,
+      "ability": 12,
+      "cast": 21,
+      "pulse": 7,
+      "impact": 127,
+      "break": 107,
+      "won": 6,
+      "phase": 7,
+      "cut": 5,
+      "blast": 14,
+      "chain": 2
+    },
+    "totalFrames": 3038,
+    "medianMs": 5.7000000001862645,
+    "p95Ms": 9.599999999627471
+  },
+  "faults": []
+}

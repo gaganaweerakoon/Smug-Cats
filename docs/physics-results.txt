@@ -1,0 +1,45 @@
+PASS Ready state is frozen, invalid inputs consume nothing, fixed order enforced
+PASS Pullback, gravity and semi-implicit preview match physical centers
+PASS Render scheduling at 30, 60 and 144 Hz produces identical tick states
+PASS Thunder at 1820 px/s cannot tunnel through a four-pixel solid wall
+PASS Material strength resists identical strikes differently
+PASS Rest contacts preserve stacked timber when a shot stays away
+PASS Support loss causes genuine roof motion
+PASS Severing a loaded rope drops its weight and releases the joint
+PASS A barrel cascade is bounded and each barrel explodes exactly once
+PASS Stuck, escaped and depleted projectiles cannot block restart
+PASS Paired portals transfer a projectile and suppress immediate recursion
+PASS Hero 0 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 1 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 2 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 3 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 4 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 5 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 6 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 7 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 8 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 9 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 10 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 11 activation, outcome, input budget, cleanup, reset and arena edges
+PASS Hero 12 activation, outcome, input budget, cleanup, reset and arena edges
+PASS No valid ribbon anchor leaves activation available
+PASS Enemy fear warning, bounded active period and recovery
+PASS Enemy thread warning, bounded active period and recovery
+PASS Enemy wind warning, bounded active period and recovery
+PASS Enemy shield warning, bounded active period and recovery
+PASS Enemy regen warning, bounded active period and recovery
+PASS Enemy teleport warning, bounded active period and recovery
+PASS Enemy drum warning, bounded active period and recovery
+PASS Enemy mirror warning, bounded active period and recovery
+PASS Enemy frost warning, bounded active period and recovery
+PASS Enemy summon warning, bounded active period and recovery
+PASS Enemy magnet warning, bounded active period and recovery
+PASS Enemy bomb warning, bounded active period and recovery
+PASS Enemy counter warning, bounded active period and recovery
+PASS Enemy poison warning, bounded active period and recovery
+PASS Protection failure precedes victory
+PASS Linked target returns only after six seconds of active physics
+PASS Three independently built arenas progress and award remaining squad bonus
+PASS Suspended deck keeps balanced cargo through a missed shot
+PASS Every campaign phase retains its targets after a short near-vertical miss
+44 physics fixtures passed.

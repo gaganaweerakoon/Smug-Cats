@@ -1,0 +1,12 @@
+PASS Fresh profile, local roundtrip and independent slots
+PASS A replay can improve one metric while keeping the previous best score and medals
+PASS Read v1 scores and partial settings, write validated v2
+PASS Malformed, oversized and forged fields cannot replace a live profile
+PASS Truncated primary restores the prior valid revision and keeps it safe
+PASS Corrupt pair or newer schema is never overwritten automatically
+PASS Quota and access failures leave the previous durable revision intact
+PASS Stale tab gets a warning instead of erasing newer progress
+223 worked examples · 38795 JSON characters
+PASS Campaign solution records fit a compact profile with replay inputs
+9 profile fixtures passed.
+PASS Chromium 158.0.8127.0 offline file origin, save, reload, corruption, recovery and cross-slot import.

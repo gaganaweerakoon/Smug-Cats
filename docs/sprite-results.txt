@@ -1,0 +1,1 @@
+158.0.8127.0 16/16 named PNGs matched on selection and world canvases, positive transforms and original ratios. Mouse launch, touch tap, keyboard launch. Offline, no page errors.
