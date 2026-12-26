@@ -18,8 +18,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    assert.equal(await p.evaluate(()=>G.lesson.pressed),k+1)
   }
  }
+ await click('preview')
+ assert.deepEqual(await p.evaluate(()=>[G.lesson.i,G.lesson.pressed]),[12,0])
  await click('home');await click('start:0');await click('begin')
- assert.deepEqual(await p.locator('[data-threshold]').allTextContents(),['3,400','5,800','8,200'])
+ assert.deepEqual(await p.locator('[data-threshold]').allTextContents(),await p.evaluate(()=>G.level.medals.map(v=>v.toLocaleString('en-US'))))
  const rect=await p.locator('#world').boundingBox()
  const tap=(x,y)=>p.touchscreen.tap(rect.x+rect.width*x/1280,rect.y+rect.height*y/720)
  await tap(117,565)

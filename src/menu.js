@@ -6,7 +6,7 @@ const portrait=(i,size=90,k='boss')=>'<canvas width="'+size+'" height="'+size+'"
 function paintHeads(){
  for(const cv of ui.querySelectorAll('[data-head]')){
   const c=cv.getContext('2d'),m=cv.width/2
-  if(cv.dataset.head!=='hero'&&cv.painted)continue
+  if(cv.painted&&(cv.dataset.head!=='hero'||cv.closest('.queue')&&!cv.closest('.on')))continue
   cv.painted=true
   c.clearRect(0,0,m*2,m*2)
   const i=+cv.dataset.index,hero=cv.dataset.head==='hero',r=m*(hero?.45:.84)
@@ -18,7 +18,7 @@ window.addEventListener('portraitschange',()=>{for(const cv of ui.querySelectorA
 function screen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
- G.scene=scene;ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');paintHeads();demoFrame()
+ G.scene=scene;ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
  sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
 }
 const wrap=(s,cls='')=>'<div class="veil"><div class="panel '+cls+'">'+s+'</div></div>'
@@ -111,7 +111,7 @@ function collection(i=0,trial=false){
  '</div><div class="bio">'+lessonCanvas(i)+'<h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p>'+
  (open?'<small>'+(trial?l.name+' · '+best(l):data.mastery[i]+' mastery · '+(earned?'Star charm earned':'Earn a charm at 5 or clear a trial'))+'</small>'+
  row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?button('Preview','preview'):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+hunts[joins[i]].id+'</p>')+
- '</div></div>'+row(button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide'))
+ '</div></div>'+row(button('Replay lesson','preview','prime'),button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide'))
 }
 function intro(manual=false){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index

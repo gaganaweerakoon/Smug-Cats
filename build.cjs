@@ -1,14 +1,38 @@
-const fs=require('fs'),path=require('path')
+const fs=require('node:fs'),path=require('node:path')
 process.chdir(__dirname)
-const read=f=>fs.readFileSync(f,'utf8'),uri=(n,type)=>'data:'+type+';base64,'+fs.readFileSync('assets/'+n).toString('base64')
-let files=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','runtime']
-const embedded={hero:uri('hero.jpg','image/jpeg'),demon:uri('demon.jpg','image/jpeg'),bg:Array.from({length:13},(_,i)=>uri('bg'+(i+1)+'.webp','image/webp')),tracks:fs.readdirSync('assets').filter(n=>/^theme\d.mp3$/.test(n)).sort().map(n=>uri(n,'audio/mpeg'))}
+const read=f=>fs.readFileSync(f,'utf8')
+const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','runtime']
+const script=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>\n'
+const engine=script(read('node_modules/planck/dist/planck.min.js').replace(/\/\/# sourceMappingURL=.*/g,''))
+const client=scripts.map(f=>script(read('src/'+f+'.js'))).join('')
+const uri=(n,type)=>'data:'+type+';base64,'+fs.readFileSync('assets/'+n).toString('base64')
 fs.mkdirSync('assets/overrides',{recursive:true})
 const overrides=Object.fromEntries(fs.readdirSync('assets/overrides').filter(n=>/^(hero|boss)\d+\.png$/.test(n)).map(n=>[n.slice(0,-4),uri('overrides/'+n,'image/png')]))
-const script=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>\n'
-let css=read('src/ui.css').replace(/@(serif|sans|brush)@/g,(_,n)=>uri(n+'.woff2','font/woff2'))
-let html=read('src/index.html').replace('/*CSS*/',()=>css).replace('<!--JS-->',()=>script(read('node_modules/planck/dist/planck.min.js').replace(/\/\/# sourceMappingURL=.*/g,''))+
-script('globalThis.demonFiles='+JSON.stringify(require('./tools/sprites.cjs')())+';globalThis.pack='+JSON.stringify(embedded)+';globalThis.replacements='+JSON.stringify(overrides)+';globalThis.art={hero:new Image(),demon:new Image()}; art.hero.src=pack.hero;art.demon.src=pack.demon;')+files.map(f=>script(read('src/'+f+'.js'))).join(''))
-fs.mkdirSync('dist',{recursive:true})
-fs.writeFileSync('dist/Smug-Cats.html',html)
-console.log('Offline game',Math.round(html.length/1024),'KiB')
+const sprites=require('./tools/sprites.cjs')()
+
+// Keep the portable build self-contained. Sites can cache the original files
+// separately and fetch only the score, paintings and actors needed for play.
+function build(hosted){
+ const out=hosted?'dist/site/index.html':'dist/Smug-Cats.html'
+ fs.mkdirSync(path.dirname(out),{recursive:true})
+ const asset=(n,type)=>{
+  if(!hosted)return uri(n,type)
+  const url='assets/'+n
+  fs.mkdirSync(path.dirname('dist/site/'+url),{recursive:true})
+  fs.copyFileSync(url,'dist/site/'+url)
+  return url
+ }
+ const pack={
+  hosted,hero:asset('hero.jpg','image/jpeg'),
+  bg:Array.from({length:13},(_,i)=>asset('bg'+(i+1)+'.webp','image/webp')),
+  tracks:Array.from({length:4},(_,i)=>asset('theme'+i+'.mp3','audio/mpeg'))
+ }
+ const files=hosted?Object.fromEntries(Object.keys(sprites).map(n=>[n,asset('sprites/'+n,'image/png')])):sprites
+ const init=script('globalThis.demonFiles='+JSON.stringify(files)+';globalThis.pack='+JSON.stringify(pack)+';globalThis.replacements='+JSON.stringify(hosted?{}:overrides)+';globalThis.art={hero:new Image()}; art.hero.src=pack.hero;')
+ const css=read('src/ui.css').replace(/@(serif|sans|brush)@/g,(_,n)=>asset(n+'.woff2','font/woff2'))
+ const html=read('src/index.html').replace('/*CSS*/',()=>css).replace('<!--JS-->',()=>engine+init+client)
+ fs.writeFileSync(out,html)
+ console.log(out,Math.round(Buffer.byteLength(html)/1024),'KiB')
+}
+build(false)
+build(true)

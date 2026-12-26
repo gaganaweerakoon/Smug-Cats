@@ -19,13 +19,13 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  }
  await p.goto(url+'#authoring');await p.reload();await p.waitForSelector('.dev')
  for(let ch=1;ch<=13;ch++){
-  await go('map');await go('map:'+ch);await go('start:'+(ch*16-1))
-  await shot('boss-'+ch);await go('skill');if(ch===13)await shot('squad')
+  await go('map');await go('map:'+ch);await go('start:'+(ch*6-1))
+  await shot('boss-'+ch);await go('pause');await go('prepare');if(ch===13)await shot('squad')
   await go('home')
  }
  await go('heroes');await go('heroes:6');await shot('flame');await go('practice');await go('yard')
  await p.keyboard.press('ArrowUp');await shot('practice-aim')
- await go('pause');await go('home');await go('map');await go('map:12');await go('start:181');await shot('dark')
+ await go('pause');await go('home');await go('map');await go('map:12');await go('start:69');await shot('dark')
  for(const [width,height] of [[1366,768],[1536,864],[1920,1080],[2560,1440],[800,360],[844,390],[915,412],[1024,768],[390,844]]){
   await p.setViewportSize({width,height});await shot('view-'+width)
  }

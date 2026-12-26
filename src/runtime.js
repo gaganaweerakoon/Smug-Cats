@@ -7,6 +7,48 @@ function sky(index){
  }
  return paintings.get(index)
 }
+// Keep the first frame of a hosted encounter covered until its actors and
+// scenery are ready. Unchanged scenes (including retries) stay synchronous.
+function sceneAssets(done,workshop=false){
+ if(!pack.hosted)return done()
+ const ids=workshop?[...foes.keys()]:Array.from(ui.querySelectorAll('[data-head="boss"]'),el=>+el.dataset.index)
+ if($('demo'))ids.push(2)
+ const level=G.level
+ if(level&&['intro','play','prepare'].includes(G.scene)){
+  ids.push(0)
+  if(level.id==='extra-0'||level.id==='extra-1')ids.push(level.id==='extra-0'?14:15)
+  else{
+   for(const phase of level.phases)for(const o of phase.objects){
+    if(o.mat==='enemy')ids.push(o.index??level.foeIndex??(level.chapter-1))
+   }
+   if(!level.armor&&level.chapter===7)ids.push(13)
+  }
+ }
+ const tasks=[],heads=loadDemons(ids),bg=sky(G.chapter-1)
+ if(heads)tasks.push(heads)
+ if(!bg.complete||!bg.naturalWidth)tasks.push(bg.decode())
+ if(!tasks.length)return done()
+ const blocker=document.createElement('div')
+ blocker.id='loading';blocker.setAttribute('role','status')
+ blocker.textContent='Painting the moon…'
+ $('stage').append(blocker);ui.inert=true;G.loading=true
+ const close=()=>{blocker.remove();ui.inert=false;G.loading=false}
+ Promise.all(tasks).then(()=>{
+  close()
+  if($('demo'))G.lesson.start=performance.now()
+  done()
+ },()=>{
+  if(!bg.naturalWidth)paintings.delete(G.chapter-1)
+  blocker.innerHTML='<div>Could not load the artwork.'+row(button('Home','home'),button('Retry','retry','prime'))+'</div>'
+  blocker.onclick=e=>{
+   const action=e.target.closest('button')?.dataset.act
+   if(!action)return
+   close()
+   if(action==='home')home()
+   else sceneAssets(done,workshop)
+  }
+ })
+}
 function fit(){
  const el=$('stage'),b=getComputedStyle(document.body)
  const l=parseFloat(b.paddingLeft),r=parseFloat(b.paddingRight),u=parseFloat(b.paddingTop),d=parseFloat(b.paddingBottom)
@@ -77,7 +119,7 @@ world.onpointerup=e=>{
 }
 world.onpointercancel=world.onlostpointercapture=e=>{if(pointers.delete(e.pointerId)){G.gesture=null;G.aiming=G.drag=false}}
 document.addEventListener('keydown',e=>{
- if($('cat-studio')?.open)return
+ if(G.loading||$('cat-studio')?.open)return
  const k=e.key
  if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
@@ -107,8 +149,8 @@ document.addEventListener('keydown',e=>{
  else return
  e.preventDefault()
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.scene==='play'&&!G.finish)pause()})
-addEventListener('blur',()=>{if(G.scene==='play'&&!G.finish)pause()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!G.loading&&G.scene==='play'&&!G.finish)pause()})
+addEventListener('blur',()=>{if(!G.loading&&G.scene==='play'&&!G.finish)pause()})
 let last=0,lastPad=0,previousButtons=[]
 function controller(now){
  let pad
@@ -132,7 +174,7 @@ function controller(now){
  previousButtons=pressed
 }
 function frame(now){
- if(pref.low&&now-last<32)return requestAnimationFrame(frame)
+ if(G.loading||pref.low&&now-last<32)return requestAnimationFrame(frame)
  if(!pref.low&&G.scene==='play'&&last){
   G.debt=clamp((G.debt||0)+(now-last>30?2:-1),0,70)
   if(G.debt>=60)G.light=true
@@ -140,7 +182,12 @@ function frame(now){
  }
  controller(now)
  const dt=Math.min(.08,(now-last)/1000);last=now
+ // Limit decorative work on waiting screens without throttling controls
+ // or the fixed-step accumulator during a shot.
  if(!['pause','plan'].includes(G.scene)&&pref.motion)G.anim+=dt
+ const quiet=G.scene!=='play'
+ if(quiet&&now-(G.lastScenePaint||0)<32&&ui.firstChild===G.lastScreen)return requestAnimationFrame(frame)
+ G.lastScreen=ui.firstChild;G.lastScenePaint=now
  if(G.scene!=='pause'&&pref.motion&&now-(G.paintTime||0)>(pref.low?125:50)){
   G.paintTime=now;paintHeads();demoFrame()
  }
@@ -149,7 +196,7 @@ function frame(now){
  const scene=G.scene,arena=['play','results','pause','plan'].includes(scene)
  const backdrop=sky(G.chapter-1)
  if(backdrop.complete&&backdrop.naturalWidth)G.currentSky=backdrop
- drawSky(ctx,G.currentSky||sky(11),{chapter:G.chapter,stage:arena?G.level.stage:1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low||G.light})
+ drawSky(ctx,G.currentSky||sky(11),{chapter:G.chapter,stage:arena?(G.level.boss?16:G.level.stage):1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low||G.light})
  if(arena)drawPlay(ctx,dt)
  else if(scene==='home'){
   const g=ctx.createLinearGradient(0,0,950,0);g.addColorStop(0,'#05122aea');g.addColorStop(.52,'#061629be');g.addColorStop(1,'#04112500');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720)
@@ -159,6 +206,7 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
-Promise.all([art.hero.decode(),art.demon.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).decode()]).then(()=>{
+Promise.all([art.hero.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).decode()]).then(()=>{
  $('loading').remove();home();if(profile.warning)toast(profile.warning,5000);requestAnimationFrame(frame)
-}).catch(err=>{console.error(err);$('loading').textContent='An asset failed to load. Rebuild the game.'})
+}).catch(err=>{console.error(err);$('loading').innerHTML='<div>Could not load the artwork.'+row(button('Retry','retry','prime'))+'</div>'
+ $('loading').querySelector('button').onclick=()=>location.reload()})

@@ -25,7 +25,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.mouse.move(190,455);await p.mouse.down();await p.mouse.move(60,514);await p.mouse.move(190,455);await p.mouse.up()
  await touch('touchStart',[[190,455]]);await touch('touchMove',[[99,500]]);await touch('touchStart',[[99,500],[500,300]])
  await touch('touchMove',[[75,500],[770,240]]);await touch('touchEnd',[])
- assert(await p.evaluate(()=>G.camera.z>1&&G.sim.status==='ready'&&G.sim.squad.length===3))
+ const count=await p.evaluate(()=>G.level.squad.length)
+ assert(await p.evaluate(n=>G.camera.z>1&&G.sim.status==='ready'&&G.sim.squad.length===n,count))
  await click('camera')
  await p.mouse.move(790,440);await p.mouse.wheel(0,-490);await p.waitForFunction(()=>G.camera.z>1)
  await p.keyboard.press('0')
@@ -34,8 +35,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await p.keyboard.press('Escape');await scene('pause')
  const old=await p.evaluate(()=>G.anim);await p.waitForTimeout(120);assert.equal(await p.evaluate(()=>G.anim),old)
  await click('resume')
- // Three honest near-vertical misses.
- for(let j=0;j<3;j++){
+ // Spend every queued head on near-vertical misses.
+ for(let j=0;j<count;j++){
   await click('pause');await click('plan');await p.fill('#angle','89');await p.fill('#strength','20');await click('fire')
   await p.waitForFunction(()=>G.sim.status!=='flight')
  }
@@ -52,8 +53,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
   for(const m of require('../docs/hunts.json')['A01-01'].moves){
    await click('choose:'+m.hero)
    await click('pause');await click('plan')
-   const [tick,tx,ty]=m.taps[0]
-   for(const [k,v] of Object.entries({angle:m.angle,strength:m.power*100,tick,tx,ty}))await p.fill('#'+k,String(v))
+   const [tick,tx,ty]=m.taps[0]||[]
+   for(const [k,v] of Object.entries({angle:m.angle,strength:m.power*100,tick,tx,ty}))if(v!=null)await p.fill('#'+k,String(v))
    await click('fire');await p.waitForFunction(()=>G.sim.status!=='flight',null,{timeout:20000})
   }
   await scene('results')

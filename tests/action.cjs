@@ -25,10 +25,12 @@ const records=require('../docs/solutions.json')
   const shot=records[id].moves[0]
   await p.evaluate(async({id,m})=>{
    const [ch,n]=id.split('-').map(Number)
-   act('map');act('map:'+ch);act('start:'+((ch-1)*16+n-1))
+   act('modes');act('classic')
+   for(let chapter=2;chapter<=ch;chapter++)act('classic:'+chapter)
+   act('old:'+((ch-1)*16+n-1))
    await sky(ch-1).decode();advance(3)
    if(G.selected!==m.hero)act('choose:'+m.hero)
-   act('plan')
+   act('pause');act('plan')
    const [tick,tx,ty]=m.taps[0]
    for(const [k,v] of Object.entries({angle:m.angle,strength:m.power*100,tick,tx,ty}))document.getElementById(k).value=v
    act('fire');advance(tick+6)
