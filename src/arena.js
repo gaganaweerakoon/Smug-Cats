@@ -189,6 +189,17 @@ function material(o){
    else dot(0,0,r,null,ink,2.7)
  },2)
 }
+// Stored once per profile. Draw in the object's local frame, with a
+// growing, forked fracture that stays in place as the piece rotates.
+const cracks={
+ wood:'M-12 -16 L-3 -5 -7 -1 10 3 5 6 13 16 M-7 -1 L-17 1 -25 -3',
+ brittle:'M-4 -16 L3 -5 -1 1 5 4 2 16 M-1 1 L-10 5 -13 13 M3 -5 L11 -9 13 -16',
+ metal:'M-6 -16 L-1 -10 -3 -6 5 -1 3 5 9 12',
+ rock:'M-5 -16 L2 -7 -4 0 4 6 1 16 M-4 0 L-11 -1 -15 4'
+}
+const fracture={wood:'wood',bamboo:'wood',reinforced:'wood',glass:'brittle',glacier:'brittle',
+ ice:'brittle',mirror:'brittle',crystal:'brittle',steel:'metal',iron:'metal'}
+const crackOffsets=[.08,-.27,.35,-.09]
 function frame(o,t,opt){
  const {w,h,r}=o
  if(o.mat==='portal'){
@@ -203,19 +214,21 @@ function frame(o,t,opt){
  material(o)
  if(o.hp<o.maxHp){
    const wear=1-o.hp/o.maxHp,count=min(4,Math.ceil(wear*4)),l=max(w,h),d=min(w,h)
-   const wood=['wood','bamboo','reinforced'].includes(o.mat)
-   const edge=['glass','ice','glacier'].includes(o.mat)?'#f6fffa':'#fff0b780'
+   const style=fracture[o.mat]||'rock'
+   const edge=style==='brittle'?'#f6fffa':'#fff0b7bc'
    deco(0,0,w<h?PI/2:0,()=>{
      c.beginPath()
      if(r)c.arc(0,0,r,0,TAU)
      else c.rect(-l/2,-d/2,l,d)
      c.clip()
      for(let i=0;i<count;i++){
-       const x=l*[.06,-.24,.29,-.09][i]*(r?.63:1),a=min(d*.45,17)*(.6+wear*.5)
-       const p=wood?[x-12,-a,x-3,-a*.45,x-6,0,x+7,1,x+11,a]:
-         [x-6,-a,x+1,-a*.4,x-3,1,x+4,a*.42,x,a]
-       poly(p,null,edge,3.4+wear);poly(p,null,ink,1+wear*1.9)
-       if(count>1)poly([x-3,1,x-8,2,x-11,6],null,ink,1.6)
+       const x=l*crackOffsets[i]*(r?.63:1),depth=min(1,wear*2.4-i*.37)
+       c.save()
+       c.translate(x,i===1?-d*.18:i===2?d*.21:0)
+       c.scale((i%2?-1:1)*(.55+.38*depth),min(1.45,d/30)*(.29+.71*depth)*(i===0?1:.82))
+       path(cracks[style],null,edge,4.4+wear)
+       path(cracks[style],null,ink,1.5+wear*1.8)
+       c.restore()
      }
    })
  }
@@ -281,7 +294,7 @@ function braid(x,y,u,v,w,k=gold){
  line(x,y,u,v,ink,w+3);line(x,y,u,v,'#95522a',w)
  c.setLineDash([w*.6,w*.95]);line(x,y,u,v,k,w*.79);c.setLineDash([])
 }
-function shrine(sim,opt,t){
+function shrine(sim,opt,t,release){
  const [x,y]=sim.sling,loaded=sim.status==='ready',p=loaded?opt.pull||0:0
  const [ax,ay]=loaded&&opt.cradle?opt.cradle:sim.sling
  const i=opt.selected??sim.squad[0]??0,el=tone(i)
@@ -321,14 +334,29 @@ function shrine(sim,opt,t){
  if(loaded){
    braid(x+43,y+6,ax+7,ay+11,6-p*2,tension)
    braid(x-43,y+6,ax-8,ay+11,6-p*2,tension)
+   if(p>.08){
+     // The meter closes at maximum pull, even with all animation disabled.
+     const a=Math.atan2(ay-y,ax-x)
+     arc(ax,ay,39,a-1.19,a+1.19,ink,6)
+     arc(ax,ay,39,a-p*1.19,a+p*1.19,tension,3.5)
+     if(p>.96)for(let side=-1;side<=1;side+=2){
+       const q=a+side*1.19
+       star(ax+39*cos(q),ay+39*sin(q),6,ivory)
+     }
+     if(opt.motion&&!opt.low)for(let side=-1;side<=1;side+=2){
+       const u=(t*(.75+p)+.5*(1+side*.5))%1
+       dot(ax+side*7+(x+side*43-ax-side*7)*u,ay+11+(y-ay-5)*u,2+p,ivory)
+     }
+   }
    if(opt.cosmetic)for(let n=0;n<5;n++){const a=t*1.2+n*TAU/5;star(ax+cos(a)*34,ay+sin(a)*34,5,gold)}
    if(typeof signature==='function')signature(c,i,ax,ay,22,t,opt)
    renderHead(opt,'hero',i,ax,ay,22,t,p*-.12)
    deco(ax,ay,0,()=>{path('M -23 8 Q -1 27 23 8 L 17 24 Q 0 34 -17 24 Z','#8a1d39',ink,2.5);path('M -20 13 Q 0 28 20 13',null,gold,2)})
  }else {
-   const snap=opt.motion&&sim.status==='flight'&&sim.tick<16?14*sin(sim.tick*.76)*(1-sim.tick/16):0
-   braid(x-42,y+7,x+snap,y+7-snap*.55,4)
-   braid(x+snap,y+7-snap*.55,x+42,y+7,4)
+   const snap=opt.motion&&sim.status==='flight'&&sim.tick<16?24*sin(sim.tick*.76)*(1-sim.tick/16):0
+   const sx=x+snap*cos(release),sy=y+7+snap*sin(release)
+   braid(x-42,y+7,sx,sy,4)
+   braid(sx,sy,x+42,y+7,4)
  }
 }
 function renderHead(opt,k,i,x,y,r,t,a){
@@ -424,6 +452,7 @@ function armor(o,i,t){
  if(o.hp<100||o.boss){
   const top=y+r+2
   line(x-17,top,x+17,top,'#100e20',7)
+  if(o.flash)line(x-16,top,x+16,top,'#a57960',4)
   line(x-16,top,x-16+32*o.hp/100,top,o.hp<=34?'#ff6557':'#66defe',4)
   for(let j=1;j<o.tier;j++){
    const u=x-16+32*j/o.tier
@@ -507,9 +536,9 @@ function telegraph(o,sim,t){
      c.restore()
    }
    const chapter=sim.level.chapter
-   if(sim.hero&&(ai==='poison'||o.tier&&(ai==='frost'||ai==='summon'||o.y>550&&o.hp<o.maxHp)||o.boss&&(chapter===7&&sim.phase>=2||chapter===12||chapter===13&&sim.phase===3))){
+   if(sim.hero&&(o.tier||ai==='poison'||o.boss&&(chapter===7&&sim.phase>=2||chapter===12||chapter===13&&sim.phase===3))){
      const a=Math.atan2(sim.hero.y-y,sim.hero.x-x)
-     const offsets=chapter===12||chapter===13&&sim.phase===3?[-.42,0,.42]:chapter===7&&sim.phase>=2?[0,.23]:[0]
+     const offsets=o.tier&&sim.volley?sim.volley(o):chapter===12||chapter===13&&sim.phase===3?[-.42,0,.42]:chapter===7&&sim.phase>=2?[0,.23]:[0]
      for(const offset of offsets){
        const u=cos(a+offset),v=sin(a+offset)
        c.setLineDash([6,7]);line(x+u*s,y+v*s,x+u*130,y+v*130,'#ff99a2',2);c.setLineDash([])
@@ -551,12 +580,13 @@ function trails(pts,o,t,low){
  const w=i===5?2:i===2?4:active?15:7
  for(let j=1;j<n;j++){
    const a=pts[j-1],b=pts[j],u=j/n,f=u*(1-min(1,b.life/.37))
-   if(Math.hypot(a.x-b.x,a.y-b.y)>85)continue
+   const dx=b.x-a.x,dy=b.y-a.y,r=Math.hypot(dx,dy)
+   if(r>85||r<.7)continue
    c.globalAlpha=f*.86
    line(a.x,a.y,b.x,b.y,k,w*(.3+u))
    line(a.x,a.y,b.x,b.y,ivory,w*u*.34)
-   if(low)continue
-   const dx=b.x-a.x,dy=b.y-a.y,r=Math.hypot(dx,dy)||1,x=-dy/r,y=dx/r
+   if(low&&j%3!==1)continue
+   const x=-dy/r,y=dx/r
    const q=j%2?-1:1,m=(active?31:17)*u*q
    if(i===3){
      if(j%3===1)deco(b.x,b.y,Math.atan2(dy,dx),()=>{
@@ -566,15 +596,19 @@ function trails(pts,o,t,low){
      const h=sin(j*.72+t*4)*m*q
      line(a.x+x*h,a.y+y*h,b.x+x*sin((j+1)*.72+t*4)*m*q,b.y+y*sin((j+1)*.72+t*4)*m*q,i===8?'#d5ff7c':ivory,(i===8?3:5)*u)
    }else if(i===4){
-     if(j%4===1){
+     if(j%4===1||low){
        c.beginPath();c.ellipse(b.x,b.y,14*u,4*u,0,0,TAU);finish(null,ivory,1.6)
      }
    }else if(i===0){
      const h=sin(j*.45+t*2)*w*.65
      line(a.x+x*h,a.y+y*h,b.x+x*h,b.y+y*h,'#236cce',u*w*.5)
      if(j%3===1){dot(b.x+x*m,b.y+y*m,3*u,ivory);dot(b.x+x*m*1.2,b.y+y*m*1.2,2*u,k)}
-   }else if(i===1||i===6){
-     poly([a.x+x*m*.33,a.y+y*m*.33,a.x+x*m-1.3*dx,a.y+y*m-1.3*dy,b.x,b.y],i===6?gold:'#ffe4f2')
+   }else if(i===1){
+     if(j%3===1)deco(b.x+x*m,b.y+y*m,Math.atan2(dy,dx),()=>{
+       path('M-9 -6 Q7 -6 5 1 Q1 10 -9 4 L-4 1Z','#ff78ab',ivory,1.5)
+     },u)
+   }else if(i===6){
+     poly([a.x+x*m*.33,a.y+y*m*.33,a.x+x*m-1.3*dx,a.y+y*m-1.3*dy,b.x,b.y],gold)
    }else if(i===2){
      poly([a.x+x*m,a.y+y*m,b.x-x*m,b.y-y*m],null,'#fff4a1',2.5)
    }else if(i===11){
@@ -706,11 +740,30 @@ function introduction(sim,opt,t,age){
 function flare(f,opt,t){
  const {x,y,k,type,radius}=f,u=f.age/f.end
  c.save();c.globalAlpha=min(1,1.4*(1-u))
- if(type==='wound'){
-   for(const d of [-1,1])deco(x+d*(9+46*u),y-15-85*u+90*u*u,d*u*4,()=>{
+ if(type==='launch'){
+   deco(x,y,f.angle,()=>{
+     const d=u*98,w=10+u*21
+     for(let j=-1;j<=1;j++){
+       line(d-44,w*j,d+12,w*j*.8,k,5-3*u)
+       line(d-30,w*j,d+12,w*j*.8,ivory,2)
+     }
+     arc(d,0,16+13*u,-1.22,1.22,k,3)
+   })
+ }else if(type==='wound'){
+   if(!f.armorBreak){
+     const r=(f.r||22)+4+u*15
+     arc(x,y,r,-2.96,-.18,ink,5)
+     arc(x,y,r,-2.96,-.18,f.hp<=34?ruby:aqua,3)
+   }
+   if(f.armorBreak||f.tier===4&&f.hp===75)for(const d of [-1,1])deco(x+d*(9+46*u),y-15-85*u+90*u*u,d*u*4,()=>{
     c.scale(d,1)
-    path('M-8 -6 Q2 -10 12 -1 L16 10 4 5 2 0 -6 1Z','#354670',ink,1.5)
-    line(-4,-3,9,-2,gold,2)
+    if(f.armorBreak){
+     path('M-8 -6 Q2 -10 12 -1 L16 10 4 5 2 0 -6 1Z','#354670',ink,1.5)
+     line(-4,-3,9,-2,gold,2)
+    }else{
+     path('M-4 -10 L3 -7 6 5 1 12 -3 8 -1 1Z','#27305b',gold,1.4)
+     line(-1,-3,4,-2,ivory,1.5)
+    }
    })
  }else if(type==='break'&&f.mat==='enemy'){
    if(f.tier&&f.index!=null){
@@ -718,6 +771,13 @@ function flare(f,opt,t){
     renderHead(opt,f.boss?'boss':'enemy',f.index,x+20*u,y-48*u,f.r||22,t,.34*u)
    }
    c.globalAlpha=1-u
+   if(f.boss){
+     const reach=(f.r||32)+u*66
+     for(let j=0;j<4;j++){
+       const a=PI*.5*j-u
+       arc(x,y,reach,a,a+1.16,ivory,3)
+     }
+   }
    for(let j=0;j<5;j++){
     const a=TAU*j/5+u,d=(f.r||22)+u*38
     arc(x,y,d,a,a+.72,gold,3)
@@ -752,27 +812,48 @@ function burn(o,t){
    path('M 0 -6 Q -7 5 0 6 Q 6 4 0 -6Z',gold)
  })
 }
+// Chip, secondary fragment, speed, size and gravity. Ground impacts
+// throw dust while cut bindings fray independently of the suspended load.
 const fragments={
- wood:'splinter',reinforced:'splinter',bamboo:'splinter',barrel:'splinter',
- glacier:'shard',ice:'shard',glass:'shard',crystal:'shard',mirror:'shard',
- stone:'stone',clay:'stone',ground:'stone',granite:'stone',iron:'spark',steel:'spark',enemy:'star'
+ wood:['splinter','dust',1,1,780],reinforced:['splinter','pin',.85,1.12,880],
+ bamboo:['reed','reed',1.12,.86,575],barrel:['splinter','ember',1.25,1,810],
+ glass:['shard','glint',1.13,.85,700],ice:['flake','dust',.95,.98,640],
+ glacier:['flake','stone',.79,1.28,910],crystal:['gem','glint',.95,1,490],
+ mirror:['shard','gem',1,1,610],paper:['paper','paper',.58,1.1,270],
+ flesh:['wisp','dust',.7,1,350],seal:['paper','glint',.87,1.1,330],
+ stone:['stone','dust',.83,1,860],clay:['tile','dust',.97,1,790],
+ ground:['dust','stone',.74,.82,610],granite:['stone','dust',.72,1.35,1030],
+ iron:['spark','pin',1,1,710],steel:['spark','spark',1.3,1,600],
+ enemy:['star','glint',1.15,.95,590],rope:['fiber','fiber',.78,.9,410]
 }
 function fragment(b){
  const {x,y,k,s,kind}=b
  c.globalAlpha=min(1,2*(1-b.age/b.end))
- if(kind==='star')star(x,y,s*1.7,k)
+ if(kind==='star'||kind==='glint')star(x,y,s*(kind==='star'?1.7:1.12),k)
+ else if(kind==='ember'||kind==='wisp'){
+   dot(x,y,s,k);dot(x,y,s*.46,ivory)
+ }
  else if(kind==='spark'){
    line(x,y,x-b.vx*.045,y-b.vy*.045,k,2)
    dot(x,y,1.4,ivory)
  }else if(kind==='dust'){
    c.globalAlpha*=.26
    dot(x,y,s*(1.6+5*b.age),k)
- }else deco(x,y,b.a,()=>{
-   if(kind==='shard')path('M-1 -2 L.7 -1 1 2.8 -1 .8Z',k,'#e8ffff',.27)
+ }else{
+   c.save();c.translate(x,y);c.rotate(b.a);c.scale(s,s)
+   if(kind==='reed')path('M-4 -.4 L4 -.3 2 .2 4 .5 -4 .3Z',k,'#3b4027',.29)
+   else if(kind==='paper')path('M-1.8 -1 Q0 -.2 2 -1 L1 1 -1 1.3Z',k,ivory,.28)
+   else if(kind==='tile')path('M-1.6 -.9 Q0 0 1.6 -.9 L1 1 -1 .7Z',k,ink,.36)
+   else if(kind==='fiber')path('M-2 0 Q-1 -1 0 0 T2 0',null,gold,.48)
+   else if(kind==='pin')path('M-1 -.5 L1 -.4 1 .6 -1 .5Z','#778daa',ivory,.34)
+   else if(kind==='gem')path('M0 -1.8 L1 0 0 1.7 -1 0Z',k,ivory,.32)
+   else if(kind==='flake')path('M-1 -1 L.3 -1.5 1 0 .3 1.8 -1 .6Z',k,'#c5ffff',.33)
+   else if(kind==='shard')path('M-1 -2 L.7 -1 1 2.8 -1 .8Z',k,'#e8ffff',.27)
    else if(kind==='splinter')path('M-4 -.7 L1 -.4 4 0 1 .8 -1 0 -2 .4Z',k,ink,.28)
    else if(kind==='stone')path('M-1 -.3 L-.5 -1.3 1 -.7 1.1 .4 .3 1 -1 .4Z',k,ink,.33)
    else box(-1,-1,2,2,k)
- },s)
+   c.restore()
+ }
 }
 globalThis.Arena=class Arena{
  // Paint the opening fortress from its real layout, without a physics world.
@@ -795,7 +876,7 @@ globalThis.Arena=class Arena{
   c.restore();c=saved
  }
  constructor(){
-   this.intro=0;this.labels=[];this.bursts=[];this.fx=[];this.bits=[];this.trail=[];this.rand=rand(2123);this.opts={}
+   this.intro=0;this.labels=[];this.bursts=[];this.fx=[];this.bits=[];this.pool=[];this.trail=[];this.rand=rand(2123);this.opts={}
  }
  event(e){
    const {type,x,y,mat,index}=e
@@ -803,7 +884,7 @@ globalThis.Arena=class Arena{
      if(mat==='enemy'&&e.points>0)this.labels.push({x,y,age:0,text:'+'+e.points.toLocaleString('en-US')})
      return
    }
-   if(type==='wound'&&!e.armorBreak)return
+   if(type==='wound'&&!e.hp&&!e.armorBreak)return
    if(type==='phase'||type==='launch'){this.trail.length=0;this.bends=[]}
    if(type==='phase'){this.bits.length=this.bursts.length=0;this.fx=this.fx.filter(f=>f.type==='break'&&f.mat==='enemy')}
    if(type==='ability'&&index===12&&this.bends?.length<3)this.bends.push([x,y])
@@ -811,29 +892,45 @@ globalThis.Arena=class Arena{
    if(type==='launch'||type==='ability')this.index=index
    const k=index!=null?tone(index):type==='chain'?tone(this.index):type==='blast'?'#ff912e':type==='pulse'?ruby:pal[0]
    const opt=this.opts
-   if(type==='launch')this.bursts.length=0
-   if(type==='launch')this.direction=null
+   if(type==='launch'){this.bursts.length=0;this.direction=null;this.release=null;this.recoil=0}
+   if(type==='impact'&&index!=null&&opt.motion!==false&&e.power>.32){
+     this.recoil=.21;this.force=e.power
+   }
    if(opt.motion!==false&&this.bursts.length<3&&(
      type==='impact'&&index!=null&&e.power>.32&&!this.bursts.some(b=>b.age<.2)||
      type==='blast'&&(this.index===7&&mat==='charge'||index===9||index===6)||type==='ability'&&index===1||
      type==='pulse'&&[4,9].includes(index))){
-    this.bursts.push({x,y:index===10?Math.min(596,y+16):y,index:index??this.index,age:0,flight:this.direction})
+    this.bursts.push({x,y:index===10?Math.min(596,y+16):y,index:index??this.index,age:0,flight:this.direction&&{...this.direction}})
    }
    const defeated=type==='break'&&mat==='enemy'
    if(opt.motion!==false&&(type==='break'||type==='cut'||type==='blast'||type==='impact'||type==='wound')){
      const n=type==='break'?11:type==='blast'?14:type==='impact'?Math.floor((e.power||0)*7):6
-     const material=type==='wound'?'spark':type==='blast'?'star':fragments[mat]
-     for(let j=0;j<(opt.low?n*.5:n)&&this.bits.length<(opt.low?42:128);j++){
-       const kind=material==='stone'&&j%3===0?'dust':material
-       const a=rng()*TAU,v=kind==='dust'?45:50+rng()*220
+     const [primary,secondary,speed,size,gravity]=type==='wound'?fragments.iron:type==='blast'?fragments.enemy:
+       type==='cut'?fragments.rope:fragments[mat]||fragments.ground
+     const strength=type==='impact'?.35+.65*e.power:1
+     const limit=opt.low?42:128
+     for(let j=0;j<(opt.low?n*.5:n)&&this.bits.length<limit;j++){
+       const kind=j%3===1?secondary:primary
+       const a=rng()*TAU,v=(kind==='dust'?45:50+rng()*220)*speed*strength
        const color=kind==='spark'?j%2?gold:'#fff2c1':kind==='star'?j%2?ivory:gold:
-         kind==='dust'?pal[0]:pal[j%3]
-       this.bits.push({x,y,vx:v*sin(a),vy:v*cos(a)-100,a,spin:rng()*17-8,age:0,end:.29+rng()*.42,
-         s:rng()*2.8+1.3,k:color,kind})
+         kind==='glint'?ivory:kind==='dust'?pal[0]:pal[(j+Math.floor(j/3))%3]
+       const chip=this.pool.pop()||{}
+       chip.x=x;chip.y=y;chip.vx=v*sin(a);chip.vy=v*cos(a)-100*strength
+       chip.a=a;chip.spin=rng()*17-8;chip.age=0;chip.end=.29+rng()*.42
+       chip.s=(rng()*2.8+1.3)*size*strength;chip.k=color;chip.kind=kind
+       chip.gravity=kind==='dust'?140:gravity
+       this.bits.push(chip)
      }
    }
    if(defeated||type==='wound'){
-     if(opt.motion!==false)this.fx.push({...e,age:0,end:defeated?.46:.4})
+     if(opt.motion!==false){
+       const limit=opt.low?12:28
+       if(this.fx.length>=limit){
+         const j=this.fx.findIndex(a=>a.mat!=='enemy'||a.type==='wound')
+         this.fx.splice(max(0,j),1)
+       }
+       this.fx.push({...e,age:0,end:defeated?.46:e.armorBreak?.4:.26})
+     }
      return
    }
    if(opt.flash===false&&['blast','impact','break'].includes(type))return
@@ -850,8 +947,9 @@ globalThis.Arena=class Arena{
    for(const a of this.trail)a.life+=dt
    while(this.trail.length&&this.trail[0].life>.37)this.trail.shift()
    if(h&&opt.motion!==false&&this.tick!==sim.time){
-     this.trail.push({x:h.x,y:h.y,i:h.index,life:0});this.tick=sim.time
-     if(this.trail.length>24)this.trail.shift()
+     const point=this.trail.length>=24?this.trail.shift():{}
+     point.x=h.x;point.y=h.y;point.i=h.index;point.life=0
+     this.trail.push(point);this.tick=sim.time
    }
    landscape(ch)
    for(const f of sim.fields())dangerField(f,t)
@@ -877,7 +975,8 @@ globalThis.Arena=class Arena{
      if(o.rope||o.link)rivet(o.x,o.y,5)
      if(o.burn)burn(o,t)
    }
-   shrine(sim,opt,t)
+   if(h&&this.release==null)this.release=Math.atan2(h.vy,h.vx)
+   shrine(sim,opt,t,this.release||0)
    if(opt.motion!==false)trails(this.trail,h,t,opt.low)
    if(typeof signature==='function'){
      for(let j=this.bursts.length-1;j>=0;j--){
@@ -886,7 +985,9 @@ globalThis.Arena=class Arena{
        else if(opt.motion!==false)signature(c,b.index,b.x,b.y,22,t,{...opt,flight:b.flight,burst:b.age/.54})
      }
      if(h){
-       if(Math.hypot(h.vx,h.vy)>50)this.direction={vx:h.vx,vy:h.vy}
+       if(Math.hypot(h.vx,h.vy)>50){
+         this.direction??={};this.direction.vx=h.vx;this.direction.vy=h.vy
+       }
        signature(c,h.index,h.x,h.y,h.r,t,{...opt,flight:h})
      }
    }
@@ -921,12 +1022,16 @@ globalThis.Arena=class Arena{
    for(let n=this.fx.length-1;n>=0;n--){
      const a=this.fx[n];a.age+=dt
      if(a.age>=a.end){this.fx.splice(n,1);continue}
+     if(a.type==='launch')a.angle=this.release||0
      if(opt.motion!==false||a.type==='chain')flare(a,opt,t)
    }
    for(let n=this.bits.length-1;n>=0;n--){
      const b=this.bits[n];b.age+=dt
-     if(b.age>=b.end||b.y>608){this.bits.splice(n,1);continue}
-     b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=(b.kind==='dust'?140:780)*dt;b.a+=b.spin*dt
+     if(b.age>=b.end||b.y>608){
+       this.bits[n]=this.bits[this.bits.length-1];this.bits.pop()
+       this.pool.push(b);continue
+     }
+     b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=b.gravity*dt;b.a+=b.spin*dt
      if(b.y<606)fragment(b)
    }
    c.globalAlpha=1
@@ -934,7 +1039,10 @@ globalThis.Arena=class Arena{
      c.save()
      if(h.ghost)c.globalAlpha=.53
      if(opt.cosmetic)for(let n=0;n<4;n++)star(h.x+33*cos(n*PI/2+t),h.y+33*sin(n*PI/2+t),5,gold)
-     renderHead(opt,'hero',h.index,h.x,h.y,h.r,t,min(.6,max(-.6,Math.atan2(h.vy,Math.abs(h.vx))*.4))+.19*sin(h.angle))
+     // Only rotate the intact portrait. Its radius and collision center stay exact.
+     this.recoil=opt.motion===false?0:max(0,(this.recoil||0)-dt)
+     const kick=this.recoil?this.force*this.recoil*2.2*sin(this.recoil*30):0
+     renderHead(opt,'hero',h.index,h.x,h.y,h.r,t,min(.6,max(-.6,Math.atan2(h.vy,Math.abs(h.vx))*.4))+.19*sin(h.angle)+kick)
      c.restore()
    }
    if(sim.level.armor&&sim.level.boss&&!sim.turn&&this.intro<1.9){

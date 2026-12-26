@@ -68,7 +68,21 @@ const signature=(()=>{
    c.restore();return
   }
   if(!low)c.drawImage(lamp(i),-53,-53,106,106)
-  if(flight&&!flight.active)at(0,0,a,1,()=>{
+  // Keep a short, directional wake while the history trail fills in.
+  // The active abilities have their own larger effects.
+  if(flight&&!flight.active&&(flight.kind!=='hero'||flight.vx*flight.vx+flight.vy*flight.vy>10000))at(0,0,a,1,()=>{
+   switch(i){
+    case 1:paint('M-21 -9 Q-50 -21 -74 0 L-54 -4 Q-46 10 -22 6','#eb1957','#ffc2d8',2);break
+    case 3:paint('M-17 -13 L-78 -23 -43 -13 -65 -9 Z M-17 13 L-78 23 -43 13 -65 9 Z',k,cream,1);break
+    case 4:paint('M-19 7 Q-53 16 -89 4 M-44 13 L-71 11',null,k,3);break
+    case 5:at(-57,-4,.42*b,.82,butterfly);dot(-74,4,2,k);break
+    case 7:oval(-43,0,6,18,k,2.6);oval(-63,0,4,11,cream,2);break
+    case 8:paint('M-24 -5 C-52 25 -55 -21 -82 -2',null,'#d5ff7c',6);paint('M-24 -5 C-52 25 -55 -21 -82 -2',null,k,3);break
+    case 9:paint('M-29 -10 H-71 M-22 0 H-95 M-25 10 H-61',null,'#caf9f998',5);break
+    case 10:at(-45,4,b,.91,chip);at(-62,12,-b,.7,chip);break
+    case 11:paint('M-18 -11 Q-50 2 -91 -9 Q-56 8 -18 -11 M-16 7 Q-44 17 -78 11 Q-47 25 -16 7',k,cream,1);break
+    case 12:paint('M-16 0 Q-32 24 -53 3 T-84 0',null,'#673e95',7);paint('M-16 0 Q-32 24 -53 3 T-84 0',null,cream,3);break
+   }
    if(i===6){
     paint('M14 -19 Q-35 -34 -75 -18 L-53 -13 -118 -5 -82 3 -95 11 Q-54 10 -32 24 L-12 19Z','#fc4024','#ff9a32')
     paint('M16 -12 L-60 -22 -37 -10 -99 -5 -26 9 -62 13 5 20Z','#ffcb33');paint('M0 -7 L-65 -3 0 11Z',cream)
