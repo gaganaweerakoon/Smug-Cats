@@ -37,3 +37,7 @@ Run from the project root after npm ci.
 - CHROMIUM_PATH=/path/to/chromium node tests/editor.cjs opens the actual workshop, edits a stage, tests a launch, applies a power, exports a record, and imports it back.
 
 The stress harness varies the squad and isolates individual phases. Its counts measure physics execution only. See the separate campaign solution records for legitimate wins. A deterministic replay in one runtime does not guarantee identical floating-point behavior in every browser. These tests cannot establish human difficulty, readability or playtime.
+
+## Boss field update
+
+Sim.fields() describes the current geometry, direction, warning and active flags for nine zones in seven boss phases. Sim.crossFields applies effects to the flying head before Planck advances. The renderer reads the same rectangles. Motion and flash toggles never disable danger. See GAME_DESIGN.md for phase cues. tests/defenses.cjs checks entry, warning, activation and restart. tests/equivalence.cjs runs paired worlds, one painted every fourth tick and at turn boundaries, one without a renderer. Position, velocity, health, enemy state, body count, score, phase and status are compared on every tick.

@@ -28,10 +28,11 @@ const records=require('../docs/solutions.json'),out='docs/evidence/'
  await click('options')
  await p.evaluate(()=>{for(const k of ['mute','low'])document.querySelector('[data-opt="'+k+'"]').click()})
  await click('home')
- const play=async(id,key,progress)=>{
+ const play=async(id,key,progress,series=false)=>{
   const r=records[id]
   const result=await p.evaluate(({id,key,r,progress})=>{
-   clickAction(key);frameStep()
+   if(key)clickAction(key)
+   frameStep()
    if(G.scene==='intro'){clickAction('begin');frameStep()}
    if(G.level.id!==id)throw Error(G.level.id+' instead of '+id)
    const phases=[],enemies=new Set(),casting=new Set()
@@ -59,7 +60,7 @@ const records=require('../docs/solutions.json'),out='docs/evidence/'
    if(count!==unlocks.filter(v=>v<=progress).length)throw Error('Unlock mismatch')
    return {id,phases:phases.length,ticks:G.sim.time,score:G.sim.score,remaining:G.sim.squad.length,roster:count,casts:[...casting]}
   },{id,key,r,progress})
-  log.push(result)
+  if(!series)log.push(result)
   if(log.length%8===0||log.length===1)console.log(log.length,id,Date.now()-start)
  }
  for(let n=0;n<208;n++){
@@ -75,10 +76,21 @@ const records=require('../docs/solutions.json'),out='docs/evidence/'
  for(let i=0;i<2;i++){
   await click('modes');await click('duels');await play('extra-'+i,'duel:'+(14+i),208);await click('home')
  }
+ await click('heroes');await click('stars:0');await click('home')
+ await click('modes');await click('rush')
+ for(let n=1;n<=13;n++)await play(String(n).padStart(2,'0')+'-16',n===1?'run:1':'nextRun',208,true)
+ await click('home');await click('modes');await click('endless');await click('run:0')
+ for(let n=0;n<18;n++){
+  if(n)await click('nextRun')
+  await play(await p.evaluate(()=>G.level.id),null,208,true)
+ }
+ await click('home')
  await p.reload();await ready()
+ const challenges=await p.evaluate(()=>({...data.challenges,charm:data.cosmetics[0],badges:data.rewards}))
+ assert.equal(challenges.rushCount,13);assert.equal(challenges.endlessCount,18);assert(challenges.charm)
  const final=await p.evaluate(()=>[frontier(),total(),Object.keys(data.records).length])
  assert.deepEqual(final,[208,624,223]);assert.deepEqual(faults,[])
  console.log('Offline journey passed',final)
- fs.writeFileSync(out+'journey.json',JSON.stringify({engine:browser.version(),durationMs:Date.now()-start,clock:'virtual RAF +80ms per paint',final,faults,log},null,2))
+ fs.writeFileSync(out+'journey.json',JSON.stringify({engine:browser.version(),durationMs:Date.now()-start,clock:'virtual RAF +80ms per paint',final,challenges,faults,log},null,2))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

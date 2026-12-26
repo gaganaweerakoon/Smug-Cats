@@ -8,14 +8,14 @@ The campaign contains 13 chapters with 15 ordinary encounters and a multi-phase 
 | Initial state checks | 250 phase starts, no objective loss or spontaneous break on deliberately missed vertical shots |
 | Geometry comparison | 223 exact layouts, no duplicates after sorting dimensions, shape, locomotion and target flags while dropping position, material and AI |
 | Distinct aim, strength and tap sequences | 223 across all scenarios |
-| Completion from a fresh state | 223 wins in Node v24.24.0 and offline Chromium 158.0.8127.0 |
-| Campaign launch records | 491 launches, 38 single-launch wins, 208 wins with reserve shots |
+| Completion from a fresh state | 223 wins in Node v24.22.3 and offline Chromium 158.0.8127.0 |
+| Campaign launch records | 499 launches, 31 single-launch wins, 208 wins with reserve shots |
 | Ability onboarding | 13 of 13 first encounters use the newly unlocked ability on launch one |
-| Human playtesting, art integration and arena review | Pending in the full client |
+| Player testing | Scripted UI journey and visual samples in TEST_REPORT.md. No human study |
 
 ## Limits
 
-The recorded campaign paths spend 65601 ticks in active simulation at 60 Hz. These recordings exclude aiming, menus, retries, cutscenes and transitions. No human playtime estimate has been validated. Repeated motifs include breakable gates, towers, suspended decks and moving guards. Distinct signatures do not establish subjective variety or balanced difficulty.
+The recorded campaign paths spend 66916 ticks in active simulation at 60 Hz. These recordings exclude aiming, menus, retries, cutscenes and transitions. No human playtime estimate has been validated. Repeated motifs include breakable gates, towers, suspended decks and moving guards. Distinct signatures do not establish subjective variety or balanced difficulty.
 
 Browser replays load the production physics library, level definitions and simulation into a blank offline page. They test launch, activate and step calls. Pointer controls, touchscreens, saves, unlock UI, rendering and packaged app startup need separate checks. The recorded score clears the third threshold in each encounter. We have not demonstrated a distinct exact one- and two-moon outcome on every stage.
 
@@ -25,11 +25,11 @@ Each test offsets every launch or every tap throughout a recorded solution. No f
 
 | Perturbation | Wins | Total tested |
 | --- | ---: | ---: |
-| −1° | 144 | 208 |
+| −1° | 141 | 208 |
 | +1° | 144 | 208 |
-| Power −0.02 | 157 | 208 |
-| Two ticks early | 109 | 126 |
-| Two ticks late | 119 | 126 |
+| Power −0.02 | 154 | 208 |
+| Two ticks early | 109 | 127 |
+| Two ticks late | 120 | 127 |
 
 ## Evidence and reproduction
 
@@ -47,10 +47,10 @@ The replay file solutions.json is keyed by stage ID. A move uses a zero-based he
 
 The simulation uses Planck 1.4.2. These SHA-256 identifiers bind this report to the exact source and inputs.
 
-- src/sim.js · 03f95db2c6ab5bd948b91a88179f538fc7eeb1cb55d34bc769cb5aff57e26b50
-- src/levels.js · be0f54c2147fc716320a4b31ad8e6d386d57e40eb9f830c0f6bf148e3edc10ac
-- src/ratings.js · e9021ade5c8d1af1f04474f4541572aa5f2b8b41375da222668097b992a6f82b
-- docs/solutions.json · 3fd0fc4b318713610111e9e1c90ca05a36a228c6b6679e0dd8f5c193da97f4c0
+- src/sim.js · b174b412969154b48f0f3e278b13303ab19fda4b08bddc781bbbbbb04af27964
+- src/levels.js · 15cd85e51a73f8e1ff06a3bab4a03681cd9d49d7a463597e7ea60997b3708a29
+- src/ratings.js · 4ba5a85d7ca3433940fb1b5a719d66a03afed5402c1bee4560e057a858d9d480
+- docs/solutions.json · 93664fb146ffec7b9b3bfb9b6a575a84c555bf4f9d8d52853548e386936294a8
 - node_modules/planck/dist/planck.min.js · c16edf1b6f0b74526a6da9db3241f8a0cc7b174acbfea058e660a6e270ab693f
 
 ## Individual stage results
@@ -97,7 +97,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 03-04 | The Long Jetty | 1 | 2 | 2 | 2 | 4100 | 3800 |
 | 03-05 | Still Reflection | 1 | 1 | 1 | 2 | 3200 | 3000 |
 | 03-06 | Lily Pads | 1 | 3 | 3 | 2 | 4900 | 4700 |
-| 03-07 | Tilted Shrine | 1 | 2 | 1 | 3 | 5900 | 5600 |
+| 03-07 | Tilted Shrine | 1 | 3 | 2 | 3 | 6200 | 5800 |
 | 03-08 | Night Ferry | 1 | 2 | 2 | 2 | 4200 | 3900 |
 | 03-09 | Flood Gates | 1 | 3 | 2 | 3 | 7100 | 6600 |
 | 03-10 | The Other Shore | 1 | 2 | 2 | 2 | 4300 | 4100 |
@@ -113,7 +113,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 04-04 | The Lookout | 1 | 2 | 2 | 2 | 4000 | 3800 |
 | 04-05 | Thread the Gale | 1 | 1 | 1 | 2 | 3200 | 3000 |
 | 04-06 | Hanging Hamlet | 1 | 3 | 3 | 2 | 3900 | 3700 |
-| 04-07 | Twin Peaks | 1 | 2 | 1 | 3 | 6400 | 6000 |
+| 04-07 | Twin Peaks | 1 | 3 | 2 | 3 | 6500 | 6100 |
 | 04-08 | Sparks in Flight | 1 | 2 | 2 | 2 | 4300 | 4000 |
 | 04-09 | Wind Chimes | 1 | 3 | 2 | 3 | 5000 | 4700 |
 | 04-10 | Cutting Air | 1 | 2 | 2 | 2 | 4300 | 4100 |
@@ -128,7 +128,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 05-03 | Ore Cart | 1 | 2 | 1 | 3 | 5700 | 5300 |
 | 05-04 | The Lodestone | 1 | 2 | 2 | 2 | 4300 | 4100 |
 | 05-05 | One Loose Stone | 1 | 1 | 1 | 2 | 3900 | 3600 |
-| 05-06 | Weight and See | 1 | 2 | 1 | 3 | 5100 | 4800 |
+| 05-06 | Weight and See | 1 | 3 | 2 | 3 | 5200 | 4900 |
 | 05-07 | Iron Choir | 1 | 3 | 2 | 3 | 5400 | 5100 |
 | 05-08 | A Hot Seam | 1 | 3 | 2 | 3 | 7200 | 6700 |
 | 05-09 | Chain Lift | 1 | 3 | 2 | 3 | 4400 | 4100 |
@@ -160,7 +160,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 07-03 | Double Bill | 1 | 2 | 2 | 3 | 5500 | 5200 |
 | 07-04 | The Red Balcony | 1 | 3 | 2 | 3 | 5500 | 5200 |
 | 07-05 | A Thread Apart | 1 | 2 | 1 | 3 | 4300 | 4000 |
-| 07-06 | Night Market | 1 | 3 | 1 | 4 | 10700 | 9900 |
+| 07-06 | Night Market | 1 | 4 | 2 | 4 | 10900 | 10100 |
 | 07-07 | Pair of Aces | 1 | 2 | 2 | 3 | 5200 | 4900 |
 | 07-08 | Canal Crossing | 1 | 3 | 3 | 2 | 3900 | 3700 |
 | 07-09 | Spinning Sashes | 1 | 2 | 2 | 2 | 3800 | 3600 |
@@ -173,7 +173,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 07-16 | The Broken Bell | 3 | 2 / 2 / 2 | 6 | 3 | 11900 | 11500 |
 | 08-01 | A Hard Landing | 1 | 3 | 2 | 3 | 5100 | 4800 |
 | 08-02 | Paving Stones | 1 | 3 | 1 | 4 | 8000 | 7500 |
-| 08-03 | Clay Post | 1 | 1 | 1 | 2 | 3900 | 3700 |
+| 08-03 | Clay Post | 1 | 3 | 2 | 3 | 5200 | 4900 |
 | 08-04 | The Wandering Jar | 1 | 2 | 2 | 2 | 4300 | 4100 |
 | 08-05 | Potter’s Window | 1 | 1 | 1 | 2 | 3200 | 3000 |
 | 08-06 | Mill Race | 1 | 2 | 2 | 2 | 4200 | 3900 |
@@ -223,7 +223,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 11-02 | Thin Ice | 1 | 4 | 3 | 2 | 4500 | 4200 |
 | 11-03 | A Hot Bath | 1 | 3 | 3 | 1 | 4600 | 4300 |
 | 11-04 | The Ice Sculptor | 1 | 3 | 3 | 1 | 4400 | 4200 |
-| 11-05 | Winter Window | 1 | 1 | 1 | 1 | 2100 | 2000 |
+| 11-05 | Winter Window | 1 | 3 | 3 | 1 | 3700 | 3500 |
 | 11-06 | A Long Slide | 1 | 2 | 2 | 1 | 3800 | 3600 |
 | 11-07 | Cold Snap | 1 | 4 | 4 | 1 | 3700 | 3500 |
 | 11-08 | Palace Pond | 1 | 3 | 3 | 1 | 2900 | 2800 |
@@ -244,7 +244,7 @@ Each row passed both replay engines. The last column is the required three-moon 
 | 12-07 | Night Patrol | 1 | 3 | 3 | 1 | 3900 | 3800 |
 | 12-08 | Sparking Blades | 1 | 3 | 3 | 1 | 4200 | 4000 |
 | 12-09 | The Long Fall | 1 | 3 | 2 | 2 | 4300 | 4100 |
-| 12-10 | Parry | 1 | 1 | 1 | 1 | 2700 | 2600 |
+| 12-10 | Parry | 1 | 2 | 2 | 2 | 4300 | 4100 |
 | 12-11 | An Untouched Moon | 1 | 3 | 3 | 1 | 3100 | 2900 |
 | 12-12 | The Final Edge | 1 | 2 | 2 | 1 | 3500 | 3300 |
 | 12-13 | Spiral Watch | 1 | 3 | 3 | 1 | 3900 | 3800 |

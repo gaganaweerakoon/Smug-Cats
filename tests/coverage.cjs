@@ -26,7 +26,7 @@ const lines=[
 '| Completion from a fresh state | 223 wins in Node '+process.version+' and offline Chromium '+browser.engine+' |',
 '| Campaign launch records | '+sum(x=>x.r.moves.length)+' launches, '+sum(x=>+(x.r.moves.length===1))+' single-launch wins, '+sum(x=>+(x.r.remaining>0))+' wins with reserve shots |',
 '| Ability onboarding | '+unlocks.filter((i,h)=>campaign[i].r.moves[0].hero===h&&campaign[i].r.moves[0].taps.length>0).length+' of 13 first encounters use the newly unlocked ability on launch one |',
-'| Human playtesting, art integration and arena review | Pending in the full client |',
+'| Player testing | Scripted UI journey and visual samples in TEST_REPORT.md. No human study |',
 '',
 '## Limits',
 '',

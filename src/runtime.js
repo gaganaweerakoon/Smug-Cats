@@ -1,11 +1,19 @@
-const pointers=new Map(),skies=pack.bg.map(src=>{const im=new Image();im.src=src;return im})
+const pointers=new Map(),paintings=new Map()
+function sky(index){
+ if(!paintings.has(index)){
+  const im=new Image();im.src=pack.bg[index]
+  paintings.set(index,im)
+  if(paintings.size>3)paintings.delete(paintings.keys().next().value)
+ }
+ return paintings.get(index)
+}
 function fit(){
  const el=$('stage'),b=getComputedStyle(document.body)
  const l=parseFloat(b.paddingLeft),r=parseFloat(b.paddingRight),u=parseFloat(b.paddingTop),d=parseFloat(b.paddingBottom)
  const scale=Math.min((innerWidth-l-r)/1280,(innerHeight-u-d)/720)
  el.style.transform='scale('+scale+')';el.style.left=(innerWidth+l-r-1280*scale)/2+'px';el.style.top=(innerHeight+u-d-720*scale)/2+'px'
 }
-addEventListener('resize',fit);fit()
+addEventListener('resize',()=>{pointers.clear();G.aiming=G.drag=false;fit()});fit()
 function point(e){
  const b=world.getBoundingClientRect(),c=G.camera
  return [c.x+((e.clientX-b.left)*1280/b.width-640)/c.z,c.y+((e.clientY-b.top)*720/b.height-360)/c.z]
@@ -72,6 +80,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key
  if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
+ if(e.repeat&&['Enter',' ','r','R'].includes(k)){e.preventDefault();return}
  if(G.replay&&k!=='Escape'&&k!=='r')return
  if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' ')&&e.target.matches(':focus-visible'))return
  sound.init()
@@ -101,13 +110,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.scene===
 addEventListener('blur',()=>{if(G.scene==='play'&&!G.finish)pause()})
 let last=0,lastPad=0,previousButtons=[]
 function controller(now){
- const pad=navigator.getGamepads?.()[0];if(!pad)return
+ let pad
+ try{pad=navigator.getGamepads?.()[0]}catch{return}
+ if(!pad||$('cat-studio')?.open)return
  const pressed=pad.buttons.map(b=>b.pressed),key=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']
  const nav=G.scene!=='play',buttons=[...ui.querySelectorAll('button:enabled,select,input:not([hidden])')]
- for(let j of [0,1,2,9,12,13,14,15]){
+ for(let j of [0,1,2,4,5,9,12,13,14,15]){
   if(!pressed[j]||previousButtons[j]&&(j<12||now-lastPad<130))continue
   lastPad=now
-  if(j>=12&&nav){
+  if((j===4||j===5)&&!nav){
+   const choices=[...new Set(G.sim.squad)]
+   if(!G.finish)choose(choices[(choices.indexOf(G.selected)+(j===4?-1:1)+choices.length)%choices.length])
+  }else if(j===4||j===5)continue
+  else if(j>=12&&nav){
    let direction=j===12||j===14?-1:1
    buttons[(buttons.indexOf(document.activeElement)+direction+buttons.length)%buttons.length]?.focus()
   }else if(j===0&&nav)(buttons.includes(document.activeElement)?document.activeElement:ui.querySelector('.prime:enabled')||buttons[0])?.click()
@@ -117,6 +132,11 @@ function controller(now){
 }
 function frame(now){
  if(pref.low&&now-last<32)return requestAnimationFrame(frame)
+ if(!pref.low&&G.scene==='play'&&last){
+  G.debt=clamp((G.debt||0)+(now-last>30?2:-1),0,70)
+  if(G.debt>=60)G.light=true
+  if(!G.debt)G.light=false
+ }
  controller(now)
  const dt=Math.min(.08,(now-last)/1000);last=now
  if(!['pause','plan'].includes(G.scene)&&pref.motion)G.anim+=dt
@@ -125,7 +145,9 @@ function frame(now){
  }
  simulation(dt)
  const scene=G.scene,arena=['play','results','pause','plan'].includes(scene)
- drawSky(ctx,skies[G.chapter-1],{chapter:G.chapter,stage:arena?G.level.stage:1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low})
+ const backdrop=sky(G.chapter-1)
+ if(backdrop.complete&&backdrop.naturalWidth)G.currentSky=backdrop
+ drawSky(ctx,G.currentSky||sky(11),{chapter:G.chapter,stage:arena?G.level.stage:1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low||G.light})
  if(arena)drawPlay(ctx,dt)
  else if(scene==='home'){
   const g=ctx.createLinearGradient(0,0,950,0);g.addColorStop(0,'#05122aea');g.addColorStop(.52,'#061629be');g.addColorStop(1,'#04112500');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720)
@@ -135,6 +157,6 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
-Promise.all([art.hero.decode(),art.demon.decode(),demonsReady,portraitsReady,document.fonts.ready,...skies.map(s=>s.decode())]).then(()=>{
+Promise.all([art.hero.decode(),art.demon.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).decode()]).then(()=>{
  $('loading').remove();home();if(profile.warning)toast(profile.warning,5000);requestAnimationFrame(frame)
 }).catch(err=>{console.error(err);$('loading').textContent='An asset failed to load. Rebuild the game.'})

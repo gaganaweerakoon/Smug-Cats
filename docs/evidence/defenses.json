@@ -1,0 +1,258 @@
+[
+  {
+    "id": "01-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "01-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "01-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "02-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 4
+  },
+  {
+    "id": "02-16",
+    "phase": 2,
+    "fields": [
+      "silk",
+      "silk"
+    ],
+    "encounterCasts": 4
+  },
+  {
+    "id": "02-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 4
+  },
+  {
+    "id": "03-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 4
+  },
+  {
+    "id": "03-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 4
+  },
+  {
+    "id": "03-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 4
+  },
+  {
+    "id": "04-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 5
+  },
+  {
+    "id": "04-16",
+    "phase": 2,
+    "fields": [
+      "updraft",
+      "downdraft"
+    ],
+    "encounterCasts": 5
+  },
+  {
+    "id": "04-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 5
+  },
+  {
+    "id": "05-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 2
+  },
+  {
+    "id": "05-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 2
+  },
+  {
+    "id": "05-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 2
+  },
+  {
+    "id": "06-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "06-16",
+    "phase": 2,
+    "fields": [
+      "dream"
+    ],
+    "encounterCasts": 3
+  },
+  {
+    "id": "06-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "07-16",
+    "phase": 1,
+    "fields": [
+      "sash"
+    ],
+    "encounterCasts": 8
+  },
+  {
+    "id": "07-16",
+    "phase": 2,
+    "fields": [
+      "venom"
+    ],
+    "encounterCasts": 8
+  },
+  {
+    "id": "07-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 8
+  },
+  {
+    "id": "08-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "08-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "08-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "09-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 12
+  },
+  {
+    "id": "09-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 12
+  },
+  {
+    "id": "09-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 12
+  },
+  {
+    "id": "10-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "10-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "10-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 3
+  },
+  {
+    "id": "11-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 2
+  },
+  {
+    "id": "11-16",
+    "phase": 2,
+    "fields": [
+      "frost"
+    ],
+    "encounterCasts": 2
+  },
+  {
+    "id": "11-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 2
+  },
+  {
+    "id": "12-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 5
+  },
+  {
+    "id": "12-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 5
+  },
+  {
+    "id": "12-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 5
+  },
+  {
+    "id": "13-16",
+    "phase": 1,
+    "fields": [],
+    "encounterCasts": 8
+  },
+  {
+    "id": "13-16",
+    "phase": 2,
+    "fields": [],
+    "encounterCasts": 8
+  },
+  {
+    "id": "13-16",
+    "phase": 3,
+    "fields": [],
+    "encounterCasts": 8
+  },
+  {
+    "id": "13-16",
+    "phase": 4,
+    "fields": [
+      "eclipse"
+    ],
+    "encounterCasts": 8
+  }
+]

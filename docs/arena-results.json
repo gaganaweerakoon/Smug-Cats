@@ -129,11 +129,14 @@
   "backgrounds": {
     "1": true,
     "2": true,
+    "3": true,
     "4": true,
     "5": true,
+    "6": true,
     "7": true,
     "8": true,
     "9": true,
+    "10": true,
     "11": true,
     "12": true,
     "13": true
@@ -162,8 +165,8 @@
       "chain": 2
     },
     "totalFrames": 3038,
-    "medianMs": 5.7000000001862645,
-    "p95Ms": 9.599999999627471
+    "medianMs": 6.900000000023283,
+    "p95Ms": 13.099999999976717
   },
   "faults": []
 }

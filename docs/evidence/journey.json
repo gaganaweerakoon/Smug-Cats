@@ -1,0 +1,2375 @@
+{
+  "engine": "158.0.8127.0",
+  "durationMs": 49389,
+  "clock": "virtual RAF +80ms per paint",
+  "final": [
+    208,
+    624,
+    223
+  ],
+  "challenges": {
+    "rush": 138300,
+    "rushCount": 13,
+    "endless": 82900,
+    "endlessCount": 18,
+    "charm": true,
+    "badges": [
+      "First dent",
+      "Quiet paws",
+      "Bell keeper",
+      "Moon collector",
+      "star-1",
+      "star-2",
+      "star-6",
+      "star-4",
+      "All aboard",
+      "star-3",
+      "Full house",
+      "star-10",
+      "star-12",
+      "star-5",
+      "star-7",
+      "star-8",
+      "star-11",
+      "Breakfast time",
+      "Perfect orbit",
+      "star-0",
+      "Master stroke",
+      "star-9",
+      "Second wind",
+      "Demolition crew"
+    ]
+  },
+  "faults": [],
+  "log": [
+    {
+      "id": "01-01",
+      "phases": 1,
+      "ticks": 48,
+      "score": 3600,
+      "remaining": 2,
+      "roster": 1,
+      "casts": [
+        0
+      ]
+    },
+    {
+      "id": "01-02",
+      "phases": 1,
+      "ticks": 47,
+      "score": 3600,
+      "remaining": 2,
+      "roster": 1,
+      "casts": []
+    },
+    {
+      "id": "01-03",
+      "phases": 1,
+      "ticks": 43,
+      "score": 3100,
+      "remaining": 2,
+      "roster": 1,
+      "casts": []
+    },
+    {
+      "id": "01-04",
+      "phases": 1,
+      "ticks": 182,
+      "score": 4400,
+      "remaining": 2,
+      "roster": 2,
+      "casts": []
+    },
+    {
+      "id": "01-05",
+      "phases": 1,
+      "ticks": 33,
+      "score": 4200,
+      "remaining": 3,
+      "roster": 2,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "01-06",
+      "phases": 1,
+      "ticks": 38,
+      "score": 3600,
+      "remaining": 2,
+      "roster": 2,
+      "casts": []
+    },
+    {
+      "id": "01-07",
+      "phases": 1,
+      "ticks": 48,
+      "score": 3700,
+      "remaining": 2,
+      "roster": 2,
+      "casts": []
+    },
+    {
+      "id": "01-08",
+      "phases": 1,
+      "ticks": 59,
+      "score": 7800,
+      "remaining": 4,
+      "roster": 2,
+      "casts": []
+    },
+    {
+      "id": "01-09",
+      "phases": 1,
+      "ticks": 185,
+      "score": 3600,
+      "remaining": 2,
+      "roster": 2,
+      "casts": [
+        0
+      ]
+    },
+    {
+      "id": "01-10",
+      "phases": 1,
+      "ticks": 173,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 3,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "01-11",
+      "phases": 1,
+      "ticks": 29,
+      "score": 5200,
+      "remaining": 3,
+      "roster": 3,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "01-12",
+      "phases": 1,
+      "ticks": 170,
+      "score": 4100,
+      "remaining": 2,
+      "roster": 3,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "01-13",
+      "phases": 1,
+      "ticks": 223,
+      "score": 4500,
+      "remaining": 2,
+      "roster": 3,
+      "casts": []
+    },
+    {
+      "id": "01-14",
+      "phases": 1,
+      "ticks": 80,
+      "score": 4600,
+      "remaining": 3,
+      "roster": 3,
+      "casts": []
+    },
+    {
+      "id": "01-15",
+      "phases": 1,
+      "ticks": 226,
+      "score": 6400,
+      "remaining": 3,
+      "roster": 3,
+      "casts": [
+        0
+      ]
+    },
+    {
+      "id": "01-16",
+      "phases": 3,
+      "ticks": 202,
+      "score": 10700,
+      "remaining": 4,
+      "roster": 4,
+      "casts": []
+    },
+    {
+      "id": "02-01",
+      "phases": 1,
+      "ticks": 41,
+      "score": 4200,
+      "remaining": 3,
+      "roster": 4,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "02-02",
+      "phases": 1,
+      "ticks": 68,
+      "score": 3600,
+      "remaining": 2,
+      "roster": 4,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "02-03",
+      "phases": 1,
+      "ticks": 268,
+      "score": 4400,
+      "remaining": 3,
+      "roster": 4,
+      "casts": []
+    },
+    {
+      "id": "02-04",
+      "phases": 1,
+      "ticks": 114,
+      "score": 6300,
+      "remaining": 3,
+      "roster": 4,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "02-05",
+      "phases": 1,
+      "ticks": 198,
+      "score": 3400,
+      "remaining": 2,
+      "roster": 4,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "02-06",
+      "phases": 1,
+      "ticks": 101,
+      "score": 5400,
+      "remaining": 3,
+      "roster": 4,
+      "casts": []
+    },
+    {
+      "id": "02-07",
+      "phases": 1,
+      "ticks": 303,
+      "score": 4500,
+      "remaining": 2,
+      "roster": 5,
+      "casts": []
+    },
+    {
+      "id": "02-08",
+      "phases": 1,
+      "ticks": 153,
+      "score": 4000,
+      "remaining": 2,
+      "roster": 5,
+      "casts": [
+        4
+      ]
+    },
+    {
+      "id": "02-09",
+      "phases": 1,
+      "ticks": 104,
+      "score": 5000,
+      "remaining": 3,
+      "roster": 5,
+      "casts": []
+    },
+    {
+      "id": "02-10",
+      "phases": 1,
+      "ticks": 89,
+      "score": 4300,
+      "remaining": 3,
+      "roster": 5,
+      "casts": []
+    },
+    {
+      "id": "02-11",
+      "phases": 1,
+      "ticks": 282,
+      "score": 3500,
+      "remaining": 2,
+      "roster": 5,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "02-12",
+      "phases": 1,
+      "ticks": 274,
+      "score": 4500,
+      "remaining": 2,
+      "roster": 5,
+      "casts": []
+    },
+    {
+      "id": "02-13",
+      "phases": 1,
+      "ticks": 346,
+      "score": 6500,
+      "remaining": 3,
+      "roster": 5,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "02-14",
+      "phases": 1,
+      "ticks": 200,
+      "score": 4300,
+      "remaining": 3,
+      "roster": 5,
+      "casts": []
+    },
+    {
+      "id": "02-15",
+      "phases": 1,
+      "ticks": 167,
+      "score": 5400,
+      "remaining": 3,
+      "roster": 5,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "02-16",
+      "phases": 3,
+      "ticks": 753,
+      "score": 9500,
+      "remaining": 3,
+      "roster": 6,
+      "casts": []
+    },
+    {
+      "id": "03-01",
+      "phases": 1,
+      "ticks": 124,
+      "score": 5300,
+      "remaining": 3,
+      "roster": 6,
+      "casts": [
+        5
+      ]
+    },
+    {
+      "id": "03-02",
+      "phases": 1,
+      "ticks": 295,
+      "score": 4700,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "03-03",
+      "phases": 1,
+      "ticks": 36,
+      "score": 3600,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "03-04",
+      "phases": 1,
+      "ticks": 146,
+      "score": 4100,
+      "remaining": 2,
+      "roster": 6,
+      "casts": []
+    },
+    {
+      "id": "03-05",
+      "phases": 1,
+      "ticks": 30,
+      "score": 3200,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "03-06",
+      "phases": 1,
+      "ticks": 413,
+      "score": 4900,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "03-07",
+      "phases": 1,
+      "ticks": 396,
+      "score": 6200,
+      "remaining": 3,
+      "roster": 6,
+      "casts": []
+    },
+    {
+      "id": "03-08",
+      "phases": 1,
+      "ticks": 279,
+      "score": 4200,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "03-09",
+      "phases": 1,
+      "ticks": 334,
+      "score": 7100,
+      "remaining": 3,
+      "roster": 6,
+      "casts": []
+    },
+    {
+      "id": "03-10",
+      "phases": 1,
+      "ticks": 293,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        5,
+        1
+      ]
+    },
+    {
+      "id": "03-11",
+      "phases": 1,
+      "ticks": 283,
+      "score": 3300,
+      "remaining": 2,
+      "roster": 6,
+      "casts": []
+    },
+    {
+      "id": "03-12",
+      "phases": 1,
+      "ticks": 199,
+      "score": 5100,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "03-13",
+      "phases": 1,
+      "ticks": 285,
+      "score": 6300,
+      "remaining": 3,
+      "roster": 6,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "03-14",
+      "phases": 1,
+      "ticks": 309,
+      "score": 4900,
+      "remaining": 3,
+      "roster": 6,
+      "casts": []
+    },
+    {
+      "id": "03-15",
+      "phases": 1,
+      "ticks": 505,
+      "score": 5300,
+      "remaining": 2,
+      "roster": 6,
+      "casts": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "03-16",
+      "phases": 3,
+      "ticks": 557,
+      "score": 10200,
+      "remaining": 4,
+      "roster": 7,
+      "casts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "04-01",
+      "phases": 1,
+      "ticks": 50,
+      "score": 6800,
+      "remaining": 3,
+      "roster": 7,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "04-02",
+      "phases": 1,
+      "ticks": 195,
+      "score": 5900,
+      "remaining": 3,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-03",
+      "phases": 1,
+      "ticks": 215,
+      "score": 4200,
+      "remaining": 2,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-04",
+      "phases": 1,
+      "ticks": 290,
+      "score": 4000,
+      "remaining": 2,
+      "roster": 7,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "04-05",
+      "phases": 1,
+      "ticks": 110,
+      "score": 3200,
+      "remaining": 2,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-06",
+      "phases": 1,
+      "ticks": 424,
+      "score": 3900,
+      "remaining": 2,
+      "roster": 7,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "04-07",
+      "phases": 1,
+      "ticks": 255,
+      "score": 6500,
+      "remaining": 3,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-08",
+      "phases": 1,
+      "ticks": 181,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 7,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "04-09",
+      "phases": 1,
+      "ticks": 276,
+      "score": 5000,
+      "remaining": 3,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-10",
+      "phases": 1,
+      "ticks": 135,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 7,
+      "casts": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "04-11",
+      "phases": 1,
+      "ticks": 361,
+      "score": 3200,
+      "remaining": 2,
+      "roster": 7,
+      "casts": [
+        4
+      ]
+    },
+    {
+      "id": "04-12",
+      "phases": 1,
+      "ticks": 282,
+      "score": 4200,
+      "remaining": 2,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-13",
+      "phases": 1,
+      "ticks": 509,
+      "score": 4400,
+      "remaining": 2,
+      "roster": 7,
+      "casts": []
+    },
+    {
+      "id": "04-14",
+      "phases": 1,
+      "ticks": 426,
+      "score": 3400,
+      "remaining": 2,
+      "roster": 7,
+      "casts": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "04-15",
+      "phases": 1,
+      "ticks": 351,
+      "score": 6200,
+      "remaining": 3,
+      "roster": 7,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "04-16",
+      "phases": 3,
+      "ticks": 585,
+      "score": 8300,
+      "remaining": 3,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-01",
+      "phases": 1,
+      "ticks": 401,
+      "score": 5200,
+      "remaining": 3,
+      "roster": 8,
+      "casts": [
+        7
+      ]
+    },
+    {
+      "id": "05-02",
+      "phases": 1,
+      "ticks": 228,
+      "score": 3300,
+      "remaining": 2,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-03",
+      "phases": 1,
+      "ticks": 52,
+      "score": 5700,
+      "remaining": 3,
+      "roster": 8,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "05-04",
+      "phases": 1,
+      "ticks": 237,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-05",
+      "phases": 1,
+      "ticks": 175,
+      "score": 3900,
+      "remaining": 2,
+      "roster": 8,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "05-06",
+      "phases": 1,
+      "ticks": 293,
+      "score": 5200,
+      "remaining": 3,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-07",
+      "phases": 1,
+      "ticks": 280,
+      "score": 5400,
+      "remaining": 3,
+      "roster": 8,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "05-08",
+      "phases": 1,
+      "ticks": 249,
+      "score": 7200,
+      "remaining": 3,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-09",
+      "phases": 1,
+      "ticks": 221,
+      "score": 4400,
+      "remaining": 3,
+      "roster": 8,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "05-10",
+      "phases": 1,
+      "ticks": 217,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 8,
+      "casts": [
+        4
+      ]
+    },
+    {
+      "id": "05-11",
+      "phases": 1,
+      "ticks": 214,
+      "score": 3300,
+      "remaining": 2,
+      "roster": 8,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "05-12",
+      "phases": 1,
+      "ticks": 309,
+      "score": 4500,
+      "remaining": 2,
+      "roster": 8,
+      "casts": [
+        4
+      ]
+    },
+    {
+      "id": "05-13",
+      "phases": 1,
+      "ticks": 387,
+      "score": 5200,
+      "remaining": 2,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-14",
+      "phases": 1,
+      "ticks": 372,
+      "score": 5900,
+      "remaining": 3,
+      "roster": 8,
+      "casts": [
+        5
+      ]
+    },
+    {
+      "id": "05-15",
+      "phases": 1,
+      "ticks": 196,
+      "score": 4900,
+      "remaining": 3,
+      "roster": 8,
+      "casts": []
+    },
+    {
+      "id": "05-16",
+      "phases": 3,
+      "ticks": 531,
+      "score": 10600,
+      "remaining": 4,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-01",
+      "phases": 1,
+      "ticks": 126,
+      "score": 5400,
+      "remaining": 3,
+      "roster": 9,
+      "casts": [
+        8
+      ]
+    },
+    {
+      "id": "06-02",
+      "phases": 1,
+      "ticks": 143,
+      "score": 3200,
+      "remaining": 2,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-03",
+      "phases": 1,
+      "ticks": 221,
+      "score": 4800,
+      "remaining": 2,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-04",
+      "phases": 1,
+      "ticks": 408,
+      "score": 5500,
+      "remaining": 2,
+      "roster": 9,
+      "casts": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "06-05",
+      "phases": 1,
+      "ticks": 272,
+      "score": 3300,
+      "remaining": 2,
+      "roster": 9,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "06-06",
+      "phases": 1,
+      "ticks": 123,
+      "score": 3800,
+      "remaining": 2,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-07",
+      "phases": 1,
+      "ticks": 410,
+      "score": 4700,
+      "remaining": 2,
+      "roster": 9,
+      "casts": [
+        7
+      ]
+    },
+    {
+      "id": "06-08",
+      "phases": 1,
+      "ticks": 355,
+      "score": 4800,
+      "remaining": 3,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-09",
+      "phases": 1,
+      "ticks": 367,
+      "score": 3500,
+      "remaining": 2,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-10",
+      "phases": 1,
+      "ticks": 274,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 9,
+      "casts": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": "06-11",
+      "phases": 1,
+      "ticks": 347,
+      "score": 3900,
+      "remaining": 2,
+      "roster": 9,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "06-12",
+      "phases": 1,
+      "ticks": 179,
+      "score": 5200,
+      "remaining": 2,
+      "roster": 9,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "06-13",
+      "phases": 1,
+      "ticks": 475,
+      "score": 4600,
+      "remaining": 2,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-14",
+      "phases": 1,
+      "ticks": 270,
+      "score": 6100,
+      "remaining": 3,
+      "roster": 9,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "06-15",
+      "phases": 1,
+      "ticks": 593,
+      "score": 3900,
+      "remaining": 2,
+      "roster": 9,
+      "casts": []
+    },
+    {
+      "id": "06-16",
+      "phases": 3,
+      "ticks": 1127,
+      "score": 10100,
+      "remaining": 4,
+      "roster": 10,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "07-01",
+      "phases": 1,
+      "ticks": 280,
+      "score": 3800,
+      "remaining": 2,
+      "roster": 10,
+      "casts": [
+        9,
+        6
+      ]
+    },
+    {
+      "id": "07-02",
+      "phases": 1,
+      "ticks": 306,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 10,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "07-03",
+      "phases": 1,
+      "ticks": 192,
+      "score": 5500,
+      "remaining": 3,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-04",
+      "phases": 1,
+      "ticks": 307,
+      "score": 5500,
+      "remaining": 3,
+      "roster": 10,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "07-05",
+      "phases": 1,
+      "ticks": 66,
+      "score": 4300,
+      "remaining": 3,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-06",
+      "phases": 1,
+      "ticks": 271,
+      "score": 10900,
+      "remaining": 4,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-07",
+      "phases": 1,
+      "ticks": 277,
+      "score": 5200,
+      "remaining": 3,
+      "roster": 10,
+      "casts": [
+        8
+      ]
+    },
+    {
+      "id": "07-08",
+      "phases": 1,
+      "ticks": 447,
+      "score": 3900,
+      "remaining": 2,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-09",
+      "phases": 1,
+      "ticks": 289,
+      "score": 3800,
+      "remaining": 2,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-10",
+      "phases": 1,
+      "ticks": 91,
+      "score": 5300,
+      "remaining": 3,
+      "roster": 10,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "07-11",
+      "phases": 1,
+      "ticks": 270,
+      "score": 6200,
+      "remaining": 3,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-12",
+      "phases": 1,
+      "ticks": 225,
+      "score": 5200,
+      "remaining": 3,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-13",
+      "phases": 1,
+      "ticks": 507,
+      "score": 4700,
+      "remaining": 2,
+      "roster": 10,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "07-14",
+      "phases": 1,
+      "ticks": 273,
+      "score": 6600,
+      "remaining": 3,
+      "roster": 10,
+      "casts": []
+    },
+    {
+      "id": "07-15",
+      "phases": 1,
+      "ticks": 277,
+      "score": 5300,
+      "remaining": 3,
+      "roster": 10,
+      "casts": [
+        2,
+        9
+      ]
+    },
+    {
+      "id": "07-16",
+      "phases": 3,
+      "ticks": 774,
+      "score": 11900,
+      "remaining": 3,
+      "roster": 11,
+      "casts": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "08-01",
+      "phases": 1,
+      "ticks": 281,
+      "score": 5100,
+      "remaining": 3,
+      "roster": 11,
+      "casts": [
+        10
+      ]
+    },
+    {
+      "id": "08-02",
+      "phases": 1,
+      "ticks": 144,
+      "score": 8000,
+      "remaining": 4,
+      "roster": 11,
+      "casts": [
+        10
+      ]
+    },
+    {
+      "id": "08-03",
+      "phases": 1,
+      "ticks": 170,
+      "score": 5200,
+      "remaining": 3,
+      "roster": 11,
+      "casts": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "08-04",
+      "phases": 1,
+      "ticks": 292,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 11,
+      "casts": []
+    },
+    {
+      "id": "08-05",
+      "phases": 1,
+      "ticks": 46,
+      "score": 3200,
+      "remaining": 2,
+      "roster": 11,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "08-06",
+      "phases": 1,
+      "ticks": 305,
+      "score": 4200,
+      "remaining": 2,
+      "roster": 11,
+      "casts": [
+        10,
+        1
+      ]
+    },
+    {
+      "id": "08-07",
+      "phases": 1,
+      "ticks": 226,
+      "score": 5500,
+      "remaining": 3,
+      "roster": 11,
+      "casts": []
+    },
+    {
+      "id": "08-08",
+      "phases": 1,
+      "ticks": 276,
+      "score": 6900,
+      "remaining": 3,
+      "roster": 11,
+      "casts": []
+    },
+    {
+      "id": "08-09",
+      "phases": 1,
+      "ticks": 205,
+      "score": 5000,
+      "remaining": 3,
+      "roster": 11,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "08-10",
+      "phases": 1,
+      "ticks": 253,
+      "score": 3800,
+      "remaining": 2,
+      "roster": 11,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "08-11",
+      "phases": 1,
+      "ticks": 290,
+      "score": 3400,
+      "remaining": 2,
+      "roster": 11,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "08-12",
+      "phases": 1,
+      "ticks": 170,
+      "score": 6200,
+      "remaining": 3,
+      "roster": 11,
+      "casts": [
+        10
+      ]
+    },
+    {
+      "id": "08-13",
+      "phases": 1,
+      "ticks": 468,
+      "score": 4400,
+      "remaining": 2,
+      "roster": 11,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "08-14",
+      "phases": 1,
+      "ticks": 237,
+      "score": 4000,
+      "remaining": 2,
+      "roster": 11,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "08-15",
+      "phases": 1,
+      "ticks": 445,
+      "score": 3900,
+      "remaining": 2,
+      "roster": 11,
+      "casts": []
+    },
+    {
+      "id": "08-16",
+      "phases": 3,
+      "ticks": 1082,
+      "score": 10500,
+      "remaining": 3,
+      "roster": 12,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "09-01",
+      "phases": 1,
+      "ticks": 240,
+      "score": 5700,
+      "remaining": 2,
+      "roster": 12,
+      "casts": [
+        11
+      ]
+    },
+    {
+      "id": "09-02",
+      "phases": 1,
+      "ticks": 284,
+      "score": 5200,
+      "remaining": 2,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-03",
+      "phases": 1,
+      "ticks": 506,
+      "score": 3800,
+      "remaining": 1,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-04",
+      "phases": 1,
+      "ticks": 327,
+      "score": 4100,
+      "remaining": 2,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-05",
+      "phases": 1,
+      "ticks": 293,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 12,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "09-06",
+      "phases": 1,
+      "ticks": 182,
+      "score": 2200,
+      "remaining": 1,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-07",
+      "phases": 1,
+      "ticks": 666,
+      "score": 3800,
+      "remaining": 1,
+      "roster": 12,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "09-08",
+      "phases": 1,
+      "ticks": 129,
+      "score": 6100,
+      "remaining": 2,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-09",
+      "phases": 1,
+      "ticks": 294,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-10",
+      "phases": 1,
+      "ticks": 383,
+      "score": 3300,
+      "remaining": 1,
+      "roster": 12,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "09-11",
+      "phases": 1,
+      "ticks": 518,
+      "score": 2400,
+      "remaining": 1,
+      "roster": 12,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "09-12",
+      "phases": 1,
+      "ticks": 282,
+      "score": 3400,
+      "remaining": 1,
+      "roster": 12,
+      "casts": [
+        11,
+        1
+      ]
+    },
+    {
+      "id": "09-13",
+      "phases": 1,
+      "ticks": 313,
+      "score": 4900,
+      "remaining": 2,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-14",
+      "phases": 1,
+      "ticks": 273,
+      "score": 5300,
+      "remaining": 2,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-15",
+      "phases": 1,
+      "ticks": 659,
+      "score": 3800,
+      "remaining": 1,
+      "roster": 12,
+      "casts": []
+    },
+    {
+      "id": "09-16",
+      "phases": 3,
+      "ticks": 963,
+      "score": 11400,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "10-01",
+      "phases": 1,
+      "ticks": 59,
+      "score": 2100,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        12
+      ]
+    },
+    {
+      "id": "10-02",
+      "phases": 1,
+      "ticks": 293,
+      "score": 2700,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        12,
+        7
+      ]
+    },
+    {
+      "id": "10-03",
+      "phases": 1,
+      "ticks": 276,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "10-04",
+      "phases": 1,
+      "ticks": 257,
+      "score": 3900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "10-05",
+      "phases": 1,
+      "ticks": 285,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        11
+      ]
+    },
+    {
+      "id": "10-06",
+      "phases": 1,
+      "ticks": 343,
+      "score": 2900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        12,
+        4
+      ]
+    },
+    {
+      "id": "10-07",
+      "phases": 1,
+      "ticks": 592,
+      "score": 3200,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "10-08",
+      "phases": 1,
+      "ticks": 182,
+      "score": 2900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "10-09",
+      "phases": 1,
+      "ticks": 304,
+      "score": 3300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "10-10",
+      "phases": 1,
+      "ticks": 286,
+      "score": 3400,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2,
+        12
+      ]
+    },
+    {
+      "id": "10-11",
+      "phases": 1,
+      "ticks": 262,
+      "score": 2400,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "10-12",
+      "phases": 1,
+      "ticks": 266,
+      "score": 4800,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        8,
+        6
+      ]
+    },
+    {
+      "id": "10-13",
+      "phases": 1,
+      "ticks": 487,
+      "score": 3500,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "10-14",
+      "phases": 1,
+      "ticks": 466,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "10-15",
+      "phases": 1,
+      "ticks": 290,
+      "score": 3800,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "10-16",
+      "phases": 3,
+      "ticks": 733,
+      "score": 10600,
+      "remaining": 4,
+      "roster": 13,
+      "casts": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "11-01",
+      "phases": 1,
+      "ticks": 291,
+      "score": 5300,
+      "remaining": 2,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "11-02",
+      "phases": 1,
+      "ticks": 486,
+      "score": 4500,
+      "remaining": 2,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "11-03",
+      "phases": 1,
+      "ticks": 281,
+      "score": 4600,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "11-04",
+      "phases": 1,
+      "ticks": 493,
+      "score": 4400,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "11-05",
+      "phases": 1,
+      "ticks": 468,
+      "score": 3700,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "11-06",
+      "phases": 1,
+      "ticks": 296,
+      "score": 3800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "11-07",
+      "phases": 1,
+      "ticks": 720,
+      "score": 3700,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "11-08",
+      "phases": 1,
+      "ticks": 380,
+      "score": 2900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "11-09",
+      "phases": 1,
+      "ticks": 373,
+      "score": 3000,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "11-10",
+      "phases": 1,
+      "ticks": 547,
+      "score": 3100,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        11
+      ]
+    },
+    {
+      "id": "11-11",
+      "phases": 1,
+      "ticks": 377,
+      "score": 5500,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": "11-12",
+      "phases": 1,
+      "ticks": 145,
+      "score": 2900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "11-13",
+      "phases": 1,
+      "ticks": 432,
+      "score": 3800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "11-14",
+      "phases": 1,
+      "ticks": 508,
+      "score": 5400,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "11-15",
+      "phases": 1,
+      "ticks": 294,
+      "score": 5800,
+      "remaining": 2,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "11-16",
+      "phases": 3,
+      "ticks": 882,
+      "score": 11100,
+      "remaining": 4,
+      "roster": 13,
+      "casts": [
+        5,
+        1
+      ]
+    },
+    {
+      "id": "12-01",
+      "phases": 1,
+      "ticks": 277,
+      "score": 3400,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "12-02",
+      "phases": 1,
+      "ticks": 326,
+      "score": 2900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "12-03",
+      "phases": 1,
+      "ticks": 288,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "12-04",
+      "phases": 1,
+      "ticks": 392,
+      "score": 3600,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "12-05",
+      "phases": 1,
+      "ticks": 526,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        4
+      ]
+    },
+    {
+      "id": "12-06",
+      "phases": 1,
+      "ticks": 702,
+      "score": 3000,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "12-07",
+      "phases": 1,
+      "ticks": 399,
+      "score": 3900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "12-08",
+      "phases": 1,
+      "ticks": 413,
+      "score": 4200,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "12-09",
+      "phases": 1,
+      "ticks": 280,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "12-10",
+      "phases": 1,
+      "ticks": 242,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        5
+      ]
+    },
+    {
+      "id": "12-11",
+      "phases": 1,
+      "ticks": 442,
+      "score": 3100,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2,
+        11
+      ]
+    },
+    {
+      "id": "12-12",
+      "phases": 1,
+      "ticks": 417,
+      "score": 3500,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        8
+      ]
+    },
+    {
+      "id": "12-13",
+      "phases": 1,
+      "ticks": 512,
+      "score": 3900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "12-14",
+      "phases": 1,
+      "ticks": 392,
+      "score": 4900,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "12-15",
+      "phases": 1,
+      "ticks": 503,
+      "score": 4600,
+      "remaining": 2,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "12-16",
+      "phases": 3,
+      "ticks": 877,
+      "score": 10300,
+      "remaining": 4,
+      "roster": 13,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "13-01",
+      "phases": 1,
+      "ticks": 384,
+      "score": 3500,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "13-02",
+      "phases": 1,
+      "ticks": 504,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "13-03",
+      "phases": 1,
+      "ticks": 346,
+      "score": 2700,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        1,
+        12
+      ]
+    },
+    {
+      "id": "13-04",
+      "phases": 1,
+      "ticks": 585,
+      "score": 3700,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "13-05",
+      "phases": 1,
+      "ticks": 255,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "13-06",
+      "phases": 1,
+      "ticks": 629,
+      "score": 3000,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "id": "13-07",
+      "phases": 1,
+      "ticks": 328,
+      "score": 4800,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        5
+      ]
+    },
+    {
+      "id": "13-08",
+      "phases": 1,
+      "ticks": 438,
+      "score": 3300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        12
+      ]
+    },
+    {
+      "id": "13-09",
+      "phases": 1,
+      "ticks": 285,
+      "score": 3200,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "13-10",
+      "phases": 1,
+      "ticks": 505,
+      "score": 3900,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "13-11",
+      "phases": 1,
+      "ticks": 108,
+      "score": 4500,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        5
+      ]
+    },
+    {
+      "id": "13-12",
+      "phases": 1,
+      "ticks": 310,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "13-13",
+      "phases": 1,
+      "ticks": 282,
+      "score": 3400,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6,
+        5
+      ]
+    },
+    {
+      "id": "13-14",
+      "phases": 1,
+      "ticks": 202,
+      "score": 6100,
+      "remaining": 3,
+      "roster": 13,
+      "casts": []
+    },
+    {
+      "id": "13-15",
+      "phases": 1,
+      "ticks": 181,
+      "score": 5100,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "13-16",
+      "phases": 4,
+      "ticks": 1750,
+      "score": 13100,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        1,
+        6,
+        2,
+        5,
+        3,
+        10
+      ]
+    },
+    {
+      "id": "trial-0",
+      "phases": 1,
+      "ticks": 245,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        0
+      ]
+    },
+    {
+      "id": "trial-1",
+      "phases": 1,
+      "ticks": 279,
+      "score": 5500,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        1
+      ]
+    },
+    {
+      "id": "trial-2",
+      "phases": 1,
+      "ticks": 123,
+      "score": 3300,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        2
+      ]
+    },
+    {
+      "id": "trial-3",
+      "phases": 1,
+      "ticks": 51,
+      "score": 4300,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        3
+      ]
+    },
+    {
+      "id": "trial-4",
+      "phases": 1,
+      "ticks": 318,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        4
+      ]
+    },
+    {
+      "id": "trial-5",
+      "phases": 1,
+      "ticks": 78,
+      "score": 4300,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        5
+      ]
+    },
+    {
+      "id": "trial-6",
+      "phases": 1,
+      "ticks": 96,
+      "score": 8200,
+      "remaining": 4,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "trial-7",
+      "phases": 1,
+      "ticks": 140,
+      "score": 6100,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        7
+      ]
+    },
+    {
+      "id": "trial-8",
+      "phases": 1,
+      "ticks": 531,
+      "score": 2300,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        8
+      ]
+    },
+    {
+      "id": "trial-9",
+      "phases": 1,
+      "ticks": 278,
+      "score": 2200,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        9
+      ]
+    },
+    {
+      "id": "trial-10",
+      "phases": 1,
+      "ticks": 262,
+      "score": 3700,
+      "remaining": 2,
+      "roster": 13,
+      "casts": [
+        10
+      ]
+    },
+    {
+      "id": "trial-11",
+      "phases": 1,
+      "ticks": 124,
+      "score": 7300,
+      "remaining": 3,
+      "roster": 13,
+      "casts": [
+        11
+      ]
+    },
+    {
+      "id": "trial-12",
+      "phases": 1,
+      "ticks": 202,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        12
+      ]
+    },
+    {
+      "id": "extra-0",
+      "phases": 1,
+      "ticks": 418,
+      "score": 3400,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        6
+      ]
+    },
+    {
+      "id": "extra-1",
+      "phases": 1,
+      "ticks": 381,
+      "score": 2800,
+      "remaining": 1,
+      "roster": 13,
+      "casts": [
+        7
+      ]
+    }
+  ]
+}

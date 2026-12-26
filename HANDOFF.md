@@ -1,37 +1,16 @@
-# Development handoff · 26 December 2026
+# Smug Cats · private playable handoff
 
-## First next task
+## Current state
 
-Implement the campaign unlock boundary in src/menu.js and src/play.js. Keep the current open selector as an explicit authoring option. Start a fresh profile at 01-01, verify the hero unlock milestones defined in src/levels.js, prevent locked chapter, duel and trial access during normal play, then verify advancement, replay and recovery from a second browser session. Cover the 01-16 to 02-01 transition, both chapter 7 heads, and 13-16 to the ending. Preserve the recorded physics solutions. Do not restart the project.
+This is a local continuation of gaganaweerakoon/Smug-Cats main at 84e2bcaf72138f8d4ddad5f7fac81c4f61890445. No changes were pushed. Keep the current tree. Do not extract the historical recovery archive over it. The source package excludes that obsolete ZIP.
 
-## Current implementation
+Build with Node 24 and npm 11 using `npm ci` and `npm run build`. Open dist/Smug-Cats.html. Use docs/BUILD.md for the complete verification sequence and details on the isolated #authoring selector. Save via the title slot menu before moving the file.
 
-The root checkout builds a self-contained playable HTML. The previous pause left build.cjs referring to missing menu and runtime scripts. This checkpoint supplies those two scripts for direct stage, duel and mastery selection, launch controls, aim, ability activation, pause, restart, options and results. The stage list is deliberately open for QA. An earlier archive is preserved in the initial GitHub commit. Never overwrite the live tree with that older archive.
+- src/menu.js owns story, world and portraits. src/modes.js owns challenge setup, save management, recovery, honors and options. src/hud.js owns HUD, results, numeric shot controls and action dispatch. src/play.js owns admission, scoring, progression, camera and fixed steps. src/runtime.js owns browser input, visual time and lazy scenery.
+- src/signatures.js, src/arena.js and src/audio.js own the cast motifs, combat effects and original cues. The 12 orange heads and boar painter remain intact in src/heads.js. Supplied PNGs are keyed by name. Daki and Gyutaro appear together, with Kaigaku and Nakime outside the main road.
+- src/levels.js, src/ratings.js and src/sim.js define content, thresholds, defense fields and simulation. Seven levels changed. Historical inputs are preserved separately. Regenerate related evidence if changing physics. See docs/CHANGELOG.md and docs/LEVEL_COVERAGE.md.
+- tests/journey.cjs takes an empty profile to credits, earns all 624 moons, clears all 13 trials and two special fights and tests no-dots rush, endless rotation and persistence. tests/client.cjs covers normal browser input, loss, recovery and restarts. tests/equivalence.cjs compares simulated worlds. The full test report and limitations live in docs.
 
-- src/levels.js and src/ratings.js contain 208 stages, 13 multi-phase finales, 13 solo trials, two optional encounters and four practice builders. The first 12 finales have three phases each and Muzan has four. See docs/LEVEL_AUTHORING.md, docs/LEVEL_COVERAGE.md and docs/solutions.json.
-- src/sim.js owns Planck state, materials, enemy decisions, powers, breakage, scoring and turn transitions. src/play.js owns the fixed-step client loop, profile updates and camera. src/arena.js and src/scenery.js render destruction, enemies, a ceremonial launcher, weather and 13 environments. src/audio.js uses four original instrumentals created for this project and local procedural effects. Keep the font license files.
-- src/heads.js and assets/hero.jpg are unchanged. src/demons.js routes every non-hero slot to the corresponding supplied transparent PNG. It uses one positive scale on both axes, with no flip, color adjustment or redrawing. Same renderer for gameplay, selector, standalone viewer and workshop. Chapter 7 phases 2 and 3 distinguish both heads by spawn position. See docs/HEADS.md for indices. Sprite sources are recorded by checksum in docs/sprites.sha256.
-- src/studio.js supports optional per-device PNG overrides. src/profile.js validates, migrates and recovers local progress. The profile module supports export/import and multiple slots, but those controls have not yet been integrated into this menu. The separate authoring tool is tools/editor.html.
+## Next concrete task
 
-## Checks actually run
-
-Linux x86-64, Node 24.24.0, npm 11.21.3 and headless Chromium 158.0.8127.0. See README.md for commands.
-
-| Check | Observed result |
-| --- | --- |
-| Physics and profiles | 44 physics fixtures and 9 profile fixtures passed |
-| Content checks | 13 chapters, 208 stages, 13 bosses, 250 phase starts including side content, 223 distinct layout and input signatures |
-| Solution replay | 223/223 wins in Node and offline Chromium, matching ticks, reserves and scores. Includes 208 campaign stages, 13 mastery and two specials |
-| Corrected heads | All 16 PNGs matched by source bytes in selection and world canvas calls, with positive orientation and preserved aspect ratio. The automated test opens the duels and renders their actual phase configurations. It does not complete every duel by pointer |
-| Packaged client | Opened file offline, mouse drag, touch ability tap and keyboard launch exercised. Reviewed first flight, chapter and duel selectors and sampled arenas. No page errors in the sprite test |
-| Renderer | 250 arena states, all 13 abilities and 3,038 sampled frames from six winning replays. 5.7 ms median and 9.6 ms p95 draw measurements in the headless renderer harness. These are not device frame rates |
-| Supporting tools | Gallery navigation at 1366×768, 844×390 and 390×844. Portrait workshop import and revert, editor interaction, local storage recovery and profile import passed in Chromium |
-
-## Remaining limitations
-
-- This checkpoint is not a final release. The PRD includes requirements still pending. No complete player journey, phone hardware, Windows native build, human playtime or multi-day balance study has been verified.
-- Chapter story text, unlock ceremonies, victory ending, interactive world map, separate practice controls, daily, boss rush, endless, achievements and cosmetic menus remain incomplete or disconnected. Some state and data exist. Progression balancing and full gamepad or accessibility review remain open.
-- User-supplied demon drafts use the gray photograph as a reference. They do not guarantee identical underlying photo pixels. Inspect thin alpha edges at multiple sizes on low-density screens. Existing local workshop overrides supersede bundled art until reverted.
-- No pinch gestures or complete manual inspection UI. The game has keyboard aiming, pointer input and camera follow. Small screens use a scaled 1280×720 scene. Extreme aspect ratios, HUD queue sizing and paused or background behavior need more testing.
-- docs/solutions.json uses real launches and ability inputs. Solvability under a controlled simulation does not prove that every solution is intuitive or that every lower medal tier is attainable. Some boss behaviors and environmental set pieces are simpler than the PRD.
-- The complete original requirements are in PRD.md. The subsequent instruction to checkpoint this repository publicly supersedes the original delivery restriction for this repository only.
+Run a physical-device playtest on a Windows laptop and a mid-range Android phone. Use a fresh profile, no solution sheet, and log time to first launch, attempts, confusion, comfort and frame pace. Include 01-16 into 02-01, 07-16, 11-05, 12-10 and the final encounter. Ask players to match hidden-name cue samples before revealing the labeled sheet. Use those measurements to prioritize level tuning, mobile hit areas, gamepad and accessibility work. No 12–20 hour duration, platform-wide performance or player recognition claim has been verified.

@@ -6,13 +6,15 @@ const portrait=(i,size=90,k='boss')=>'<canvas width="'+size+'" height="'+size+'"
 function paintHeads(){
  for(const cv of ui.querySelectorAll('[data-head]')){
   const c=cv.getContext('2d'),m=cv.width/2
+  if(cv.dataset.head!=='hero'&&cv.painted)continue
+  cv.painted=true
   c.clearRect(0,0,m*2,m*2)
   const i=+cv.dataset.index,hero=cv.dataset.head==='hero',r=m*(hero?.45:.84)
   if(hero)signature(c,i,m,m,r,G.anim,{...pref,quiet:!cv.closest('.on')})
   drawHead(c,cv.dataset.head,i,m,m,r,G.anim)
  }
 }
-window.addEventListener('portraitschange',paintHeads)
+window.addEventListener('portraitschange',()=>{for(const cv of ui.querySelectorAll('[data-head]'))cv.painted=false;paintHeads()})
 function screen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
@@ -58,7 +60,7 @@ function worldMap(){
   return gated(open,'<canvas data-land="'+i+'" width="102" height="102"></canvas><strong>'+pad(i+1)+'</strong><span class="tag">'+regions[i]+(won?' ✓':open?'':' · Locked')+'</span>','map:'+(i+1),'pin island '+(i===ch-1?'here':'')+(open?'':' lock'))
  })+'<div class="foot spread">'+button('Challenges','modes')+'<div class="mapCount">'+frontier()+' / 208 cleared · '+Math.floor(frontier()*100/208)+'% · '+total()+' / 624 moons</div>'+button('Chapter '+pad(ch)+' ›','map:'+ch,'prime')+'</div></div>')
  for(const cv of ui.querySelectorAll('[data-land]')){
-  const im=skies[+cv.dataset.land]
+  const im=new Image();im.src=pack.bg[+cv.dataset.land]
   const draw=()=>cv.getContext('2d').drawImage(im,(im.naturalWidth-im.naturalHeight)/2,0,im.naturalHeight,im.naturalHeight,0,0,102,102)
   im.decode().then(draw).catch(()=>{})
  }
@@ -85,6 +87,21 @@ function duels(){
  }).join('')+'</div><small>Daki and Gyutaro share one duel. The last two encounters are optional.</small>','large'))
 }
 function pickDuel(i){enter(duelLevel(i),i>=14?'extra':'campaign',!authoring)}
+const joinLines=[
+ 'Volunteered before hearing the word “launch”.',
+ 'A fire hazard with impeccable table manners.',
+ 'Already there. Still screaming.',
+ 'Two swords. No idea which end is breakfast.',
+ 'Has been waiting so quietly nobody noticed.',
+ 'Brought flowers. Do not eat the flowers.',
+ 'The toast is done. So is the kitchen.',
+ 'Insists the explosions are in tune.',
+ 'Tied the entire squad together for safety.',
+ 'Was here earlier, apparently.',
+ 'The sling has filed a formal complaint.',
+ 'Has been banned from three leaf piles.',
+ 'Took the scenic route. Twice.'
+]
 const weak=['Keep away from thick iron.','Stone resists the flame.','A bad angle sends the dash wide.','Avoid flat stone faces.','The release takes a moment.','Aim past the wall, not at it.','Start close enough to reach timber.','Leave room for the charges to spread.','Get within 410 pixels of an anchor.','Return before passing your target.','Line up before diving.','Iron barely budges.','Leave four ticks between bends.']
 function collection(i=0,trial=false){
  const open=unlocked(i),l=trials[i],earned=!!record(l)||data.mastery[i]>=5

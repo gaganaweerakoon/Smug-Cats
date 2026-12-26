@@ -1,0 +1,19 @@
+{
+  "browser": "158.0.8127.0",
+  "measured": "headless Linux, offline HTML",
+  "launchMs": 1130,
+  "retries": {
+    "count": 100,
+    "medianMs": 63.09999999997672,
+    "p95Ms": 94.69999999995343,
+    "sampledHeapBytes": [
+      29972593,
+      34650201,
+      37940581,
+      32946349,
+      30709432,
+      33357112
+    ]
+  },
+  "faults": []
+}

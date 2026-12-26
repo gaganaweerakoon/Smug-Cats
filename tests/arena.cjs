@@ -56,7 +56,7 @@ try{
    return {states:seen.length,materials:[...materials],shapes:[...shapes],calls:[...calls]}
  })
  const backgrounds={}
- for(const n of [0,6,15,16,27,52,68,111,115,134,164,189,207]){
+ for(const n of [0,6,15,16,27,34,52,68,86,111,115,134,149,164,189,207]){
    const chapter=Math.floor(n/16)+1,file='assets/bg'+chapter+'.webp'
    const src=fs.existsSync(file)?'data:image/webp;base64,'+fs.readFileSync(file).toString('base64'):null
    await p.evaluate(async([n,src])=>{

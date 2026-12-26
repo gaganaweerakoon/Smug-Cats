@@ -27,7 +27,7 @@ function updateDock(){
  $('power').disabled=G.replay!=null||!ready&&!use
  set('info',s.linkedTimer?'Linked · '+(s.linkedTimer/60).toFixed(1)+'s':G.manual?'⌖ to reset':ready?s.level.fixed?'Fixed order':'Pick a head':'Heads left · '+s.squad.length)
  if(!ready){
-  const guard=s.items.find(o=>o.state==='alert')
+  const guard=s.items.find(o=>o.state==='alert')||s.fields().filter(f=>f.warning).map(f=>({ai:f.type,timer:30-f.tick}))[0]
   set('castHint',guard?'!  '+guard.ai.toUpperCase()+'  ·  '+(guard.timer/60).toFixed(2)+' s':G.replay?'Best run':use?'Tap a target to cast':h?.active?'Power in motion':'')
  }
 }
@@ -68,12 +68,14 @@ function results(){
  const bonus=won?1000*s.squad.length:0
  const details=series?'Run · '+scoreText(G.run)+' pts':G.mode==='daily'?'Daily best · '+scoreText(data.daily[G.date]||0):practice?'Practice · No record saved':'Best · '+best(l)
  const intro=G.newHero>=0&&!G.replay
+ if(intro||G.mastered.length)sound.effect({type:'unlock'})
  screen('results',wrap(cap(l.name+' · '+s.phase+' / '+l.phases.length+' phases')+'<h1>'+title+'</h1>'+
  (won?row(heroIcon(G.active,112),practice?'':'<div class="medals">'+marks(G.moons)+'</div>')+'<small>'+s.level.phases[s.phase-1].objective+' ✓</small>':
  '<p>'+s.reason+'</p><p>'+l.hint+'</p>'+(G.fail[l.id]>=2?'<small>'+heroes[l.squad[0]][3]+' Try Aim to fine-tune your shot.</small>':''))+
  '<p>'+scoreText(s.score-bonus)+' pts + '+s.squad.length+' spare × '+(won?'1,000':'0')+' = <b class="gold">'+scoreText(s.score)+'</b></p><small>'+details+'</small>'+
  (!practice?'<p>Two moons · '+scoreText(l.medals[1])+' &nbsp; Three · '+scoreText(l.medals[2])+'</p>':'')+
- (intro?row(heroIcon(G.newHero,108),'<div><h3>'+heroes[G.newHero][0]+' joins!</h3><small>Already claiming the best seat in the sling.</small></div>'):'')+
+ (intro?row(heroIcon(G.newHero,108),'<div><h3>'+heroes[G.newHero][0]+' joins!</h3><small>'+joinLines[G.newHero]+'</small></div>'):'')+
+ (G.mastered.length?'<small>Star charm earned · '+G.mastered.map(i=>heroes[i][0]).join(', ')+'</small>':'')+
  (G.earned.length?'<div class="gold">◆ '+G.earned.join(' · ')+'</div>':'')+
  row(button('Home','home'),button(G.mode==='campaign'?'Map':'Back','leave'),button(series?'New run':'Retry',G.replay?'live':'retry',won?'br':'prime'),
  record(l)?.moves.length&&!practice&&!series&&G.mode!=='daily'?button('Watch best','watch:'+l.id):'',next),'wide result'))
@@ -85,6 +87,7 @@ function watch(id){
 }
 ui.onclick=e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
+ if(G.drag){G.drag=G.aiming=false;pointers.clear();return}
  sound.init();sound.effect({type:'menu'})
  const [key,arg]=b.dataset.act.split(':'),i=Number(arg)
  const actions={

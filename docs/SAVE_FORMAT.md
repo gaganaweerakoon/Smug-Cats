@@ -38,3 +38,7 @@ The migration reader accepts a compact v1 interchange object with version 1, a r
 ## Verification
 
 Run node tests/profile.cjs from the project root to check profile isolation, round trips, personal bests, migration, strict rejection, recovery, quota failures, stale tab detection and compact replay storage. CHROMIUM_PATH=/path/to/chromium node tests/profile-browser.cjs checks a temporary offline browser context at a local file origin using a real reload, primary corruption, fallback and import. These checks cover the storage module independently from game UI interactions.
+
+## Current interface
+
+The title screen exposes three slots. The active number is remembered using smug.slot when storage permits. A profile exported at the checkpoint remains schema version 2. The active campaign position is the first missing stage in road order. Filling a gap retains later records. Backup restoration is an explicit, confirmed import of the last healthy revision. A failed save leaves the active session exportable. A first mastery clear adds five points once. Star identifiers use star-0 through star-12 in rewards. The challenges object stores rush and endless score and count bests plus pool-YYYY-MM-DD for a day's fixed draw. Daily retains best local scores. The history screen shows the last seven winning dates. A playback is read-only. Authoring uses a volatile store. Custom portrait overrides remain independent of profiles.

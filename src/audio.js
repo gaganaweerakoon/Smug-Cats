@@ -1,5 +1,6 @@
 // Local recordings for the score. Effects use short envelopes and a shared noise buffer.
 const sound=(()=>{
+let retiring,fadeTimer,fadeStart=0
 let ac,noise,bus,air,song,track=-1,want=0,prefs={},gated=0,visible=true
 function init(){
  if(!ac)try{
@@ -12,15 +13,29 @@ function init(){
   tune(want,prefs)
  }catch{return}
  if(ac.state==='suspended')ac.resume().catch(()=>{})
- if(song?.paused&&visible&&!prefs.mute)song.play().catch(()=>{})
+ if(song?.paused&&visible&&!prefs.mute&&prefs.music)song.play().catch(()=>{})
 }
 function tune(n,opt){
  prefs=opt;want=n;if(!ac)return
+ const m=opt.mute||!visible?0:1
  if(n!==track&&pack.tracks[n]){
-  song?.pause();track=n;song=new Audio(pack.tracks[n]);song.loop=true
+  clearInterval(fadeTimer);retiring?.pause();retiring=song;track=n
+  song=new Audio(pack.tracks[n]);song.loop=true;song.volume=0
+  fadeStart=performance.now()
  }
- let m=opt.mute||!visible?0:1
- if(song){song.volume=opt.music*m;if(!m||!opt.music)song.pause();else if(song.paused)song.play().catch(()=>{})}
+ const mix=()=>{
+  const f=Math.min(1,(performance.now()-fadeStart)/580)
+  if(retiring)retiring.volume=Math.min(retiring.volume,(1-f)*prefs.music)
+  if(song)song.volume=f*prefs.music
+  if(f>=1){retiring?.pause();retiring=null;clearInterval(fadeTimer)}
+ }
+ clearInterval(fadeTimer)
+ if(!m||!opt.music){song?.pause();retiring?.pause();retiring=null}
+ else if(song){
+  mix()
+  if(song.paused)song.play().catch(()=>{})
+  if(performance.now()-fadeStart<580)fadeTimer=setInterval(mix,32)
+ }
  bus.gain.value=m*opt.sfx*.6;air.gain.value=m*opt.ambience*.19
 }
 function tone(a,b,len,v=.25,kind='sine',delay=0){
@@ -70,6 +85,7 @@ function effect(e){
  case 'blast':tone(155,28,.55,.56);tone(1650,38,.75,.6,'noise');break
  case 'chain':tone(4150,415,.18,.25,'noise');break
  case 'phase':case 'won':tone(440,880,.57,.23);tone(1200,1180,.79,.12,'sine',.15);break
+ case 'unlock':for(let i=0;i<4;i++)tone([330,440,554,880][i],[330,440,554,880][i],.33,.2,'triangle',.08*i);meow(590);break
  case 'lost':meow(245);break
  }}
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;tune(want,prefs)})

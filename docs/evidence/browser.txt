@@ -1,0 +1,35 @@
+
+> smug-cats@0.1.0 gallery
+> node tools/gallery.cjs dist
+
+assets/sprites/akaza.png: OK
+assets/sprites/daki.png: OK
+assets/sprites/doma.png: OK
+assets/sprites/enmu.png: OK
+assets/sprites/gyokko.png: OK
+assets/sprites/gyutaro.png: OK
+assets/sprites/hantengu.png: OK
+assets/sprites/kaigaku.png: OK
+assets/sprites/kamanue.png: OK
+assets/sprites/kokushibo.png: OK
+assets/sprites/mukago.png: OK
+assets/sprites/muzan.png: OK
+assets/sprites/nakime.png: OK
+assets/sprites/rokuro.png: OK
+assets/sprites/rui.png: OK
+assets/sprites/wakuraba.png: OK
+1366x768: offline, navigation, modal, comparison, all 29 names OK
+844x390: offline, navigation, modal, comparison, all 29 names OK
+390x844: offline, navigation, modal, comparison, all 29 names OK
+Original layered painter eye checks passed. Corrected PNGs tested separately.
+Photo digests and all opaque master pixels match, rendered portraits.
+PASS Chromium 158.0.8127.0 offline file origin, save, reload, corruption, recovery and cross-slot import.
+PASS Chromium 158.0.8127.0 portrait export, invalid input, use, reload, revert, 13 hero / 16 demon selections, responsive layouts and keyboard close.
+Editor passed local open, edits, undo, drift, step, launch, ability, attempt export, reset, phase and import.
+Verified 40 boss phases and 9 hazard zones
+
+> smug-cats@0.1.0 test:browser
+> node tests/browser-replays.cjs && node tests/sprites.cjs
+
+158.0.8127.0 223 reproduced. Failures [] []
+158.0.8127.0 16/16 named PNGs matched on selection and world canvases, positive transforms and original ratios. Mouse launch, touch tap, keyboard launch. Offline, no page errors.
