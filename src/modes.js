@@ -12,21 +12,23 @@ function dailyLevel(date){
 function modes(){
  G.chapter=6;G.sim=null
  const date=dateKey(),daily=dailyLevel(date),rush=hunts.filter(l=>l.boss&&available(l))
- const tile=(name,sub,cmd,enabled=true)=>gated(enabled,'<h3>'+name+'</h3><span>'+sub+'</span>',cmd,'tile')
- screen('modes','<div class="veil"><div>'+heading('Challenge hall',button('Home','home'),button('Honors','badges'))+
- '<div class="modegrid">'+tile('Demon duels','Replay a finale or meet two visiting challengers.','duels')+
- tile('Mastery','Solo trials · '+trials.filter(record).length+' / 13 stamps','trials')+
- tile('Daily bell',date+' · '+daily.name+'<br>Local best '+scoreText(data.daily[date]||0),'daily')+
- tile('Boss rush',rush.length?rush.length+' unlocked · Best streak '+(data.challenges.rushCount||0):'Reach 01-06 to enter','rush',rush.length)+
- tile('Endless','One loss ends the run · Best streak '+(data.challenges.endlessCount||0)+(frontier()<6&&!authoring?'<br>Clear Chapter 1':''),'endless',authoring||frontier()>=6)+
- tile('Practice','Choose a hero, a material and an arena.','practice')+'</div>'+
- row(button('Moon road','map'),button('Heroes','heroes'),button('Classic road','classic'),button('Local records','history'))+'</div></div>')
+ const tile=(icon,name,sub,cmd,enabled=true)=>gated(enabled,menuIcon(icon)+'<div><h3>'+name+'</h3><span>'+sub+'</span></div>'+(enabled?'':roadLock),cmd,'contest')
+ const endless=authoring||frontier()>=6
+ court('modes','Challenges','<div class="modegrid">'+
+ tile('modes','Demon duels','Face a rival from the road','duels')+
+ tile('heroes','Mastery',trials.filter(record).length+' / 13 solo trials','trials')+
+ tile('bell','Daily bell',daily.name+'<br>Best '+scoreText(data.daily[date]||0),'daily')+
+ tile('crown','Boss rush',rush.length?rush.length+' open · Best streak '+(data.challenges.rushCount||0):'Reach 1–06','rush',rush.length)+
+ tile('infinity','Endless',endless?'Best streak '+(data.challenges.endlessCount||0):'Clear Chapter 1','endless',endless)+
+ tile('practice','Practice','Build a training arena','practice')+'</div>',
+ row(button('Moon road','map'),button('Heroes','heroes'),button('Classic road','classic'),button('Local records','history')),button('Honors','badges','roadBack'))
 }
 function history(){
  const d=Object.entries(data.daily).sort().reverse().slice(0,7)
- screen('history',wrap(heading('Local records',button('‹ Back','modes'),button('Home','home'))+
- '<p>Boss rush · '+scoreText(data.challenges.rush||0)+' pts &nbsp; Endless · '+scoreText(data.challenges.endless||0)+' pts</p>'+
- cap('Last seven daily wins')+(d.map(([date,s])=>'<p>'+date+' &nbsp; '+scoreText(s)+' pts</p>').join('')||'<p>Win a daily bell to start your log.</p>')))
+ court('history','Local records','<div class="records"><div>'+menuIcon('badges')+
+ '<h3>Boss rush</h3>'+scoreText(data.challenges.rush||0)+' pts<h3>Endless</h3>'+scoreText(data.challenges.endless||0)+' pts</div>'+
+ '<div><h3>Last seven daily wins</h3>'+(d.map(([date,s])=>'<p>'+date+' <b>'+scoreText(s)+' pts</b></p>').join('')||'Win a daily bell to start your log.')+'</div></div>',
+ '',button('Home','home','roadBack'),'modes')
 }
 function challenge(type){
  G.mode=type;G.seq=G.run=0;G.date=dateKey()
@@ -39,10 +41,10 @@ function challenge(type){
  }
  const daily=type==='daily',l=daily?dailyLevel(G.date):G.series[0]
  if(!l)return modes()
- screen('challenge',wrap(cap(daily?G.date:'One loss ends the run')+'<h1>'+({daily:'Daily bell',rush:'Boss rush',endless:'Endless destruction'})[type]+'</h1>'+
+ court('challenge',({daily:'Daily bell',rush:'Boss rush',endless:'Endless'})[type],'<div class="brief">'+menuIcon(({daily:'bell',rush:'crown',endless:'infinity'})[type])+cap(daily?G.date:'One loss ends the run')+
  '<p>'+({daily:'One local draw from your road. Replay as often as you like today.',rush:'Face all '+G.series.length+' available finales in order. Each fight brings its own squad.',endless:'Climb through increasingly guarded arenas. After the ascent, the toughest rooms repeat in changing order.'})[type]+'</p>'+
- '<p class="gold">'+l.name+' · '+l.phases[0].objective+'</p><small>Earn points here. Only campaign victories open the road.</small>'+
- row(button('Back','modes'),...(type==='rush'?[button('No dots','run:1')]:[]),button('Start','run:0','prime'))))
+ '<p class="gold">'+l.name+' · '+l.phases[0].objective+'</p><small>Earn points here. Only campaign victories open the road.</small></div>',
+ row(type==='rush'?button('No dots','run:1'):'',button('Start','run:0','prime')),'','modes')
 }
 function startRun(hard){
  G.hard=!!hard
@@ -67,26 +69,30 @@ function selectBox(title,key,list,sel){
 function playground(){
  G.chapter=1
  const {hero=unlocked(G.focus)?G.focus:0,mat='wood',preset=0,aim=pref.aim}=G.practice||{}
- screen('practice',wrap(cap('Unlimited retries · No scores saved')+'<h1>Practice yard</h1><div id="picon">'+heroIcon(hero,144)+'</div><div class="form">'+
+ court('practice','Practice yard','<div class="yard"><div><div id="picon" class="on">'+heroIcon(hero,320)+'</div><p id="phint">'+heroes[hero][3]+'</p></div><div class="form">'+
  selectBox('Hero','pHero',heroes.map(([n],i)=>[n,i]).filter(([,i])=>unlocked(i)),hero)+
  selectBox('Structure','pShape',['Tower','Ropes','Dominoes','Guards'].map((s,i)=>[s,i]),preset)+
  selectBox('Material','pMat','wood bamboo reinforced paper clay glass ice glacier stone granite iron steel crystal barrel flesh mirror seal'.split(' ').map(s=>[s,({glacier:'Hardened ice',reinforced:'Reinforced wood',steel:'Reinforced steel'})[s]||s]),mat)+
- selectBox('Dots','pAim',['Off','Short','Long'].map((s,i)=>[s,i]),aim)+'</div>'+
- '<p id="phint">'+heroes[hero][3]+'</p>'+row(button('Home','home'),button('Heroes','heroes'),button('Launch','yard','prime')),'large'))
+ selectBox('Aim dots','pAim',['Off','Short','Long'].map((s,i)=>[s,i]),aim)+'</div></div>',
+ row('Unlimited retries · No scores saved',button('Launch','yard','prime')),button('Heroes','heroes','roadBack'))
 }
 function yard(){
  const {hero,mat,preset}=G.practice={hero:+$('pHero').value,mat:$('pMat').value,preset:+$('pShape').value,aim:+$('pAim').value}
  enter(practice(hero,mat,preset),'practice')
 }
 function honors(){
- screen('badges',wrap(heading('Hall of honors',button('Home','home'),button('Heroes','heroes'))+
- '<div class="badges">'+badges.map(([n,d,check])=>'<div class="'+(check()?'gold':'muted')+'"><b>'+(check()?'◆':'◇')+' '+n+'</b><small>'+d+'</small></div>').join('')+'</div>'+
- '<p>'+badges.filter(([,,check])=>check()).length+' / 12 seals · '+total()+' / 234 moons · '+trials.filter(record).length+' / 13 mastery stamps</p>'+
- row(button('Challenges','modes'),button('Credits','credits'),gated(frontier()===78,'Ending','ending')),'large'))
+ const seals=badges.map(([n,d,check])=>'<div class="'+(check()?'earned':'')+'"><i></i><span>'+n+'<small>'+d+'</small></span></div>').join('')
+ court('badges','Honors','<div class="honorList">'+seals+'</div><p>'+badges.filter(([,,check])=>check()).length+' / 12 seals · '+total()+' / 234 moons · '+trials.filter(record).length+' / 13 mastery stamps</p>',
+ row(button('Challenges','modes'),button('Credits','credits'),gated(frontier()===78,'Ending','ending')),button('Heroes','heroes','roadBack'))
 }
 function options(){
- screen('options',wrap(heading('Options',button('Home','home'),row(button('Test sound','testSound'),button('Saves','saves')))+'<div class="form">'+Object.entries({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Extra slow flight'}).map(([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(typeof pref[k]==='boolean'?'type="checkbox" '+(pref[k]?'checked':''):'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"')+'></label>').join('')+'</div>'+
- row(button('Aim · '+['Off','Short','Long'][pref.aim],'aim'),button('How to play','guide'),button('Portraits','studio')),'large'))
+ const field=([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(['music','sfx','ambience'].includes(k)?'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"':'type="checkbox" '+(pref[k]?'checked':''))+'></label>'
+ const group=fields=>'<div>'+Object.entries(fields).map(field).join('')+'</div>'
+ court('options','Options','<div class="preferences">'+
+ group({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',haptics:'Haptics'})+
+ group({low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Extra slow flight'})+
+ '<div>'+button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Full screen','fullscreen')+button('Test sound','testSound')+button('Portraits','studio')+'</div></div>',
+ row(button('How to play','guide'),button('Practice','practice','prime')),button('Saves','saves','roadBack'))
 }
 function guide(){
  screen('guide',wrap(cap('Field notes')+'<h1>The art of flying</h1><p>Pull left and release. Drag back to cancel. Dots predict open air. Strike gold marks, spare cyan shields. Break the guards inside the towers. Each spare cat adds 1,500 points on the Moon road.</p><p>Tap a cat to swap. Tap a target in flight to cast. Each new cat gets one timing cue. Space fires forward. Pinch or scroll to zoom. Drag empty space to inspect.</p><p>Arrows set angle and power. Shift makes fine changes. Enter fires, Space casts, 1–9 select, R retries. Escape cancels or pauses.</p><small>Controller · D-pad to aim or navigate, A to launch or select, X to cast, B to cancel, Start to pause.</small>'+
@@ -94,11 +100,15 @@ function guide(){
 }
 function saves(){
  if(authoring)return toast('Temporary session. Reopen without #authoring for saves.')
- screen('saves',wrap(heading('Local saves',button('Home','home'),button('Options','options'))+
- row(...[1,2,3].map(j=>button('Slot '+j+' · '+Object.keys((j===profile.slot?data:new Profile(j).data).records).length+' wins','slot:'+j,profile.slot===j?'prime':'br')))+
- '<p>Slot '+profile.slot+' · '+frontier()+' / 78 stages · '+total()+' moons</p><small>Keep this file in the same place and browser. Export a copy before moving or updating. Import replaces only the selected slot.</small>'+
- '<p id="saveState" class="gold"></p><input hidden type="file" accept=".json,application/json" id="saveFile">'+
- row(button('Export','export'),button('Import','import'),button('Restore previous','restore'),button('Reset','reset')),'large'))
+ const slots=[1,2,3].map(j=>{
+  const active=j===profile.slot,r=active?data:new Profile(j).data
+  const text=menuIcon('saves')+'<h3>Slot '+j+'</h3>'+Object.keys(r.records).length+' wins'
+  return button(text,'slot:'+j,'slot'+(active?' selected':'')).replace('<button ','<button aria-pressed="'+active+'" ')
+ })
+ court('saves','Local saves',row(...slots)+
+ '<h3>Slot '+profile.slot+' · '+frontier()+' / 78 stages · '+total()+' moons</h3><p id="saveState" class="gold"></p>'+
+ '<p>Export before moving or updating the game. Import replaces this slot.</p><input hidden type="file" accept=".json,application/json" id="saveFile">',
+ row(button('Export','export','prime'),button('Import','import'),button('Restore previous','restore'),button('Reset','reset')),button('Options','options','roadBack'))
  $('saveState').textContent=profile.warning||'Local autosave'
  $('saveFile').onchange=async e=>{
   const file=e.target.files[0],slot=profile

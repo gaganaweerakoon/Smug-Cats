@@ -176,6 +176,7 @@ ui.onclick=e=>{
  sound.init();sound.effect({type:'menu'})
  const [key,arg]=b.dataset.act.split(':'),i=Number(arg)
  const actions={
+  fullscreen:()=>fullscreen(),demoRestart:()=>restartShowcase(),
   more:()=>{G.queuePage=1-G.queuePage;hud()},home,duels,options,map:()=>i?selectStage(i):worldMap(),studio:()=>sceneAssets(openStudio,true),
   classic:()=>classic(i||Math.min(13,1+Math.floor(classicFront()/16))),old:()=>enter(levels[i],'classic'),
   start:()=>enter(hunts[i],'campaign',!authoring),trial:()=>enter(trials[i],'trial',true),duel:()=>pickDuel(i),
@@ -201,5 +202,5 @@ ui.onchange=e=>{
   pref[k]=el.type==='checkbox'?el.checked:+el.value;save();sound.init();sound.tune(0,pref)
   document.body.classList.toggle('noMotion',!pref.motion)
  }
- if(el.id==='pHero'){$('picon').innerHTML=heroIcon(+el.value,144);$('phint').textContent=heroes[+el.value][3];paintHeads()}
+ if(el.id==='pHero'){$('picon').innerHTML=heroIcon(+el.value,320);$('phint').textContent=heroes[+el.value][3];paintHeads()}
 }

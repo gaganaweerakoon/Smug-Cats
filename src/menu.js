@@ -39,6 +39,9 @@ function stageButton(n){
 // The title uses the same photographs and brush lettering as the arena.
 // Icons share a 64-unit grid, with one silhouette per destination.
 const menuArt={
+ bell:'<circle cx="32" cy="51" r="9" fill="#ec6b28"/><circle cx="32" cy="10" r="6" fill="#ffbb55"/><path fill="#ffbb39" d="M8 49Q14 41 14 30C14 4 50 4 50 30Q50 42 56 49Z"/><path fill="none" stroke="#fff2b1" stroke-width="5" d="M21 32Q20 23 29 19M15 44H49"/>',
+ crown:'<path fill="#ffa742" d="M5 17L22 28 32 7 42 28 59 17 51 54H13Z"/><path fill="#f14239" d="M24 34L32 24 40 34 32 44Z"/><path stroke="#fff5a2" d="M15 48H49"/>',
+ infinity:'<path id="loop" d="M32 32C5 -14 -9 78 32 32S72 78 32 32Z" fill="none" stroke-width="14"/><use href="#loop" stroke="#ffd667" stroke-width="8"/>',
  map:'<path fill="#ffcb78" d="M5 17 23 9 41 16 59 8V47L41 56 23 49 5 57Z"/><path fill="#cf7338" d="M23 9 41 16V56L23 49Z"/><path stroke="#76373b" stroke-dasharray="3 5" fill="none" d="M11 44Q12 24 27 34T49 27"/><path fill="#f24c33" d="M50 8C36 5 33 21 47 32 60 24 64 10 50 8Z"/><circle cx="49" cy="17" r="4" fill="#ffedaf" stroke="none"/>',
  heroes:'<path fill="#ffac53" d="M9 28 7 7 23 16Q32 13 41 16L57 7 55 28C76 65 -12 65 9 28Z"/><path fill="#fff2c9" stroke="none" d="M10 39Q18 32 24 39L32 35 40 39Q51 31 55 40C54 57 11 57 10 39"/><path stroke-width="4" d="m16 28 9 3m14 0 9-3M30 37h4"/><path fill="none" d="M26 43q5 2 6-3 2 5 6 3M3 35l10 2M2 43l10-2M51 37l10-2M52 41l10 2"/>',
  modes:'<g id="sword"><path fill="#caecff" d="m8 5 11 3 31 34-8 7L10 16Z"/><path stroke="#7398be" stroke-width="2" d="m15 13 28 30"/><path fill="#d93c38" d="m43 49 6-6 12 12-6 6Z"/><path stroke-width="10" d="m37 51 14-14"/><path stroke="#ffd262" stroke-width="5" d="m37 51 14-14"/></g><use href="#sword" transform="translate(64) scale(-1 1)"/>',
@@ -171,13 +174,20 @@ function selectStage(ch){
  else im.decode().then(decorate,()=>{})
  paintRoad()
 }
+// Secondary destinations share the road's header and an anchored action row.
+function court(scene,title,body,actions='',right='',back='home'){
+ const left=button(roadArrow+(back==='home'?'Home':'Back'),back,'roadBack')
+ screen(scene,'<section class="court '+scene+'"><header>'+left+'<div class="roadTitle"><h1>'+title+'</h1></div>'+right+'</header>'+
+  '<div class="courtBody">'+body+'</div>'+(actions?'<footer>'+actions+'</footer>':'')+'</section>')
+}
 function duels(){
  G.chapter=12
- screen('duels',wrap(heading('The moon court',button('Home','home'),button('Moon road','map'))+
- '<div class="duelGrid">'+[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15].map(i=>{
- const l=duelLevel(i)
- return gated(available(l),portrait(i,97)+'<span>'+foes[i]+'<small>'+(!available(l)?(i>=14?'Clear Ch. '+(i-4):'Reach '+l.id):record(l)?scoreText(record(l).score):'Challenge')+'</small></span>','duel:'+i,'duel')
- }).join('')+'</div><small>Daki and Gyutaro share one duel. The last two encounters are optional.</small>','large'))
+ const list=[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15].map(i=>{
+  const l=duelLevel(i),open=available(l)
+  const status=!open?(i>=14?'Clear Ch. '+(i-4):'Reach '+l.chapter+'–06'):record(l)?scoreText(record(l).score)+' pts':'Challenge'
+  return gated(open,portrait(i,110)+'<span>'+foes[i]+'<small>'+(!open?roadLock:'')+status+'</small></span>','duel:'+i,'duel')
+ }).join('')
+ court('duels','Demon duels','<div class="duelGrid">'+list+'</div><p>Daki and Gyutaro fight together. Kaigaku and Nakime are optional.</p>','',button('Moon road','map','roadBack'))
 }
 function pickDuel(i){enter(duelLevel(i),i>=14?'extra':'campaign',!authoring)}
 const joinLines=[
