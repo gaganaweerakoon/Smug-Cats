@@ -11,7 +11,7 @@ try{
  const faults=[]
  p.on('pageerror',e=>faults.push(e.message));p.on('request',r=>{if(r.url().startsWith('http'))faults.push(r.url())})
  const portraits=process.env.ARENA_PORTRAITS==='1'
- for(const file of ['node_modules/planck/dist/planck.min.js','src/ratings.js','src/levels.js','src/cast.js','src/sim.js','src/arena.js'])await p.addScriptTag({path:file})
+ for(const file of ['node_modules/planck/dist/planck.min.js','src/ratings.js','src/levels.js','src/cast.js','src/sim.js','src/signatures.js','src/arena.js'])await p.addScriptTag({path:file})
  if(portraits){await p.addScriptTag({path:'src/heads.js'});await p.evaluate(files=>{globalThis.demonFiles=files},require('../tools/sprites.cjs')());await p.addScriptTag({path:'src/demons.js'});await p.evaluate(()=>demonsReady.then(()=>true))}
  await p.evaluate(async photos=>{
    globalThis.art={}

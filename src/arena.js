@@ -277,6 +277,7 @@ function shrine(sim,opt,t){
    braid(x+43,y+6,ax+7,ay+11,6-p*2,tension)
    braid(x-43,y+6,ax-8,ay+11,6-p*2,tension)
    if(opt.cosmetic)for(let n=0;n<5;n++){const a=t*1.2+n*TAU/5;star(ax+cos(a)*34,ay+sin(a)*34,5,gold)}
+   if(typeof signature==='function')signature(c,i,ax,ay,22,t,opt)
    renderHead(opt,'hero',i,ax,ay,22,t,p*-.12)
    deco(ax,ay,0,()=>{path('M -23 8 Q -1 27 23 8 L 17 24 Q 0 34 -17 24 Z','#8a1d39',ink,2.5);path('M -20 13 Q 0 28 20 13',null,gold,2)})
  }else {
@@ -333,6 +334,13 @@ function telegraph(o,sim,t){
      arc(x,y,r+20,PI*.63,PI*1.37,'#a9d8ff',2)
      arc(x,y,r+24,PI*.73,PI*1.27,'#e3f4ff',2)
    }
+   if(['fear','wind','drum','regen'].includes(ai)){
+     c.save();c.setLineDash([9,12]);c.globalAlpha=.72
+     if(ai==='regen'){
+       for(const source of sim.items)if(['crystal','flesh'].includes(source.mat))line(x,y,source.x,source.y,'#b4ff92',2)
+     }else arc(x,y,ai==='fear'?360:ai==='wind'?410:220,0,TAU,'#ffb095',2)
+     c.restore()
+   }
    const chapter=sim.level.chapter
    if(sim.hero&&(ai==='poison'||o.boss&&(chapter===7&&sim.phase>=2||chapter===12||chapter===13&&sim.phase===3))){
      const a=Math.atan2(sim.hero.y-y,sim.hero.x-x)
@@ -375,7 +383,7 @@ function trails(pts,o,t,low){
  if(!n)return
  const i=pts[n-1].i,k=tone(i),active=o?.active
  c.save()
- const w=active?18:7
+ const w=i===5?2:i===2?4:active?15:7
  for(let j=1;j<n;j++){
    const a=pts[j-1],b=pts[j],u=j/n,f=u*(1-min(1,b.life/.37))
    if(Math.hypot(a.x-b.x,a.y-b.y)>85)continue
@@ -385,7 +393,10 @@ function trails(pts,o,t,low){
    if(low)continue
    const dx=b.x-a.x,dy=b.y-a.y,r=Math.hypot(dx,dy)||1,x=-dy/r,y=dx/r
    const q=j%2?-1:1,m=(active?31:17)*u*q
-   if(i===0||i===4){
+   if(i===3||i===8||i===12){
+     const h=sin(j*.72+t*4)*m*q
+     line(a.x+x*h,a.y+y*h,b.x+x*sin((j+1)*.72+t*4)*m*q,b.y+y*sin((j+1)*.72+t*4)*m*q,i===8?'#d5ff7c':ivory,3*u)
+   }else if(i===0||i===4){
      const h=sin(j*.45+t*2)*w*.65
      line(a.x+x*h,a.y+y*h,b.x+x*h,b.y+y*h,'#236cce',u*w*.5)
      if(j%3===1){dot(b.x+x*m,b.y+y*m,3*u,ivory);dot(b.x+x*m*1.2,b.y+y*m*1.2,2*u,k)}
@@ -507,7 +518,7 @@ function burn(o,t){
 }
 globalThis.Arena=class Arena{
  constructor(){
-   this.fx=[];this.bits=[];this.trail=[];this.rand=rand(2123);this.opts={}
+   this.bursts=[];this.fx=[];this.bits=[];this.trail=[];this.rand=rand(2123);this.opts={}
  }
  event(e){
    const {type,x,y,mat,index}=e
@@ -516,6 +527,13 @@ globalThis.Arena=class Arena{
    if(type==='launch'||type==='ability')this.index=index
    const k=index!=null?tone(index):type==='chain'?tone(this.index):type==='blast'?'#ff912e':type==='pulse'?ruby:pal[0]
    const opt=this.opts
+   if(type==='launch')this.bursts.length=0
+   if(opt.motion!==false&&this.bursts.length<3&&(
+     type==='impact'&&index!=null&&e.power>.32&&!this.bursts.some(b=>b.age<.2)||
+     type==='blast'&&this.index===7&&mat==='charge'||type==='ability'&&index===1||
+     type==='pulse'&&[4,9].includes(index))){
+    this.bursts.push({x,y,index:index??this.index,age:0,flight:this.direction})
+   }
    if(type==='break'||type==='cut'||type==='blast'||type==='impact'){
      const n=type==='break'?14:type==='blast'?18:type==='cut'?6:Math.floor((e.power||0)*8)
      if(opt.motion!==false)for(let j=0;j<(opt.low?n*.45:n)&&this.bits.length<(opt.low?60:190);j++){
@@ -565,6 +583,17 @@ globalThis.Arena=class Arena{
    }
    shrine(sim,opt,t)
    if(opt.motion!==false)trails(this.trail,h,t,opt.low)
+   if(typeof signature==='function'){
+     for(let j=this.bursts.length-1;j>=0;j--){
+       const b=this.bursts[j];b.age+=dt
+       if(b.age>=.54)this.bursts.splice(j,1)
+       else if(opt.motion!==false)signature(c,b.index,b.x,b.y,22,t,{...opt,flight:b.flight,burst:b.age/.54})
+     }
+     if(h){
+       if(Math.hypot(h.vx,h.vy)>50)this.direction={vx:h.vx,vy:h.vy}
+       signature(c,h.index,h.x,h.y,h.r,t,{...opt,flight:h})
+     }
+   }
    if(h)aura(h,t,opt.low)
    for(const o of sim.items){
      const {x,y,r,mat}=o
@@ -588,13 +617,6 @@ globalThis.Arena=class Arena{
      }
      if(o.target||o.protect)target(o,t,opt)
    }
-   if(h){
-     c.save()
-     if(h.ghost)c.globalAlpha=.53
-     if(opt.cosmetic)for(let n=0;n<4;n++)star(h.x+33*cos(n*PI/2+t),h.y+33*sin(n*PI/2+t),5,gold)
-     renderHead(opt,'hero',h.index,h.x,h.y,h.r,t,min(.6,max(-.6,Math.atan2(h.vy,Math.abs(h.vx))*.4))+.19*sin(h.angle))
-     c.restore()
-   }
    for(let n=this.fx.length-1;n>=0;n--){
      const a=this.fx[n];a.age+=dt
      if(a.age>=a.end){this.fx.splice(n,1);continue}
@@ -611,6 +633,14 @@ globalThis.Arena=class Arena{
        else if(b.beam)path('M -2 -1 L 3 0 -1 1 0 0Z',b.k,ink,.28)
        else box(-1,-1,2,2,b.k)
      },b.s)
+   }
+   c.globalAlpha=1
+   if(h){
+     c.save()
+     if(h.ghost)c.globalAlpha=.53
+     if(opt.cosmetic)for(let n=0;n<4;n++)star(h.x+33*cos(n*PI/2+t),h.y+33*sin(n*PI/2+t),5,gold)
+     renderHead(opt,'hero',h.index,h.x,h.y,h.r,t,min(.6,max(-.6,Math.atan2(h.vy,Math.abs(h.vx))*.4))+.19*sin(h.angle))
+     c.restore()
    }
    c.restore();c=null
  }

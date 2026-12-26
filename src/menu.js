@@ -7,7 +7,9 @@ function paintHeads(){
  for(const cv of ui.querySelectorAll('[data-head]')){
   const c=cv.getContext('2d'),m=cv.width/2
   c.clearRect(0,0,m*2,m*2)
-  drawHead(c,cv.dataset.head,+cv.dataset.index,m,m,m*(cv.dataset.head==='hero'?.7:.84),G.anim)
+  const i=+cv.dataset.index,hero=cv.dataset.head==='hero',r=m*(hero?.45:.84)
+  if(hero)signature(c,i,m,m,r,G.anim,{...pref,quiet:!cv.closest('.on')})
+  drawHead(c,cv.dataset.head,i,m,m,r,G.anim)
  }
 }
 window.addEventListener('portraitschange',paintHeads)

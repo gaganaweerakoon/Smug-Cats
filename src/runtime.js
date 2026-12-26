@@ -55,13 +55,18 @@ let last=0
 function frame(now){
  const dt=Math.min(.08,(now-last)/1000);last=now
  if(G.scene!=='pause'&&pref.motion)G.anim+=dt
+ if(G.scene!=='pause'&&pref.motion&&now-(G.paintTime||0)>(pref.low?125:50)){
+  G.paintTime=now;paintHeads()
+ }
  simulation(dt)
  const scene=G.scene,arena=['play','results','pause'].includes(scene)
  drawSky(ctx,skies[G.chapter-1],{chapter:G.chapter,stage:arena?G.level.stage:1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,menu:!arena,flash:pref.flash,low:pref.low})
  if(arena)drawPlay(ctx,dt)
  else if(scene==='home'){
   const g=ctx.createLinearGradient(0,0,950,0);g.addColorStop(0,'#05122aea');g.addColorStop(.52,'#061629be');g.addColorStop(1,'#04112500');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720)
-  drawHead(ctx,'hero',0,917,288+10*Math.sin(G.anim*2),143,G.anim,-.09)
+  const i=G.titleHero??0,y=290+8*Math.sin(G.anim*2)
+  signature(ctx,i,917,y,119,G.anim,pref)
+  drawHead(ctx,'hero',i,917,y,119,G.anim,-.09)
  }
  requestAnimationFrame(frame)
 }

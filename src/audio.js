@@ -45,7 +45,18 @@ function effect(e){
  case 'menu':tone(720,380,.115,.14);break
  case 'pull':tone(210,330,.23,.14,'triangle');tone(300,1200,.2,.16,'noise');break
  case 'launch':tone(315,65,.27,.36,'triangle');tone(1900,330,.38,.31,'noise');meow(510+index*26);break
- case 'ability':tone(210+index*29,990-index*39,.4,.29,'triangle');tone([1700,660,4210,2200,800,3200,560,310,1500,2800,160,1220,3900][index],115,.52,.45,'noise');break
+ case 'ability':{
+  const [notes,pace,wave,hiss]=[
+   [[320,528,420],.066,'sine',1700],[[214,321,642,856],.09,'triangle',660],
+   [[1976,88],.032,'sawtooth',4210],[[424,210,515,210],.057,'triangle',2200],
+   [[196,392],.19,'sine',800],[[1174,1568,1760,2349],.046,'sine',3200],
+   [[98,196,392],.075,'sawtooth',560],[[330,494,660],.133,'triangle',310],
+   [[660,830,990,830,660],.049,'sine',1500],[[990,740,495],.125,'sine',2800],
+   [[147,73,37],.078,'triangle',160],[[440,523,660,784,880],.062,'triangle',1220],
+   [[790,593,890],.06,'triangle',3900]][index]
+  notes.forEach((f,j)=>tone(f,f*(wave==='sine'?1.01:.78),pace*2.2,wave==='sawtooth'?.09:.2,wave,j*pace))
+  tone(hiss,115,.46,.31,'noise');break
+ }
  case 'alert':tone(310,575,.15,.13);break
  case 'cast':tone(690,215,.29,.2,'triangle');break
  case 'break':case 'impact':{
