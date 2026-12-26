@@ -90,19 +90,21 @@ function activate(x=null,y=null){
 }
 function finish(){
  let l=G.level,s=G.sim,won=s.status==='won'
- G.finish=1;G.old=data.records[l.id];G.won=won;G.earned=[];G.mastered=[];G.newHero=-1;G.moons=won?1+Number(s.score>=l.medals[1])+Number(s.score>=l.medals[2]):0
+ G.openedChapter=null;G.finish=1;G.old=data.records[l.id];G.won=won;G.earned=[];G.mastered=[];G.newHero=-1;G.moons=won?1+Number(s.score>=l.medals[1])+Number(s.score>=l.medals[2]):0
  if(G.replay)return
  if(!won){G.fail[l.id]=(G.fail[l.id]||0)+1;return}
  if(G.mode==='practice')return
  const score=s.score,remaining=s.squad.length,moons=G.moons,old=frontier()
  if(['campaign','classic','trial','extra'].includes(G.mode)){
   const r=G.old
+  const gate=hunts[Math.ceil(old/6)*6],closed=gate&&!available(gate)
   data.records[l.id]={score,remaining,time:Math.round(G.elapsed*100)/100,moons,moves:G.moves}
   if(r){
    let q=data.records[l.id]
    if(r.score>score){q.moves=r.moves;q.score=r.score}
    q.moons=Math.max(moons,r.moons);q.remaining=Math.max(remaining,r.remaining);if(r.time>0)q.time=Math.min(r.time,q.time)
   }
+  if(closed&&available(gate))G.openedChapter=gate.chapter
   if(frontier()>old)G.newHero=joins.indexOf(frontier())
  }
  if(G.mode==='daily')data.daily[G.date]=Math.max(data.daily[G.date]||0,score)

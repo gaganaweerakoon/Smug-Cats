@@ -6,10 +6,10 @@ const portrait=(i,size=90,k='boss')=>'<canvas width="'+size+'" height="'+size+'"
 function paintHeads(){
  for(const cv of ui.querySelectorAll('[data-head]')){
   const c=cv.getContext('2d'),m=cv.width/2
-  if(cv.painted&&(cv.dataset.head!=='hero'||cv.closest('.queue')&&!cv.closest('.on')))continue
+  if(cv.painted&&(cv.dataset.head!=='hero'||cv.closest('.crest')||cv.closest('.queue')&&!cv.closest('.on')))continue
   cv.painted=true
   c.clearRect(0,0,m*2,m*2)
-  const i=+cv.dataset.index,hero=cv.dataset.head==='hero',r=m*(hero?.45:.84)
+  const i=+cv.dataset.index,hero=cv.dataset.head==='hero',r=m*(hero?(cv.closest('.crest')?.66:.45):.84)
   if(hero)signature(c,i,m,m,r,G.anim,{...pref,quiet:!cv.closest('.on')})
   drawHead(c,cv.dataset.head,i,m,m,r,G.anim)
  }
@@ -19,6 +19,7 @@ function screen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
  const resize=isWideMenu(G.scene)!==isWideMenu(scene)
+ if(!s.includes('id="demo"'))G.lesson=null
  G.scene=scene;if(resize)fit()
  ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
  sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
@@ -113,8 +114,13 @@ function paintRoad(){
  if(roadTexture.complete&&roadTexture.naturalWidth)paint()
  else roadTexture.decode().then(paint,()=>{roadTexture=null})
 }
+// Prefer stages with two recoverable moons, then earlier encounters.
+function moonReplay(){
+ return hunts.find(l=>record(l)?.moons===1)||hunts.find(l=>record(l)?.moons===2)
+}
 function worldMap(){
- const n=frontier(),ch=chapterOf(n),need=missingMoons(ch),here=need?ch-1:ch
+ const n=frontier(),ch=chapterOf(n),need=missingMoons(ch)
+ const replay=need?moonReplay():null,here=replay?.chapter||ch
  G.chapter=here
  const points=[[112,238],[288,193],[464,234],[640,192],[816,231],[992,188],[1168,232],
   [1090,426],[900,468],[715,422],[530,464],[345,422],[155,464]]
@@ -142,11 +148,12 @@ function selectStage(ch){
  G.map=G.chapter=ch
  const list=hunts.slice(a,a+6),next=ch+1
  const cards=list.map((l,j)=>{
-  const open=available(l),here=a+j===frontier(),score=record(l)?.moons||0
+  const open=available(l),here=a+j===frontier()||!!missingMoons(chapterOf(frontier()))&&l===moonReplay(),score=record(l)?.moons||0
   const label='Level '+(j+1)+', '+l.name+(l.boss?', boss':'')+', '+(open?score+' of 3 moons':'locked')
   const boss=l.boss?'<div class="rival">'+portrait(ch-1,116)+(ch===7?portrait(13,116):'')+'</div>':''
   const thumb='<canvas class="fort" data-fort="'+(a+j)+'" width="480" height="216"></canvas>'
-  const tag=l.boss?'<span class="bossFlag">BOSS</span>':''
+  const gain=score&&score<3&&missingMoons(chapterOf(frontier()))
+  const tag=l.boss?'<span class="bossFlag">BOSS</span>':gain?'<span class="bossFlag">+'+(3-score)+' ☾</span>':''
   return gated(open,'<div class="postcard" style="--crop:'+j*20+'%">'+thumb+boss+'</div>'+
    '<strong>'+pad(j+1)+'</strong>'+tag+(open?'':roadLock)+
    '<div class="caption">'+l.name+'<span class="grade">'+marks(score)+'</span></div>',
@@ -191,15 +198,43 @@ const joinLines=[
 const weak=['Keep away from thick iron.','Stone resists the flame.','A bad angle sends the dash wide.','Avoid flat stone faces.','The release takes a moment.','Aim past the wall, not at it.','Start close enough to reach timber.','Leave room for the charges to spread.','Get within 410 pixels of an anchor.','Return before passing your target.','Line up before diving.','Iron barely budges.','Leave four ticks between bends.']
 function collection(i=0,trial=false){
  const open=unlocked(i),l=trials[i],earned=!!record(l)||data.mastery[i]>=5
- G.focus=i;G.chapter=joins.filter((_,j)=>j<=i).length;G.demo=G.anim
- screen(trial?'trials':'heroes',wrap(heading(trial?'Mastery trials':'The headliners',button('Home','home'),button(trial?'Collection':'Mastery',trial?'heroes:'+i:'trials:'+i))+
- '<div class="spread roster"><div class="galleryGrid">'+heroes.map(([name],j)=>button(heroIcon(j,100)+name+(record(trials[j])?' ◆':''),(trial?'trials:':'heroes:')+j,'portrait '+(i===j?'on':'')+(unlocked(j)?'':'sealed'))).join('')+
- '</div><div class="bio"><div class="spread"><h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'</div>'+lessonCanvas(i,true)+
- '<p>'+lessons[i][1]+'</p>'+
- row('<button id="showcaseControl" class="br" data-act="showcase">Watch demo</button>',button('Replay lesson','preview','prime'))+
- (open?'<small>'+(trial?l.name+' · '+best(l):data.mastery[i]+' mastery · '+(earned?'Star charm earned':'Earn a charm at 5 or clear a trial'))+'</small>'+
- row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?'':gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+hunts[joins[i]].id+'</p>')+
- '</div></div>'+row(button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide showcase'))
+ const [name,ability,color]=heroes[i],tab=trial?'trials:':'heroes:'
+ G.focus=i;G.chapter=i+1;G.demo=G.anim
+ const roster=heroes.map(([n,,tint],j)=>{
+  const sealed=!unlocked(j)
+  return `<button data-act="${tab+j}" class="crest${j===i?' chosen':''}${sealed?' sealed':''}" style="--tint:${tint}"
+   aria-label="${n}${sealed?', locked':''}" aria-pressed="${i===j}">${heroIcon(j,152)}${sealed?roadLock:record(trials[j])?'<b>◆</b>':''}</button>`
+ }).join('')
+ const mastery=earned?'Star charm earned':'Mastery · '+data.mastery[i]+' / 5'
+ const title=trial?'Mastery trials':'Heroes'
+ const medal=record(l)?.moons||0
+ const status=!open?'Joins at '+hunts[joins[i]].chapter+'–'+pad(hunts[joins[i]].stage):trial?(medal?marks(medal)+' '+scoreText(record(l).score)+' pts':l.name):mastery
+ const extra=trial?(record(l)?.moves.length?button('Watch best','watch:trial-'+i):''):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)
+ const play=open?button(trial?'Start trial':'Solo trial','trial:'+i,'prime')+extra:button('Moon Road','map','prime')
+ screen(trial?'trials':'heroes',`<section class="dojo" style="--aura:${color}">
+  <header>${button(roadArrow+'Home','home','roadBack')}
+   <h1>${title}</h1>
+   <nav>${button(menuIcon('practice'),'practice','square').replace('<button ','<button aria-label="Practice" ')}
+   ${button(menuIcon('badges'),'badges','square').replace('<button ','<button aria-label="Honors" ')}
+   ${button(trial?'Heroes':'Mastery',trial?'heroes:'+i:'trials:'+i,'roadBack')}</nav>
+  </header>
+  <div class="champion">
+   <div class="effigy on">${heroIcon(i,384)}</div>
+   <h2>${name}</h2>
+   <div class="rank">${status}</div>
+   <div class="choice">${play}</div>
+  </div>
+  <div class="theatre">
+   <div class="technique"><h3>${ability}</h3><span>${lessons[i][0]}</span></div>
+   ${lessonCanvas(i,true)}
+   <div class="instruction">${lessons[i][1]}</div>
+   <div class="transport">
+    <button id="showcaseControl" class="br" data-act="showcase">Watch demo</button>
+    ${button('Replay','demoRestart')}${button('Replay lesson','preview','prime')}
+   </div>
+  </div>
+  <nav class="scrollCast" aria-label="Select a hero">${roster}</nav>
+ </section>`)
 }
 function intro(manual=false){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index

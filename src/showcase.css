@@ -1,17 +1,38 @@
-
-.panel.showcase{width:1230px;padding:20px 28px}
-.showcase .roster{height:493px}
-.showcase .galleryGrid{width:536px;grid-template-columns:repeat(5,100px);gap:20px 8px}
-.showcase .portrait{font-size:20px}
-.showcase .portrait.on{border-radius:9px 9px 0 0}
-.showcase .bio{width:610px;padding:0 6px}
-.showcase .bio h2{font-size:40px}
-.showcase .bio p{margin:6px auto;line-height:1.17}
-.showcase .bio .row{margin:6px 0}
-.showcase .bio .br,.showcase .bio .prime{font:24px sans;min-height:57px;min-width:218px}
-.showcase .bio small{display:block;font-size:20px;color:#ffe1a6}
-.showcase>.row{margin-top:4px}
 .rehearse{border:2px solid #dfa859;background:#0f1a2c;box-shadow:0 4px 8px #05081269}
 .rehearse:enabled:hover{transform:none;filter:none}
-.rehearse canvas{aspect-ratio:860/334}
+.rehearse canvas{display:block;aspect-ratio:860/334}
 .panel:not(.showcase) .rehearse{width:525px}
+
+/* The theatre and the portrait share one landscape. Keep all 13 faces within reach. */
+.dojo{position:absolute;inset:0;text-align:center;background:linear-gradient(#090f25ca,transparent 31%,#07132950 54%,#04091af5 84%);text-shadow:0 3px 5px #100c22}
+.dojo header,.dojo header nav,.choice,.transport,.scrollCast,.technique{display:flex;align-items:center}
+.dojo header{height:98px;justify-content:space-between;padding:0 30px}
+.dojo header nav{gap:14px}
+.dojo header .square{height:74px;width:74px}
+.dojo h1{position:absolute;left:300px;right:360px;font:59px/1 brush;text-transform:uppercase;color:#fff0b5;paint-order:stroke fill;-webkit-text-stroke:10px #2b1629;text-shadow:0 6px #bc3522,0 10px 6px #190d23;margin:0}
+.champion{position:absolute;top:95px;left:18px;width:442px}
+.effigy{position:relative;height:278px;display:grid;place-items:center;isolation:isolate}
+.effigy:before{content:"";position:absolute;inset:5px 85px;border-radius:50%;background:radial-gradient(circle,#0a192edb 8%,#121831ad 60%,var(--aura));border:4px solid #f5bc64;outline:2px solid #ffe28f;outline-offset:6px;box-shadow:0 0 50px #160b23,inset 0 0 36px var(--aura);z-index:-1}
+.effigy canvas{position:absolute;width:382px;height:382px;top:-47px;filter:drop-shadow(0 9px 5px #230e2780);animation:enterCast .27s ease-out}
+@keyframes enterCast{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.noMotion .effigy canvas{animation:none}
+.champion h2{position:relative;margin:-9px 0 0;font:64px/1.1 brush;paint-order:stroke fill;-webkit-text-stroke:9px #211629;color:#fff0be;transform:rotate(-3deg)}
+.rank{height:52px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--gold);font:27px serifA}
+.choice,.transport{gap:9px;justify-content:center}
+.choice button,.transport button{height:78px;font:30px serifA;white-space:nowrap;padding:0 21px}
+.theatre{position:absolute;left:477px;right:36px;top:105px}
+.technique{background:linear-gradient(95deg,#091528ee 50%,#14223b88);justify-content:space-between;padding:0 18px;height:59px;border-left:6px solid var(--aura)}
+.technique h3{font:37px serifA;color:var(--aura);margin:0}
+.technique span{font-size:24px}
+.theatre .rehearse{width:100%;border-radius:2px;border:4px solid #f4c271;outline:2px solid #321620;outline-offset:-7px;margin:0 auto}
+.instruction{height:52px;font-size:25px;display:grid;place-items:center}
+.transport button{flex:1}
+.transport .prime{flex:1.16}
+.scrollCast{height:113px;position:absolute;inset:auto 0 0;padding:0 11px;justify-content:space-evenly;border-top:3px solid #f0bd69;background:linear-gradient(#20263d,#050d1b 88%)}
+.crest{padding:0;width:95px;height:105px;isolation:isolate}
+.crest:before{content:"";position:absolute;inset:11px 6px;border:3px solid #c18d4c;border-radius:50%;background:radial-gradient(var(--tint),#171933 65%);z-index:-1}
+.crest canvas{width:100px;height:100px;flex:none}
+.crest.chosen:before{border-color:#ffedac;box-shadow:0 0 16px var(--tint);background:#a73522}
+.crest.chosen{translate:0 -6px}
+.crest.sealed canvas{filter:saturate(.65) brightness(.72)}
+.crest .roadLock,.crest b{position:absolute;width:28px;height:33px;bottom:8px;right:4px;color:var(--gold)}
