@@ -18,6 +18,14 @@ const routes=[
 ]
 const guards=['fear','thread','mirror','wind','magnet','poison','poison','shield','drum','counter','frost','shield','summon']
 const finish=['bamboo','wood','mirror','bamboo','stone','flesh','paper','clay','wood','iron','ice','reinforced','crystal']
+// A guard's physical radius is also its visible rank and reward key.
+const radii=[0,16,20,23,26]
+const payouts=[0,400,800,1200,2000]
+function guardRank(r){
+ const tier=radii.indexOf(r)
+ if(tier<1)throw Error('Missing demon size')
+ return {tier,reward:payouts[tier]}
+}
 const layouts=[[2,1,3],[1,3,2],[3,2,1],[2,3,2],[1,4,2],[3,1,3],[2,2,3],[4,1,2],[1,2,4],[2,3,3],[3,2,3],[3,3,2]]
 function towers(ch,stage,phase){
  if(ch===1)return blueprints[stage-1]
@@ -30,37 +38,59 @@ function towers(ch,stage,phase){
   if(!boss&&stage>=3&&height>=2&&(i+stage)%2===0)cargo[(n+i+1)%height]=(n+i+6)%13
   if(boss&&i===phase%3)cargo[height-1]='B'
   if(boss&&ch===7&&phase===2&&i===0)cargo[height-1]='D'
+  // Give each tall keep an occupied upper floor.
+  if(height>1&&typeof cargo[0]==='number'&&['X','G'].includes(cargo[height-1]))
+   [cargo[0],cargo[height-1]]=[cargo[height-1],cargo[0]]
   return [xs[i],cargo]
  })
 }
 function phaseFor(ch,stage,p){
  const objects=[],bridge=ch===1&&stage===3
- const box=(x,y,w,h,mat)=>objects.push({x,y,w,h,mat})
+ const box=(x,y,w,h,mat,extra={})=>objects.push({x,y,w,h,mat,...extra})-1
  let count=0
  const cell=(x,b,i,mat,w=84)=>{
-  for(const side of [-1,1])box(x+side*(w/2-10),b-30,13,60,mat)
-  box(x,b-67,w,14,mat==='iron'?'iron':mat==='ice'?'ice':'wood')
+  const hard=['granite','glacier','iron'].includes(mat),posts=[]
+  // The wall sits in a socket at ground level. Upper rooms still fall freely.
+  for(const side of [-1,1]){
+   const seat=x+side*(w/2-7.5)
+   const below=objects.findIndex(o=>o.y-o.h/2===b&&o.w>=80&&Math.abs(o.x-seat)<o.w/2)
+   posts.push(box(seat,b-30,hard?13:12,60,mat,{static:b===600,pins:hard&&below>=0?[below]:[]}))
+  }
+  box(x,b-67,w,14,hard?mat:mat==='ice'?'ice':'wood',{pins:hard?posts:[]})
   if(i==='X')box(x,b-18,30,36,'barrel')
   else if(i==='G'){for(const d of [-1,1])box(x+d*12,b-12,24,24,'glass');box(x,b-36,24,24,'glass')}
   else{
-   const boss=i==='B'||i==='D',tier=ch===1&&stage<=2?stage:boss||ch>=9&&count%3===0?4:3
+   const boss=i==='B'||i==='D'
+   const size=ch===1&&stage<=2?stage:boss||ch>=9&&count%4===0?4:
+    count%3===1?2:count%5===3?1:3
+   const r=radii[size],{tier,reward}=guardRank(r)
    const index=boss?(i==='D'?13:ch-1):i
    const ai=boss?guards[ch-1]:ch===1?['fear','shield','poison'][(stage+count)%3]:[guards[ch-1],'wind','poison','shield'][count%4]
-   const r=boss?25:22
-   objects.push({x,y:b-r,r,w:r*2,h:r*2,mat:'enemy',hp:100,tier,boss,index,ai,target:true,helmet:tier>1&&(boss||count%2===0)})
+   objects.push({x,y:b-r,r,w:r*2,h:r*2,mat:'enemy',hp:100,tier,reward,boss,index,ai,target:true,helmet:tier>1&&(boss||count%2===0)})
    count++
   }
  }
  for(const [n,[x,cargo,offset=0]] of towers(ch,stage,p).entries()){
   cargo.forEach((i,h)=>{
-   const mat=ch===1?(stage===2&&n===1?'iron':stage>=3&&h===0&&n!==1?'stone':(n+h)%2?'wood':'bamboo'):
+   let mat=ch===1?(stage===2&&n===1?'iron':stage>=3&&h===0&&n!==1?'stone':(n+h)%2?'wood':'bamboo'):
     [finish[ch-1],'wood','bamboo',finish[ch-1],'glass','reinforced'][(n+h+p+stage)%6]
+   if(h+offset===0){
+    if(ch===1){
+     mat=[['bamboo','glacier','stone'],['wood','iron','glacier'],['stone','wood','granite'],
+      ['bamboo','granite','glacier','stone'],['glacier','wood','granite'],
+      ['wood','glacier','granite','glacier','stone']][stage-1][n]
+    }else if(n>0||stage>=4){
+     mat=['glacier','granite','iron'][(ch+stage+p+n)%3]
+    }
+   }else if(h===1&&!offset&&cargo.length>=3&&n!==0){
+    mat=(ch+stage+n+p)%2?'glacier':'granite'
+   }
    cell(x,600-(h+offset)*74,i,mat,ch===1?stage===1?94:84:82)
   })
  }
  if(bridge){
-  for(const x of [956,1114])box(x,526,13,148,'wood')
-  box(1035,445,178,14,'wood');cell(1035,438,12,'bamboo',178)
+  for(const x of [956,1114])box(x,526,13,148,'glacier',{static:true})
+  box(1035,445,178,14,'reinforced');cell(1035,438,12,'bamboo',178)
   for(const x of [985,1085])box(x,420,28,36,'barrel')
  }
  if(ch>1&&stage===4)box(746,532,19,136,finish[ch-1])
@@ -70,10 +100,10 @@ function phaseFor(ch,stage,p){
 const names=['Twin Lanterns','Copper Storm','Cut the Strings','Keep the Light','Crosswinds','The Bell Thief']
 const village=[[0,1,0],[2,1,0,2],[3,0,1,2,3,1,0],[1,3,2,0,1,3],[2,3,0,1,2,3,1],[2,1,3,0,1,3,2,0,1]]
 const hints=[
- 'One hit defeats a guard. Aim at the bamboo supports or ignite a barrel.',
+ 'Small guards fall in one hit. Aim above the blue ice to reach the balcony.',
  'Two normal hits or one ultimate. Debris takes 25% and lights one eye blue.',
- 'Two blue eyes mean heavy armor. Follow an ultimate with a direct hit.',
- 'Hit the high guards first and let debris weaken the lower rooms.',
+ 'Larger demons take more hits and pay more points. Aim above the granite.',
+ 'Crack the blue ice or arc over the reinforced base to hit the upper rooms.',
  'Catch multiple guards in a single spin. Save a dash for the back tower.',
  'Break the helmet with an ultimate. Finish the boss with a second one.'
 ]
@@ -85,7 +115,7 @@ for(let ch=1;ch<=13;ch++)for(let stage=1;stage<=6;stage++){
  const intro=joins.indexOf(n),starter=intro>=0?intro:original.squad[0]
  const roster=[...new Set([starter,1,3,2,...original.squad,0])]
  const squad=ch===1?village[stage-1]:Array.from({length:stage===6?phases.length*4+1:stage<3?5:6},(_,i)=>roster[i%roster.length])
- const base=phases.reduce((s,p)=>s+1000+p.objects.reduce((a,o)=>a+(o.boss?1000:o.target?600:0),0),0)
+ const base=phases.reduce((s,p)=>s+1000+p.objects.reduce((a,o)=>a+(o.reward||0),0),0)
  list.push({...original,id,name:ch===1?names[stage-1]:original.name,stage,chapter:ch,boss:stage===6,sling:[190,455],armor:true,squad,phases,spare:1500,fixed:false,
   hint:ch===1?hints[stage-1]:stage===6?'Each wave draws from one squad. A boss takes two ultimates.':hints[2],
   medals:globalThis.huntRatings?.[id]||[base,base+1000,base+2000]})

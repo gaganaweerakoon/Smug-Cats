@@ -14,6 +14,7 @@ const mats={
   wood:[.75,.56,.11,53], bamboo:[.36,.48,.17,32], reinforced:[1.3,.62,.05,96],
   paper:[.16,.32,.01,11], clay:[1.35,.65,.08,45], glass:[.96,.34,.13,23],
   ice:[1,.04,.12,29], stone:[2.7,.72,.05,140], iron:[4,.4,.1,220],
+  glacier:[2.1,.79,.03,245], granite:[3.6,.91,.02,385],
   crystal:[1.5,.52,.15,62], barrel:[.68,.53,.11,26], flesh:[1.2,.77,.3,75],
   mirror:[2,.2,1,120], seal:[1,.57,.09,54], ground:[1,.78,.09,Infinity],
   enemy:[1.45,.7,.14,55],hero:[2.1,.41,.2,Infinity],
@@ -56,6 +57,13 @@ globalThis.Sim=class Sim{
     base.setUserData({mat:'ground',hp:Infinity,body:base});
     const explicit=phase.objects.some(o=>o.target);
     for(const o of phase.objects)this.add({...o,target:!!o.target||(!explicit&&o.mat==='enemy')});
+    // Pin reinforced joints at their bearing surfaces. Destroying either
+    // body releases the hinge automatically, so a severed floor can tip.
+    for(const o of this.items)for(const k of o.pins||[]){
+      const support=this.items[k];
+      const x=o.w>o.h?support.x:o.x;
+      world.createJoint(new P.RevoluteJoint({},support.body,o.body,vec(x,o.y+o.h/2)));
+    }
     this.portals=this.items.filter(o=>o.mat==='portal');
     world.on('pre-solve',c=>this.before(c));
     world.on('post-solve',(c,j)=>{
@@ -122,7 +130,7 @@ globalThis.Sim=class Sim{
     }
     if(a.mat==='needle'||b.mat==='needle'){
       const needle=a.mat==='needle'?a:b,object=a===needle?b:a;
-      if(!['enemy','stone','iron','ground'].includes(object.mat)){ c.setEnabled(false);return; }
+      if(!['enemy','stone','iron','ground','granite','glacier'].includes(object.mat)){ c.setEnabled(false);return; }
     }
     if(!a.shot&&!b.shot&&Math.abs(a.vx-b.vx)+Math.abs(a.vy-b.vy)<55)return;
     const m=c.getWorldManifold(null);if(!m||!m.points[0])return;
@@ -154,11 +162,10 @@ globalThis.Sim=class Sim{
     if(o.tier){this.hitArmor(o,kind);return}
     if(o.shield&&!o.burn&&!o.poison)n*=.44;
     if(o.poison)n*=1.55;
+    // Flying splinters lose energy against heavy masonry and packed ice.
+    if(kind==='debris'&&this.level.armor&&o.kind==='block')
+      n*=o.mat==='granite'?.12:o.mat==='glacier'?.24:o.mat==='iron'?.32:.69;
     o.hp-=n;
-    if(this.level.armor&&o.kind==='block'&&!o.shot&&o.mat!=='ground'){
-      const points=o.hp<=0?100:Math.min(90,10*Math.ceil(10*(1-o.hp/o.maxHp)));
-      if(points>(o.paid||0)){this.award(o,points-(o.paid||0));o.paid=points;}
-    }
     if(o.ai&&n>17&&!o.shield){o.state='stagger';o.timer=30;}
   }
   collide(a,b,speed,impulse){
@@ -220,7 +227,7 @@ globalThis.Sim=class Sim{
   wave(h){
     this.emit('pulse',h,{radius:285});
     for(const o of this.items)if(!o.shot&&Math.abs(o.x-h.x)<285&&o.y>=h.y-100){
-      push(o,Math.sign(o.x-h.x)*240,-320);this.damage(o,['stone','iron'].includes(o.mat)?245:67,'ultimate');
+      push(o,Math.sign(o.x-h.x)*240,-320);this.damage(o,['stone','iron','glacier','granite'].includes(o.mat)?245:67,'ultimate');
     }
   }
   solid(h){
@@ -254,7 +261,7 @@ globalThis.Sim=class Sim{
     };
     switch(h.index){
       case 0:h.active=20; h.radiusFX=58;break;
-      case 1:h.active=40; h.radiusFX=132; this.arc(h,magic,94);break;
+      case 1:h.active=40; h.radiusFX=this.level.armor?103:132; this.arc(h,magic,94);break;
       case 2:h.active=14;vel(h,dx*1820,dy*1820);break;
       case 3:h.active=52;h.radiusFX=84;break;
       case 4:h.active=36;h.radiusFX=182;vel(h,h.vx*.47,h.vy*.47);break;
@@ -304,6 +311,7 @@ globalThis.Sim=class Sim{
           if(o.mat!=='enemy')push(o,h.dx*25,h.dy*25);
           break;
         case 1:
+          if(o.mat==='glacier'&&o.thawTurn!==this.turn){o.thawTurn=this.turn;this.damage(o,130,'ultimate')}
           if(magic.includes(o.mat)||o.mat==='enemy'||o.mat==='barrel'){
             o.burn=96;o.shield=false;this.damage(o,5);
           }break;
@@ -315,7 +323,7 @@ globalThis.Sim=class Sim{
           if(end)push(o,h.dx*480,h.dy*480);
           else push(o,-.32*o.vx,-.32*o.vy);
           break;
-        case 6:if(fuel.includes(o.mat)||o.mat==='ice'){o.burn=90;this.damage(o,14);}break;
+        case 6:if(o.mat==='glacier')this.damage(o,39,'ultimate');else if(fuel.includes(o.mat)||o.mat==='ice'){o.burn=90;this.damage(o,14);}break;
         case 11:{
           const m=Math.max(1,o.body.getMass());
           if(end){push(o,dx*8/m,dy*8/m);this.damage(o,57/m);}
@@ -479,8 +487,10 @@ globalThis.Sim=class Sim{
     if(o===this.hero)this.hero=null;
     if(!broken||o.shot)return;
     this.emit('break',o);
-    this.award(o,o.boss?1000:o.mat==='enemy'?600:100-(o.paid||0));
-    if(o.mat==='barrel'||o.ai==='bomb')this.blast(o,166,145);
+    if(o.mat==='enemy')this.award(o,o.reward||(o.boss?1000:600));
+    else if(!this.level.armor)this.score+=100;
+    if(o.mat==='barrel'&&this.level.armor)this.blast(o,99,93);
+    else if(o.mat==='barrel'||o.ai==='bomb')this.blast(o,166,145);
     if(o.mat==='glass')for(const b of this.items)if(b.mat==='glass'&&gap(b,o)<58)this.damage(b,24);
     if(o.mat==='crystal')for(const b of this.items)if(b.shield)b.shield=false;
     if(o.protect)this.finish(false,'The protected relic broke');
