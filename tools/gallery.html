@@ -22,7 +22,7 @@ small{display:block;margin:8px 0;color:#c4d6df}#targets{position:absolute;left:-
 globalThis.art={hero:new Image(),demon:new Image()};art.hero.src='@hero@';art.demon.src='@demon@';
 </script>
 <script>@cast@</script>
-<script>@heads@</script><script>@demons@</script>
+<script>@heads@</script><script>@portraits@</script><script>@demons@</script>
 <script>
 const $=id=>document.getElementById(id),board=$('sheet'),g=board.getContext('2d'),modal=$('modal'),dc=$('detail').getContext('2d');
 let kind='hero',stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,selected=0,raw=false,layout=[],back=document.createElement('canvas');
@@ -72,7 +72,7 @@ $('hero').onclick=()=>sheet('hero');$('boss').onclick=()=>sheet('boss');$('base'
 $('prev').onclick=()=>inspect(selected-1);$('next').onclick=()=>inspect(selected+1);$('closeBtn').onclick=()=>modal.close();
 document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')inspect(selected+(e.key==='ArrowRight'?1:-1))};
 modal.onclose=paint;function label(){$('freeze').textContent=stopped?'Play':'Pause';$('motion').textContent=stopped?'Play motion':'Pause motion'}label();$('freeze').onclick=$('motion').onclick=()=>{stopped=!stopped;label()};
-Promise.all([demonsReady,art.hero.decode(),art.demon.decode(),...['brush','sans','serifA'].map(f=>document.fonts.load('40px '+f))]).then(()=>{
+Promise.all([loadHeroes(heroes.keys()),demonsReady,art.hero.decode(),art.demon.decode(),...['brush','sans','serifA'].map(f=>document.fonts.load('40px '+f))]).then(()=>{
 sheet('hero');window.loaded=true;setInterval(()=>{if(!stopped&&!document.hidden){t+=.05;paint()}},50)
 });
 </script></html>

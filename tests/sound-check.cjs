@@ -102,6 +102,9 @@ async function listen(browser,mobile){
   return min
  },events)
  if(site){
+  // Exercise the low-data path on reload. Normal startup warms compressed
+  // tracks but must still wait for input before decoding or playing music.
+  await p.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}))
   tracks.length=0
   await p.reload()
   await click('start:0')

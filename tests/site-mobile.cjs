@@ -1,11 +1,15 @@
 // Feed the hosted assets directly through an isolated Playwright route.
-// No server or network access. Simulate a failed PNG request before retry.
+// No server or network access. Simulate a failed sprite request before retry.
 const {chromium}=require('playwright'),fs=require('node:fs'), assert=require('node:assert/strict')
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
  try{
  const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:844,height:390}})
+ // Verify the low-bandwidth fallback and recovery independently of the
+ // normal startup prefetch, which is exercised in loading.cjs.
+ await p.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}))
  const errors=[],requests=[]
+ const sprite=f=>f.includes('/assets/sprites/')
  let fail=true,releaseSky,releaseRoster
  const firstSky=new Promise(done=>releaseSky=done)
  const roster=new Promise(done=>releaseRoster=done)
@@ -16,23 +20,25 @@ const {chromium}=require('playwright'),fs=require('node:fs'), assert=require('no
   if(u.origin!=='https://moon.invalid')return route.abort()
   const file='dist/site'+u.pathname
   if(!fs.existsSync(file)){errors.push(file);return route.abort()}
-  if(fail&&file.endsWith('kamanue.png')){fail=false;return route.abort()}
+  if(fail&&/kamanue\.(png|webp)$/.test(file)){fail=false;return route.abort()}
   requests.push([file,fs.statSync(file).size])
-  if(file.endsWith('/bg1.webp'))await firstSky
-  if(file.endsWith('/nakime.png'))await roster
+  if(/\/bg1\.(avif|webp)$/.test(file))await firstSky
+  if(/\/nakime\.(png|webp)$/.test(file))await roster
   await route.fulfill({path:file})
  })
  const ready=async()=>p.waitForFunction(()=>!document.getElementById('loading')&&!G.loading)
  const act=async name=>p.locator('[data-act="'+name+'"]').first().tap()
  await p.goto('https://moon.invalid/index.html');await ready()
- console.log('Before first input',requests.reduce((n,[f,size])=>n+size,0),'bytes',requests.length,'files')
- assert(!requests.some(([f])=>f.endsWith('.png')||f.endsWith('.mp3')))
+ console.log('Data Saver before first input',requests.reduce((n,[f,size])=>n+size,0),'bytes',requests.length,'files')
+ assert(!requests.some(([f])=>sprite(f)||f.endsWith('.mp3')))
+ assert.deepEqual(requests.filter(([f])=>f.includes('/heroes/')).map(([f])=>f.split('/').pop()).sort(),
+  ['inosuke.avif','left.avif','nezuko.avif','right.avif','tanjiro.avif'])
  // Record even a one-frame return to the full startup curtain.
  await p.evaluate(()=>{
   window.curtains=0
   new MutationObserver(changes=>{
    for(const change of changes)for(const el of change.addedNodes)if(el.id==='loading')curtains++
-  }).observe(document.getElementById('stage'),{childList:true})
+  }).observe(document.body,{childList:true,subtree:true})
  })
  await act('start:0')
  await p.locator('#assetNote button[data-act="retry"]').tap()
@@ -40,7 +46,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'), assert=require('no
  // Keep the first chapter painting pending until the actual controls work.
  assert.equal(await p.evaluate(()=>G.sim.status),'ready')
  assert(await p.evaluate(()=>!sky(0).ready&&!!G.currentSky?.naturalWidth))
- assert(requests.filter(([f])=>f.endsWith('.png')).length<16)
+ assert(requests.filter(([f])=>sprite(f)).length<16)
  const area=await p.locator('[data-act="choose:1"]').boundingBox()
  assert(area.width>=44&&area.height>=44,'Queue control is under 44 CSS pixels')
  await act('choose:1')
@@ -60,6 +66,11 @@ const {chromium}=require('playwright'),fs=require('node:fs'), assert=require('no
  assert.equal(await p.evaluate(()=>G.moves[0].actions.length),1)
  await act('retry');await act('confirmRetry');await act('pause');await act('home');await ready()
  await act('heroes');await ready()
+ await p.waitForFunction(()=>{
+  const faces=[...document.querySelectorAll('[data-head=hero]')]
+  return faces.length>=13&&faces.every(c=>c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]>0)
+ })
+ assert.equal(new Set(requests.filter(([f])=>f.includes('/heroes/')).map(([f])=>f)).size,15)
  await act('home');await ready()
  await act('options');await ready()
  await act('home');await ready()
@@ -73,7 +84,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'), assert=require('no
   const faces=[...document.querySelectorAll('[data-head="boss"]')]
   return faces.length===16&&faces.every(c=>c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]>0)
  })
- assert.equal(requests.filter(([f])=>f.endsWith('.png')).length,16)
+ assert.equal(requests.filter(([f])=>sprite(f)).length,16)
  assert.equal(await p.evaluate(()=>curtains),0)
  assert.equal(await p.evaluate(()=>paintings.size<=3&&paintings.has(11)),true)
  assert.deepEqual(errors,[])

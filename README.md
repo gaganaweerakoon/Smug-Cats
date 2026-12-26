@@ -2,13 +2,13 @@
 
 The dawn bell is missing. The village has missed breakfast. Launch a squad of smug heads into thirteen regions and get the sun back.
 
-![Smug Cats landscape title screen](docs/evidence/title.jpg)
+![Smug Cats landscape title screen](docs/evidence/mobile-heroes-title.jpg)
 
-[Play on ChatGPT Sites](https://smug-cats-moon-road.bountifulchant16.chatgpt.site) · Owner access required. Use the slot menu to export before switching sites.
+[Play on ChatGPT Sites](https://smug-cats-thirteen-moons.bountifulchant16.chatgpt.site) · Access follows the existing Site sharing settings. Use the slot menu to export before switching sites.
 
 ## Play offline
 
-Open **Smug-Cats.html** from the playable download in a modern Chromium browser. Extract the ZIP first. No installer, account or network connection is required. The game requires a landscape window. Turn your phone sideways or widen the window to play. A browser that displays HTML as text needs to open it as a web page.
+Open **Smug-Cats.html** from the playable download in a modern Chromium browser. No installer, account or network connection is required. The game requires a landscape window. Turn your phone sideways or widen the window to play. A browser that displays HTML as text needs to open it as a web page.
 
 Choose **First flight** and **To sling**. Drag the loaded head left and slightly down. Release to launch. Tap a target in flight to curve the water arc. Aim for the guards inside the towers. Drag back to the cradle to cancel. Open **Pause → Precision aim** for a numeric launch and an optional timed ability.
 
@@ -16,10 +16,10 @@ Choose **First flight** and **To sling**. Drag the loaded head left and slightly
 - **Moon gates** open after the preceding boss when you have enough campaign moons. Chapters 4, 7, 10 and 13 require 24, 54, 90 and 132 respectively. Replay earlier levels to improve your best ratings. Your moons stay with you.
 - **Heroes** shows all 13 cats in action. Choose **Replay lesson** to practice at your own pace. The lesson waits at each ring for a tap. **Challenges** leads to trials, duels and score runs. **Challenges → Classic road** keeps all 208 original levels, replays and scores. The shorter campaign tracks progress separately.
 - **Options** includes help, trajectory length, separate volume controls and motion settings. The paw at the top left opens saves. The speaker and gear at the top right control sound and options. Export before moving the game, switching browsers or clearing site data. The preview and downloaded game have separate storage.
-- The workshop edits device-local portraits. Revert a portrait to see the supplied version. Original photos and drawings are bundled.
+- The workshop edits device-local portraits. Revert a portrait to see the supplied version. The game uses all 13 supplied portraits, including the corrected Inosuke with two floating swords. Each hero has a distinct sound effect. Each supplied opponent has identical decoded pixels in the lossless WebP build.
 
-The **source download** continues GitHub main from c8a6f14. The previous Site and new Site have separate browser storage. Export a slot on the old Site, then import into an empty slot here. Choose **Options → Keep offline** on the hosted game for the full download. See [mobile setup](docs/MOBILE.md).
+This update preserves the save format and origin of the Thirteen Moons Site. To transfer from a different origin such as Moon Road, export a slot there and import into an empty slot here. Choose **Options → Keep offline** on the hosted game for the full download. See [mobile setup](docs/MOBILE.md).
 
-Install Node 24 and npm 11, run `npm ci` and `npm run build`, then open `dist/Smug-Cats.html`. The web build in `dist/site` loads artwork and tracks on demand. The old recovery archive is excluded from the current distribution.
+Install Node 24 and npm 11, run `npm ci` and `npm run build`, then open `dist/Smug-Cats.html`. The web build in `dist/site` preloads compressed media during the opening, then decodes it on demand. On Data Saver or 2G it skips the optional downloads. The old recovery archive is excluded from the current distribution.
 
-[Build and tests](docs/BUILD.md) · [Controls](docs/CONTROLS.md) · [Hero guide](docs/HERO_GUIDE.md) · [Game design](docs/GAME_DESIGN.md) · [Coverage](docs/LEVEL_COVERAGE.md) · [QA](docs/TEST_REPORT.md) · [Limitations](docs/KNOWN_ISSUES.md) · [Handoff](HANDOFF.md)
+[Mobile size and performance](docs/MOBILE_SIZE.md) · [Build and tests](docs/BUILD.md) · [Controls](docs/CONTROLS.md) · [Hero guide](docs/HERO_GUIDE.md) · [Game design](docs/GAME_DESIGN.md) · [Coverage](docs/LEVEL_COVERAGE.md) · [QA](docs/TEST_REPORT.md) · [Limitations](docs/KNOWN_ISSUES.md) · [Handoff](HANDOFF.md)

@@ -1,6 +1,6 @@
 // One gesture-unlocked Web Audio graph for the score, effects and ambience.
 const sound=(()=>{
-let ac,noise,bus,effects,debris,voiceWave,air,music,song,scoreMeter,fxMeter,airMeter,loading,want=0,prefs={},gates={},visible=!document.hidden,problem=false
+let ac,noise,bus,effects,debris,element,air,music,song,scoreMeter,fxMeter,airMeter,loading,scoreReady,want=0,prefs={},gates={},visible=!document.hidden,problem=false
 function channel(){
  const gain=ac.createGain(),meter=ac.createAnalyser()
  meter.fftSize=2048;gain.gain.value=0;gain.connect(meter);meter.connect(ac.destination)
@@ -35,9 +35,8 @@ function init(){
   })
   bus.connect(effects)
   debris=ac.createGain();debris.connect(bus)
-  // Finite harmonics avoid the bright buzz of an unfiltered sawtooth.
-  const partials=new Float32Array([0,1,.53,.31,.22,.14,.10,.07,.045,.03,.02,.01])
-  voiceWave=ac.createPeriodicWave(new Float32Array(partials.length),partials)
+  element=ac.createGain();element.connect(bus)
+  scoreReady=null
   ;[music,scoreMeter]=channel()
   ;[air,airMeter]=channel()
   noise=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate)
@@ -71,9 +70,17 @@ async function startScore(n){
  const context=ac,job=loading=new AbortController()
  job.track=n
  try{
-  const bytes=await scoreBytes(pack.tracks[n],job.signal)
+  // Aborting fetch cannot cancel a running decoder. Let it (or the previous
+  // crossfade) finish before allocating another full stereo track.
+  if(scoreReady)await scoreReady
   if(job.signal.aborted)return
-  const buffer=await context.decodeAudioData(bytes)
+  const bytes=await scoreBytes(mediaURL(pack.tracks[n]),job.signal)
+  if(job.signal.aborted)return
+  const decoding=context.decodeAudioData(bytes)
+  // The shared promise must neither retain the decoded buffer nor propagate
+  // a failed track to its successor. The original job handles the error.
+  scoreReady=decoding.then(()=>{},()=>{})
+  const buffer=await decoding
   if(job.signal.aborted||context!==ac||want!==n||song?.track===n)return
   const source=ac.createBufferSource(),volume=ac.createGain(),now=ac.currentTime
   source.buffer=buffer;source.loop=true;source.connect(volume);volume.connect(music)
@@ -82,7 +89,9 @@ async function startScore(n){
   if(song){
    const gain=song.volume.gain
    gain.cancelScheduledValues(now);gain.setValueAtTime(gain.value,now)
-   gain.linearRampToValueAtTime(0,now+.28);song.source.stop(now+.3)
+   gain.linearRampToValueAtTime(0,now+.28)
+   scoreReady=new Promise(resolve=>{song.source.onended=()=>resolve()})
+   song.source.stop(now+.3)
   }
   song={source,volume,track:n};problem=false
  }catch(err){
@@ -146,67 +155,45 @@ function tone(a,b,len,v=.25,kind='sine',delay=0,out=bus){
  else o.start(start)
  o.stop(start+len+.015)
 }
-const meow=(pitch)=>{tone(pitch*.7,pitch,.115,.14,'triangle');tone(pitch,pitch*.53,.32,.15,'triangle',.087)}
-// Opening pitch, yowl peak, tail, seconds, peak position, vocal tract scale,
-// trill rate and depth. Cast order follows cast.js. Shared by every sling release.
-const calls=[
- [370,640,293,.58,.36,1.00, 7,.023], // Tanjiro
- [515,790,442,.50,.41,1.16, 9,.030], // Nezuko
- [420,940,335,.40,.26,1.23,12,.044], // Zenitsu
- [245,490,172,.49,.30,.86,26,.083],  // Inosuke
- [330,510,300,.66,.47,.97, 5,.012], // Giyu
- [575,845,515,.38,.50,1.20, 8,.019], // Shinobu
- [320,680,224,.60,.29,.94,17,.049], // Rengoku
- [391,715,351,.52,.32,1.05, 6,.072], // Tengen
- [495,870,473,.64,.44,1.17, 7,.041], // Mitsuri
- [453,623,334,.57,.24,1.10, 4,.017], // Muichiro
- [210,393,165,.71,.39,.80, 8,.034], // Gyomei
- [273,599,232,.43,.35,.91,21,.059], // Sanemi
- [425,675,281,.54,.54,1.08,11,.046] // Obanai
+// Duration, noise sweep, strike spacing, and three resonances in cast order.
+// Fixed pitches keep each motif recognizable even with a little tempo variation.
+const motifs=[
+ [.58, 840,4100,.16, 523,784,1047], // Water Arc • rising droplets
+ [.50,3100, 490,.11, 294,440,1175], // Bloodflame • ember sparks
+ [.40,6600, 360,.07,1568,784, 196], // Thunder Dash • electric crack
+ [.66,1900,4800,.23, 698,659, 330], // Beast Spiral • paired blades
+ [.71,1500, 320,.21, 392,588, 784], // Still Water • open fifth
+ [.42,3800,6100,.13,1319,1760,2093], // Poison Bloom • needle glints
+ [.59, 470,3200,.10, 220,330, 660], // Flame Charge • rushing flame
+ [.54,2300, 280,.24, 330,247, 165], // Resonance Bombs • three drum strokes
+ [.57,4200,1300,.18, 880,1319,1109], // Ribbon Whip • bright chord
+ [.69, 620,2800,.22, 988,740, 494], // Mist Passage • fading bells
+ [.71, 980, 140,.12, 196,147,  98], // Mountain Breaker • stone impacts
+ [.43, 930,5700,.15, 440,880,1319], // Tornado Break • spinning gust
+ [.48,5700,1800,.19, 740,554, 831]  // Serpent Path • zigzag chimes
 ]
-// Timing of open vowel, catch in the throat, depth of that catch, and
-// terminal pitch bend. Two-part chirps alternate with held calls and growls.
-const diction=[
- [.47,.00,0,-.08],[.41,.53,.74,.25],[.31,.72,.43,-.18],
- [.34,.43,.35,-.23],[.64,.00,0,-.03],[.56,.31,.68,.18],
- [.29,.00,0,-.21],[.39,.44,.89,.21],[.58,.58,.62,.33],
- [.52,.00,0,.09],[.43,.29,.24,-.09],[.36,.54,.47,-.26],
- [.53,.32,.45,.26]
-]
-function call(index,hit=false){
- const [low,peak,tail,duration,peakAt,size,rate,depth]=calls[index]
- const [open,catchAt,dip,bend]=diction[index]
- const drift=.974+.052*Math.random(),length=(hit?duration*.36:duration)*drift,crest=hit?.19:peakAt
- // Start behind the sling snap. Bend the same vocal source continuously from
- // a closed nasal onset through an open vowel to a soft, rounded falling tail.
- const start=ac.currentTime+(hit?.032:.045),voice=ac.createOscillator(),mouth=ac.createGain()
- voice.setPeriodicWave(voiceWave)
- const curve=new Float32Array(hit?48:96),envelope=new Float32Array(curve.length+1)
- for(let i=0;i<curve.length;i++){
-  const u=i/(curve.length-1),v=u<crest?u/crest:(u-crest)/(1-crest)
-  const glide=u<crest?low+(peak-low)*Math.sin(v*Math.PI/2):peak+(tail-peak)*v*v*(3-2*v)
-  const catchLevel=dip*Math.exp(-(((u-catchAt)/.066)**2))
-  const trill=Math.sin(2*Math.PI*rate*u*length)*Math.sin(Math.PI*u)
-  const turn=bend*Math.sin(Math.PI*Math.max(0,(u-.55)/.45))
-  curve[i]=drift*glide*(1+turn+depth*trill-.13*catchLevel)*(hit?.86:1)
-  const attack=Math.min(1,u/(hit?.14:.24)),release=Math.min(1,(1-u)/(hit?.58:.4))
-  envelope[i]=(hit?.26:.44)*attack*release**1.5*(1-catchLevel)*(1+depth*3*trill)
- }
- voice.frequency.setValueCurveAtTime(curve,start,length)
- function formant(q,closed,ee,ah,ow){
-  const f=ac.createBiquadFilter()
-  f.type='bandpass';f.Q.value=q
-  f.frequency.setValueAtTime(closed*size,start)
-  f.frequency.exponentialRampToValueAtTime(ee*size,start+open*.43*length)
-  f.frequency.exponentialRampToValueAtTime(ah*size,start+open*length)
-  f.frequency.exponentialRampToValueAtTime(ow*size,start+length)
-  voice.connect(f);f.connect(mouth)
- }
- formant(1.45,420,620,1140,490)
- formant(2.65,1350,2930,2050,915)
- mouth.gain.setValueCurveAtTime(envelope,start,length)
- tone(1450*size,360*size,length*.6,.055,'noise',.056)
- mouth.connect(bus);voice.start(start);voice.stop(start+length)
+function signature(index,mode){
+ const [duration,from,to,spacing,...notes]=motifs[index]
+ const hit=mode==='impact',pick=mode==='pick'
+ const delay=pick?0:hit?.032:.045
+ const length=duration*(pick?.5:hit?.36:1)*(.974+.052*Math.random())
+ const level=pick?.14:hit?.13:.215
+ tone(from,to,length,level*1.8,'noise',delay,element)
+ // A compact two-note preview on selection. Heavy hits reverse the motif.
+ if(hit)notes.reverse()
+ if(pick)notes.pop()
+ notes.forEach((f,j)=>{
+  const offset=spacing*j*length,t=ac.currentTime+delay+offset,end=ac.currentTime+delay+length
+  const strike=ac.createOscillator(),ring=ac.createGain()
+  strike.type=f<360?'triangle':'sine'
+  strike.frequency.value=f
+  const v=level*(1-.16*j)*(f>1200?.68:1)
+  ring.gain.setValueAtTime(0,t)
+  ring.gain.linearRampToValueAtTime(v,t+.004)
+  ring.gain.exponentialRampToValueAtTime(v*.035,end-.012)
+  ring.gain.linearRampToValueAtTime(0,end)
+  strike.connect(ring);ring.connect(element);strike.start(t);strike.stop(end)
+ })
 }
 // Resonant pitch, release, transient colour and break detail.
 const timbres={
@@ -294,15 +281,13 @@ function effect(e){
   break
  case 'imp':tone(1140,e.points===400?2280:1520,.15,.13);break
  case 'pick':case 'launch':{
-  const [start,peak,end,pace,wave]=[
-   [305,640,390,.11,0],[780,930,420,.085,1],[410,1680,240,.042,2],[145,236,81,.16,2],
-   [287,370,293,.21,0],[915,1360,960,.062,0],[202,560,124,.13,2],[403,805,604,.085,1],
-   [655,986,492,.145,0],[810,620,240,.18,0],[172,108,53,.19,1],[350,923,555,.095,2],[740,410,877,.105,1]
-  ][index],kind=['sine','triangle','sawtooth'][wave]
-  let v=wave===2?.075:.22
-  if(type==='launch')v*=.34
-  tone(start,peak,pace*1.6,v,kind);tone(peak,end,pace*2.7,v,kind,pace)
-  if(type==='launch'){gates.yelp=ac.currentTime+calls[index][3]*.78;duck();call(index);tone(315,65,.27,.28,'triangle');tone(1200+peak,140,.32,.23,'noise')}
+  if(type==='launch'){
+   gates.strike=ac.currentTime+motifs[index][0]*.78
+   duck()
+   tone(315,65,.27,.28,'triangle')
+   tone(1200+motifs[index][4],140,.32,.23,'noise')
+  }
+  signature(index,type)
   if(index===3)tone(260,86,.41,.36,'noise')
   break
  }
@@ -353,15 +338,15 @@ function effect(e){
   if(mat==='enemy'){
    if(admit(e.boss?'boss':'defeat',.085)){
     duck()
-    meow(520-65*(e.tier||2));tone(760,1510,.24,.16,'sine',.09)
+    tone(390+65*(e.tier||2),390+65*(e.tier||2),.39,.19,'triangle');tone(760,1510,.24,.16,'sine',.09)
     if(e.boss)tone(171,61,.59,.37,'triangle')
    }
   }else if(admit('break',.055))contact(mat,true,1)
   break
  case 'impact':
   // Save the reaction for the first heavy collision of each throw.
-  if(e.index!=null&&e.power>.55&&admit('yelp',Infinity)){
-   call(index,true);duck()
+  if(e.index!=null&&e.power>.55&&admit('strike',Infinity)){
+   signature(index,type);duck()
   }
   if(admit(e.index==null?'impact':'direct',.065))contact(mat,false,e.power??.6)
   break
@@ -369,8 +354,8 @@ function effect(e){
  case 'blast':if(admit('blast',.12)){tone(155,28,.55,.39,'sine',0,debris);tone(1650,38,.75,.4,'noise',0,debris)}break
  case 'chain':if(admit('chain',.06))tone(4150,415,.18,.25,'noise');break
  case 'phase':case 'won':tone(440,880,.57,.23);tone(1200,1180,.79,.12,'sine',.15);break
- case 'unlock':for(let i=0;i<4;i++)tone([330,440,554,880][i],[330,440,554,880][i],.33,.2,'triangle',.08*i);meow(590);break
- case 'lost':meow(245);break
+ case 'unlock':for(let i=0;i<4;i++)tone([330,440,554,880][i],[330,440,554,880][i],.33,.2,'triangle',.08*i);tone(1760,1760,.34,.095,'sine',.087);break
+ case 'lost':tone(294,294,.32,.16,'triangle');tone(196,196,.32,.17,'triangle',.087);break
  }}
 function visibility(){
  visible=!document.hidden

@@ -31,7 +31,7 @@ if(!files.length)files.push('dist/Smug-Cats.html')
      last=t
     }
     times.sort((a,b)=>a-b)
-    return {menuMs:window.startTime,rafPerSecond:times.length*1000/(last-start),
+    return {menuMs:window.startTime,readyMs:performance.getEntriesByName('smug-ready')[0]?.startTime??window.startTime,rafPerSecond:times.length*1000/(last-start),
      p95Ms:times[Math.floor(times.length*.95)],maxMs:times.at(-1),heapBytes:performance.memory.usedJSHeapSize}
    })
    report[i].runs.push(sample)

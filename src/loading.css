@@ -1,0 +1,91 @@
+/* Keep the splash outside the scaled playfield so the sky reaches the bezel. */
+#loading{
+ --u:min(1vh,.65vw);
+ position:fixed;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 32%,#375880,#101934 65%,#060c1d);
+ color:#fff3cf;font:calc(4 * var(--u))/1.15 serifA,serif;
+}
+#loading #loadSky,#loading:before,#loading .loadCast{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+#loading #loadSky{object-fit:cover;object-position:center 42%;z-index:-2}
+#loading #loadSky:not([src]){visibility:hidden}
+#loading:before{
+ content:"";z-index:-1;
+ background:linear-gradient(#050c2680,transparent 30%,#12133433 54%,#080c26df 84%,#050b1c),
+ radial-gradient(ellipse at 50% 38%,#16254a70,transparent 47%,#060c25a6 95%)
+}
+#loading .loadCast canvas{
+ position:absolute;height:auto;aspect-ratio:1;
+ filter:drop-shadow(0 .8vh .45vh #140d25aa) drop-shadow(0 0 1.8vh #ffba5c55);
+ transform:translate(-50%,-50%) rotate(var(--tilt))
+}
+#loading #loadHero0{left:calc(50% - 49 * var(--u));top:39%;width:calc(51 * var(--u));--tilt:-12deg}
+#loading #loadHero1{left:calc(50% + 41 * var(--u));top:25%;width:calc(40 * var(--u));--tilt:9deg}
+#loading #loadHero3{left:calc(50% + 53 * var(--u));top:54%;width:calc(41 * var(--u));--tilt:12deg}
+#loading .loadLogo{
+ position:absolute;top:37%;left:50%;transform:translate(-50%,-50%);
+ text-transform:uppercase;white-space:nowrap;
+ font:calc(18.5 * var(--u))/.81 brush,sans-serif;letter-spacing:-.04em;
+ filter:drop-shadow(0 .65vh .12vh #201127)
+}
+#loading .loadLogo span{
+ display:block;transform:rotate(-6deg) skewX(-4deg);
+ paint-order:stroke fill;-webkit-text-stroke:.085em #29152b;color:#fff6ce;
+ text-shadow:0 .055em #c03b27,0 .09em #3a1026
+}
+#loading .loadLogo span+span{color:#ffce59;font-size:1.08em}
+#loading .loadLogo small{
+ display:block;margin-top:calc(4.5 * var(--u));color:#ffde91;
+ font:calc(3.45 * var(--u))/1.1 serifA,serif;letter-spacing:.13em;
+ text-shadow:0 1px 4px #13091d,0 0 12px #13091d
+}
+#loading .loadFoot{
+ position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(74vw,108vh);text-shadow:0 .2vh .4vh #09051b,0 0 1vh #09051b
+}
+#loading .loadLabel{font:3.75vh/1.15 serifA,serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.8vh}
+#loading #loadPct{display:inline-block;min-width:3em;font:3.6vh/1 brush,sans-serif;letter-spacing:0;color:#ffd478}
+#loading #loadTrack{
+ position:relative;height:4.55vh;padding:.74vh;border-radius:2.4vh;
+ background:linear-gradient(#fff3ac,#d7903b 22%,#6c341c 49%,#47231f 62%,#ae622b 82%,#ffdc7e);
+ box-shadow:0 0 0 .32vh #261324,0 .56vh 0 .28vh #371b23,0 1vh 1.5vh #040717cc;
+}
+#loading #loadTrack:before{
+ content:"";position:absolute;inset:.55vh;border-radius:inherit;
+ background:linear-gradient(#0f0920,#372342);box-shadow:inset 0 .4vh .45vh #0c071bbb,0 1px #ffe397
+}
+#loading #loadFill{
+ position:relative;height:100%;width:0;border-radius:inherit;overflow:hidden;
+ background:linear-gradient(#ffffcf,#ffdf55 20%,#ffad14 55%,#e36a13 81%,#ffcb3e);
+ box-shadow:0 0 1.3vh #ffad2888,inset 0 -.22vh .16vh #b94d11;
+ transition:width .22s ease-out
+}
+#loading #loadFill:before,#loading #loadFill:after{content:"";position:absolute;inset:0}
+#loading #loadFill:before{
+ background:repeating-linear-gradient(100deg,transparent 0 3.3vh,#84351488 3.3vh 3.54vh,#ffe88b 3.54vh 3.72vh)
+}
+#loading #loadFill:after{
+ background:linear-gradient(107deg,transparent 38%,#fffdeb99 49%,transparent 60%);
+ animation:smugGoldSweep 2.25s infinite ease-in-out
+}
+@keyframes smugGoldSweep{from{transform:translateX(-75%)}to{transform:translateX(75%)}}
+#loading .loadFoot:before,#loading .loadFoot:after{
+ content:"";position:absolute;z-index:1;top:7.15vh;width:2.5vh;height:2.5vh;
+ transform:rotate(45deg);border:.32vh solid #ffdc80;border-radius:.32vh;
+ background:linear-gradient(135deg,#fff9c3,#ffbc32 48%,#b54715 52%,#ff9e22);
+ box-shadow:0 0 0 .35vh #4e2420,0 0 0 .5vh #e2a14e,.4vh .4vh .65vh #100b22
+}
+#loading .loadFoot:before{left:-1.25vh}
+#loading .loadFoot:after{right:-1.25vh}
+#loading .loadTip{margin-top:2.55vh;font:clamp(12px,2.55vh,28px)/1.25 sans,sans-serif;color:#fffaf1;text-wrap:balance;min-height:2.5em}
+#loading .loadTip>b{font:1em brush,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffce6a;margin-right:.48em}
+#loading.loadError{font-size:clamp(20px,4vh,44px);padding:5vw}
+#loading.loadError button{margin-top:2vh;min-height:44px;padding:.4em 1.3em;font-size:clamp(16px,3vh,32px)}
+@media(orientation:portrait){#loading{display:none}}
+@media(prefers-reduced-motion:reduce){
+ #loading #loadFill{transition:none}
+ #loading #loadFill:after{animation:none}
+}
+
+#loading[hidden]{display:none}

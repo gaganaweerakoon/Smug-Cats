@@ -7,7 +7,20 @@
 </style></head>
 <body><main id="stage"><canvas id="world" width="1280" height="720" aria-label="Slingshot arena"></canvas><section id="ui"></section>
 <div id="assetNote" role="status" hidden></div>
-<div id="toast" role="status"></div><div id="loading" role="status">Painting the moon…</div></main>
+<div id="toast" role="status"></div></main>
+<div id="loading">
+<img id="loadSky" alt="">
+<div class="loadCast" aria-hidden="true">
+<canvas id="loadHero0" width="480" height="480"></canvas>
+<canvas id="loadHero1" width="480" height="480"></canvas>
+<canvas id="loadHero3" width="480" height="480"></canvas>
+</div>
+<div class="loadLogo"><span>Smug</span><span>Cats</span><small>The Thirteen Moons</small></div>
+<div class="loadFoot">
+<div class="loadLabel">Loading <span id="loadPct">0%</span></div>
+<div id="loadTrack" role="progressbar" aria-label="Loading game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loadFill"></div></div>
+<div class="loadTip"><b>Tip</b><span></span></div>
+</div></div>
 <div id="rotate" role="status">
 <svg aria-hidden="true" viewBox="0 0 160 132" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
  <path d="M49 50Q59 12 108 16L98 5M108 16 96 29"/>

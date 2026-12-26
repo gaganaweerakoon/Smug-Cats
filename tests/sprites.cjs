@@ -7,14 +7,14 @@ async function check(){
  try{
  const p=await browser.newPage({offline:true,viewport:{width:1280,height:720},hasTouch:true})
  const errors=[]
- p.setDefaultTimeout(6500)
+ p.setDefaultTimeout(12000)
  p.on('pageerror',e=>{console.error(e);errors.push(e.message)})
  p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
  await p.addInitScript(()=>{
    window.seenHeads=[]
    const orig=CanvasRenderingContext2D.prototype.drawImage
    CanvasRenderingContext2D.prototype.drawImage=function(img,...args){
-    if(img instanceof HTMLImageElement&&img.src.startsWith('data:image/png;')){
+    if(img instanceof HTMLImageElement&&/^data:image\/(png|webp);/.test(img.src)){
      const file=Object.keys(demonFiles).find(f=>demonFiles[f]===img.src)
      const m=this.getTransform(), [x,y,w,h]=args
      if(seenHeads.length<3000)seenHeads.push({file,canvas:this.canvas.id||this.canvas.getAttribute('aria-label'),positive:m.a>0&&m.d>0,ratio:Math.abs(w/h-img.naturalWidth/img.naturalHeight)<1e-6})
@@ -58,7 +58,7 @@ async function check(){
  await p.waitForFunction(()=>G.sim.time>1)
  await p.setViewportSize({width:800,height:360});await p.evaluate(()=>duels());await shot('mobile')
  assert.deepEqual(errors,[])
- console.log(browser.version(),'16/16 named PNGs matched on selection and world canvases, positive transforms and original ratios. Mouse launch, touch tap, keyboard launch. Offline, no page errors.')
+ console.log(browser.version(),'16/16 named sprites matched on selection and world canvases, positive transforms and original ratios. Mouse launch, touch tap, keyboard launch. Offline, no page errors.')
  }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})

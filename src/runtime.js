@@ -6,7 +6,7 @@ function sky(index,revisit=false){
  if(!im||revisit&&im.failed){
   im=new Image()
   im.decoding='async'
-  im.src=pack.bg[index]
+  im.src=mediaURL(pack.bg[index])
   im.loaded=im.decode().then(()=>{im.ready=true},err=>{im.failed=true;throw err})
   im.loaded.catch(()=>{}) // optional chapter paintings may fail while offline
  }
@@ -16,6 +16,9 @@ function sky(index,revisit=false){
   if(paintings.size>(navigator.deviceMemory<=2?2:3))paintings.delete([...paintings.keys()].find(k=>k!==11))
  }
  return im
+}
+function mediaURL(file){
+ return pack.hosted?file:document.getElementById('media-'+file).textContent
 }
 let assetVisit=0
 // Menus remain interactive while portraits arrive. Only entering live play
@@ -41,14 +44,20 @@ function sceneAssets(done,workshop=false){
    if(!level.armor&&level.chapter===7)ids.push(13)
   }
  }
- const heads=loadDemons(ids)
+ const cast=workshop||G.scene==='practice'?[...heroes.keys()]:
+  Array.from(ui.querySelectorAll('[data-head="hero"]'),el=>+el.dataset.index)
+ if(G.scene==='home')cast.push(...titleCast(G.titleHero))
+ if($('demo')&&G.lesson)cast.push(G.lesson.i)
+ if(level&&['intro','play','prepare'].includes(G.scene))cast.push(...level.squad)
+ const jobs=[loadDemons(ids),loadHeroes(cast)].filter(Boolean)
+ const heads=jobs.length?Promise.all(jobs):null
  if(!heads)return done()
  const arena=G.scene==='play'
  G.loading=ui.inert=arena
  if(!arena&&!workshop)paintHeads()
  const slow=setTimeout(()=>{
   if(visit!==assetVisit||!arena&&!workshop)return
-  note.textContent='Loading portraits…'
+  note.textContent='Loading portraits… '+gameTip()
   note.hidden=false
  },450)
  heads.then(()=>{
@@ -56,7 +65,7 @@ function sceneAssets(done,workshop=false){
   if(visit!==assetVisit)return
   note.hidden=true
   G.loading=ui.inert=false
-  for(const cv of ui.querySelectorAll('[data-head="boss"]'))cv.painted=false
+  for(const cv of ui.querySelectorAll('[data-head]'))cv.painted=false
   done()
  },()=>{
   clearTimeout(slow)
@@ -156,7 +165,7 @@ world.onpointerup=e=>{
 }
 world.onpointercancel=world.onlostpointercapture=e=>{if(pointers.delete(e.pointerId)){G.gesture=null;G.aiming=G.drag=false}}
 document.addEventListener('keydown',e=>{
- if(portraitScreen.matches||G.loading||$('cat-studio')?.open)return
+ if($('loading')||portraitScreen.matches||G.loading||$('cat-studio')?.open)return
  const k=e.key
  if(k==='Escape'&&['restart','eraseSlot'].includes(G.scene))return cancelReset()
  if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
@@ -216,7 +225,7 @@ function drawTitle(){
  const surface=$('castArt')
  if(!surface)return
  const c=surface.getContext('2d'),t=pref.motion?G.anim:0
- const main=G.titleHero,flanks=[1,3,2,0].filter(i=>i!==main)
+ const [main,...flanks]=titleCast(G.titleHero)
  c.clearRect(0,0,surface.width,surface.height)
  const pose=(i,x,y,r,tilt,beat)=>{
   const bob=pref.motion?Math.sin(t*1.8+beat):0
@@ -262,7 +271,6 @@ function frame(now){
  else if(scene==='home')drawTitle()
  requestAnimationFrame(frame)
 }
-Promise.all([art.hero.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).loaded]).then(()=>{
- $('loading').remove();home();if(profile.warning)toast(profile.warning,5000);requestAnimationFrame(frame)
-}).catch(err=>{console.error(err);$('loading').innerHTML='<div>Could not load the artwork.'+row(button('Retry','retry','prime'))+'</div>'
- $('loading').querySelector('button').onclick=()=>location.reload()})
+function titleCast(main){
+ return [main,...[1,3,2,0].filter(i=>i!==main).slice(0,2)]
+}

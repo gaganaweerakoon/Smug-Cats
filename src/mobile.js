@@ -52,6 +52,8 @@ document.addEventListener('freeze',suspendGame)
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
   suspendGame()
+  if(!ui.querySelector('.journey'))roadTexture=null
+  if(pack.hosted&&G.scene==='home'&&!$('cat-studio')?.open)releaseDemons()
   for(const k of paintings.keys())if(k!==11&&k!==G.chapter-1)paintings.delete(k)
  }else last=performance.now()
 })

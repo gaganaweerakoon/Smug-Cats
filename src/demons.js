@@ -2,6 +2,9 @@
 (() => {
   const base = globalThis.drawHead
   const images = [], pending = new Map()
+  // Only called on a hidden hosted title screen. The next scene will
+  // decode its own required portraits before play resumes.
+  globalThis.releaseDemons = () => { images.length = 0 }
   globalThis.loadDemons = indices => {
     const tasks = []
     for (const index of new Set(indices)) {

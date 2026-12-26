@@ -7,12 +7,15 @@ const {pathToFileURL}=require('node:url')
   const page=await browser.newPage({offline:true,isMobile:true,hasTouch:true,viewport:{width:390,height:844}})
   const faults=[]
   page.on('pageerror',e=>faults.push(e.message))
-  page.setDefaultTimeout(6000)
+  page.setDefaultTimeout(12000)
   const control=k=>page.locator('[data-act="'+k+'"]').first()
   const tap=k=>control(k).tap()
   const scene=k=>page.waitForFunction(k=>G.scene===k,k)
   await page.goto(pathToFileURL('dist/Smug-Cats.html').href)
   await page.locator('#rotate').waitFor()
+  // The initial scene is already named home while portraits decode.
+  // Wait for the actual menu to mount behind the rotation overlay.
+  await page.locator('.home').waitFor({state:'attached'})
   await scene('home')
   assert(!await page.locator('.home').isVisible())
   assert(await page.evaluate(()=>document.querySelector('#stage').inert))

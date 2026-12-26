@@ -1,4 +1,47 @@
-# Effects listening guide
+# Elemental effects listening guide
+
+Run `CHROMIUM_PATH=/usr/bin/chromium node tests/listen.cjs dist/effects.wav` to record the standalone game’s effects bus. The 44.1 kHz mono capture excludes music and ambience. Each hero launches, casts, and hits wood. The material, armor and dense collision sequences follow. The final stress test uses full effects volume. Start at a comfortable listening level.
+
+The table comes from the mobile optimization run. Noise, subtle timing variations and browser scheduling change the samples between captures. Peaks are normalized to digital full scale.
+
+| Seconds | Cue | Absolute peak | RMS |
+| ---: | --- | ---: | ---: |
+| 0.00 | Tanjiro | 0.1663 | 0.0291 |
+| 1.94 | Nezuko | 0.2243 | 0.0267 |
+| 3.89 | Zenitsu | 0.2714 | 0.0254 |
+| 5.91 | Inosuke | 0.2263 | 0.0300 |
+| 7.86 | Giyu | 0.1834 | 0.0319 |
+| 9.87 | Shinobu | 0.2119 | 0.0210 |
+| 11.79 | Rengoku | 0.2107 | 0.0251 |
+| 13.77 | Tengen | 0.1957 | 0.0251 |
+| 15.77 | Mitsuri | 0.2829 | 0.0278 |
+| 17.73 | Muichiro | 0.1867 | 0.0322 |
+| 19.61 | Gyomei | 0.1698 | 0.0301 |
+| 21.55 | Sanemi | 0.2038 | 0.0248 |
+| 23.53 | Obanai | 0.2455 | 0.0268 |
+| 25.56 | bamboo | 0.1468 | 0.0102 |
+| 26.74 | wood | 0.1349 | 0.0116 |
+| 27.77 | reinforced | 0.1445 | 0.0136 |
+| 28.93 | paper | 0.1698 | 0.0092 |
+| 29.95 | clay | 0.1717 | 0.0128 |
+| 31.04 | glass | 0.1221 | 0.0142 |
+| 32.14 | ice | 0.1577 | 0.0141 |
+| 33.19 | glacier | 0.1589 | 0.0202 |
+| 34.21 | stone | 0.1408 | 0.0130 |
+| 35.31 | granite | 0.1565 | 0.0166 |
+| 36.34 | iron | 0.1849 | 0.0182 |
+| 37.49 | steel | 0.1666 | 0.0218 |
+| 38.50 | mirror | 0.1465 | 0.0165 |
+| 39.59 | seal | 0.1130 | 0.0168 |
+| 40.70 | crystal | 0.1517 | 0.0192 |
+| 41.85 | flesh | 0.1215 | 0.0126 |
+| 43.15 | barrel | 0.1528 | 0.0135 |
+| 44.23 | Armor | 0.2891 | 0.0244 |
+| 46.01 | Collapse | 0.5922 | 0.0840 |
+
+The 13 launch motifs use short pitched strikes and filtered noise. Selection previews the first two notes. The heavy-hit response reverses the notes. The historical measurements below describe the superseded vocal version.
+
+# Earlier Phase 3 voice measurements
 
 The file revised.wav captures Chromium’s live effects output at 44.1 kHz in mono. It omits score and ambience. Cues use 70% effects volume until the final stress test at 100%. The last sequence is intentionally dense, so start at a comfortable playback volume.
 

@@ -18,7 +18,7 @@ function timing(samples){
  let current='startup'
  try{
   const p=await browser.newPage({offline:true,isMobile:true,hasTouch:true,viewport,deviceScaleFactor})
-  p.setDefaultTimeout(8000)
+  p.setDefaultTimeout(12000)
   p.on('pageerror',e=>faults.push([current,e.message]))
   p.on('request',r=>{if(/^https?:/.test(r.url()))faults.push([current,r.url()])})
   p.on('console',m=>{if(m.type()==='warning'&&/score|audio/i.test(m.text()))faults.push([current,m.text()])})

@@ -32,10 +32,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    tap.port.onmessage=e=>chunks.push(e.data)
    fxMeter.connect(tap);tap.connect(ac.destination)
    async function wait(seconds){
-    const end=ac.currentTime+seconds,deadline=performance.now()+3000
+    // A busy renderer may advance the audio clock more slowly than wall time.
+    // Fail only when it actually stops advancing for three seconds.
+    const end=ac.currentTime+seconds
+    let previous=ac.currentTime,deadline=performance.now()+3000
     while(ac.currentTime<end){
      await new Promise(r=>setTimeout(r,8))
-     if(performance.now()>deadline)throw Error('Audio clock stalled')
+     if(ac.currentTime>previous){previous=ac.currentTime;deadline=performance.now()+3000}
+     else if(performance.now()>deadline)throw Error('Audio clock stalled')
     }
    }
    await wait(.35)

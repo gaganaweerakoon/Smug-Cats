@@ -1,11 +1,12 @@
 # Build and verify
 
-From the root of the extracted source use Node 24 and npm 11. The source installation needs registry access or a populated cache. The built HTML does not. The checked-in WebP art is sufficient. Never unpack the historical recovery archive over this tree.
+From the root of the extracted source use Node 24 and npm 11. The source installation needs registry access or a populated cache. The built HTML does not. Install optional platform packages from the lockfile for the Sharp and Lightning CSS build tools. The checked-in art is sufficient. Both outputs target modern browsers with AVIF support. Never unpack the historical recovery archive over this tree.
 
 ~~~sh
 npm ci
 npm run build
 npm run gallery
+node tests/production.cjs
 npm test
 ~~~
 
@@ -49,7 +50,7 @@ The small menu texture is checked in. After changing chapter paintings or enemy 
 
 ## Development
 
-Open tools/editor.html after npm ci. Append #authoring to the game URL and reload to inspect any stage. A temporary profile keeps authoring progression separate. The workshop uses a separate device-wide store shared across slots, including in authoring. Reopen without the fragment to return to normal play. Run the full verification sequence after physics, content or balance changes. Never package node_modules, personal portraits or player saves.
+Open tools/editor.html after npm ci and npm run build. The editor and gallery read the generated portraits from dist/site/assets/heroes. Append #authoring to the game URL and reload to inspect any stage. A temporary profile keeps authoring progression separate. The workshop uses a separate device-wide store shared across slots, including in authoring. Reopen without the fragment to return to normal play. Run the full verification sequence after physics, content or balance changes. Never package node_modules, personal portraits or player saves.
 
 ## Mobile armor builds and verification
 
@@ -66,6 +67,7 @@ node tests/fortress.cjs > docs/evidence/fortress.json
 node tests/moon-scores.cjs > docs/evidence/moon-scores.json
 npm run test:hunts
 node tests/village.cjs
+node tests/loading.cjs dist/loading.png
 node tests/site-mobile.cjs
 node tests/road-touch.cjs
 node tests/sound-check.cjs > docs/evidence/audio-offline.json
@@ -86,6 +88,12 @@ CHROMIUM_PATH=/usr/bin/chromium node tests/listen.cjs dist/effects.wav > dist/ef
 node tests/mobile-benchmark.cjs /absolute/path/to/baseline/Smug-Cats.html dist/Smug-Cats.html
 ~~~
 
-The PWA test uses a temporary loopback fixture. The benchmark alternates the provided standalone files across five fresh browser contexts each. npm test now includes guard-response and keep-loads. The build minifies JS while retaining shared names and license comments. The three font binaries are already tracked. No font packages are needed. A build fails on unexpected files in dist/site to keep old payloads out of the worker and distribution. Use a fresh build directory if that check fires.
+The PWA test uses a temporary loopback fixture. The benchmark alternates the provided standalone files across five fresh browser contexts each. npm test now includes guard-response and keep-loads. The build minifies the HTML shell, CSS, service worker and game scripts while retaining shared names and license comments. The three font binaries are already tracked. No font packages are needed. A build fails on unexpected files in dist/site to keep old payloads out of the worker and distribution. Use a fresh build directory if that check fires.
+
+The hero encoder extracts full-size artwork from assets/heroes. It preserves the source PNGs. If the sheets change, check the component mapping in tools/hero-crops.cjs and inspect the gallery. The old Inosuke in slayers.png is intentionally skipped. The corrected face and both blades come from inosuke.png.
+
+The release encoder reads the original sprites by cast name, checks every decoded RGBA byte, and renders full-dimension AVIF derivatives of the chapter paintings and road sheet. It keeps the original encoding if smaller. The cache in node_modules/.cache/smug-art is keyed by source bytes, encoder settings and library versions. A clean npm ci also clears the cache. No image encoder or CSS compiler ships to players.
+
+Run node tests/hosted-benchmark.cjs /absolute/path/to/baseline/site dist/site to measure both split builds through local request interception. Pass a baseline directory to node tests/pwa.cjs to measure the earlier cache payload. Run it without arguments to test the new build including upgrade reuse.
 
 Keep source assets, license files, QA data and the original history. Exclude the historical recovery ZIP, node_modules and generated output from a fresh source export. The full-history bundle still carries the historical archive.

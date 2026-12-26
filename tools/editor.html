@@ -44,11 +44,15 @@ input[type=checkbox]{accent-color:#ffcc80}input[type=number]{width:77px;padding:
 </div></main>
 <script src="../node_modules/planck/dist/planck.min.js"></script>
 <script src="../src/ratings.js"></script><script src="../src/levels.js"></script><script src="../src/cast.js"></script><script src="../src/sim.js"></script><script src="../src/heads.js"></script>
+<script src="../src/hero-art.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('arena'), c=canvas.getContext('2d'), copy=structuredClone;
 const pool=[...levels,...trials,...extras], colors={paper:'#ffe298',wood:'#cb814b',reinforced:'#9b5a51',glass:'#92e9fd',ice:'#d2f7ff',iron:'#8b96aa',stone:'#667188',crystal:'#cb7efd',seal:'#ffbb46',barrel:'#eb6654',bamboo:'#8ea95c',mirror:'#80c5f2',ground:'#425569',flesh:'#ef7da9',clay:'#d17d54',portal:'#866ce0'};
 const mats=[...Object.keys(colors),'enemy'],ais=['fear','thread','wind','shield','regen','teleport','drum','mirror','frost','summon','magnet','bomb','counter','poison'];
+globalThis.heroFiles=[...heroes.map(([name])=>name.toLowerCase()),'left','right']
+ .map(name=>'../dist/site/assets/heroes/'+name+'.avif')
+loadHeroes(heroes.keys()).then(()=>draw(),()=>note('Build the game to load the new hero artwork.'))
 globalThis.art={};
 for(const key of ['hero','demon']){const im=art[key]=new Image();im.src='../assets/'+key+'.jpg';im.onload=()=>draw()}
 for(const [i,l] of pool.entries())$('stage').add(new Option(l.id+'   '+l.name,i));
