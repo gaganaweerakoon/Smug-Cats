@@ -1,0 +1,32 @@
+{
+  "name": "smug-cats",
+  "version": "0.1.0",
+  "description": "The Thirteen Moons • offline slingshot development checkpoint",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "gallery": "node tools/gallery.cjs dist",
+    "test": "node tests/physics.cjs && node tests/content.cjs && node tests/solve.cjs verify && node tests/profile.cjs",
+    "test:browser": "node tests/browser-replays.cjs && node tests/sprites.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/alegreya": "^6.0.0",
+    "@fontsource/kaushan-script": "^6.0.0",
+    "@fontsource/lacquer": "^6.0.0",
+    "@fontsource/nunito-sans": "^6.0.0",
+    "@fontsource/permanent-marker": "^6.0.0",
+    "planck": "^1.4.2"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "playwright": "^1.66.1"
+  },
+  "private": true
+}
