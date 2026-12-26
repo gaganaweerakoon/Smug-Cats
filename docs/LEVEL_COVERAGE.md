@@ -1,6 +1,6 @@
 # The Thirteen Moons · encounter coverage
 
-The active armor campaign has 13 chapters of six stages. See TEST_REPORT.md and evidence/fortress.json for all 78 results.
+The active armor campaign has 13 chapters of six stages. All 78 levels have verified three-moon routes using 320 launches across 103 phase layouts. See [phase results](evidence/fortress.json), [one- and two-moon routes](evidence/moon-scores.json) and [browser journey](evidence/hunt-journey.json).
 
 ## Classic road
 
@@ -51,7 +51,7 @@ The replay file solutions.json is keyed by stage ID. A move uses a zero-based he
 
 The simulation uses Planck 1.4.2. These SHA-256 identifiers bind this report to the exact source and inputs.
 
-- src/sim.js · 070a22dc3f4bf839f09a19b9260d8c16f27cd8111a02541445d0cf23a6eafca7
+- src/sim.js · b54386422bdd1b14cc09fa1cfb69aa6547e797e04e9fc750c9a662aaebc6d972
 - src/levels.js · 9ab0071d6f093538df9c9d71a1368d3d6de84724fc35594b448068582da0f130
 - src/ratings.js · 4ba5a85d7ca3433940fb1b5a719d66a03afed5402c1bee4560e057a858d9d480
 - docs/solutions.json · 93664fb146ffec7b9b3bfb9b6a575a84c555bf4f9d8d52853548e386936294a8

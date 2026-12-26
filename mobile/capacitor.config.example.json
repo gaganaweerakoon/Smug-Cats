@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.smugcats",
+  "appName": "Smug Cats",
+  "webDir": "dist/site",
+  "backgroundColor": "#071322"
+}

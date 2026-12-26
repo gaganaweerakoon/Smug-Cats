@@ -1,6 +1,6 @@
 {
   "engine": "158.0.8127.0",
-  "durationMs": 56882,
+  "durationMs": 79592,
   "clock": "virtual RAF +80ms per paint",
   "final": [
     78,
@@ -8,7 +8,7 @@
     93
   ],
   "challenges": {
-    "rush": 231000,
+    "rush": 211500,
     "rushCount": 13,
     "endless": 119500,
     "endlessCount": 18,
@@ -21,16 +21,16 @@
       "Bell keeper",
       "star-3",
       "Moon collector",
-      "star-5",
       "star-4",
+      "star-5",
       "star-2",
-      "All aboard",
-      "star-8",
       "star-6",
       "star-7",
+      "All aboard",
+      "star-8",
       "star-10",
-      "star-9",
       "Full house",
+      "star-9",
       "star-11",
       "Breakfast time",
       "Perfect orbit",
@@ -68,7 +68,7 @@
     {
       "id": "A01-03",
       "phases": 1,
-      "ticks": 387,
+      "ticks": 419,
       "score": 8100,
       "remaining": 3,
       "roster": 4,
@@ -80,7 +80,7 @@
     {
       "id": "A01-04",
       "phases": 1,
-      "ticks": 507,
+      "ticks": 559,
       "score": 7000,
       "remaining": 2,
       "roster": 4,
@@ -106,7 +106,7 @@
     {
       "id": "A01-06",
       "phases": 1,
-      "ticks": 743,
+      "ticks": 847,
       "score": 14000,
       "remaining": 4,
       "roster": 5,
@@ -131,7 +131,7 @@
     {
       "id": "A02-02",
       "phases": 1,
-      "ticks": 225,
+      "ticks": 216,
       "score": 5800,
       "remaining": 2,
       "roster": 5,
@@ -155,7 +155,7 @@
     {
       "id": "A02-04",
       "phases": 1,
-      "ticks": 305,
+      "ticks": 255,
       "score": 7700,
       "remaining": 3,
       "roster": 5,
@@ -178,44 +178,45 @@
     {
       "id": "A02-06",
       "phases": 3,
-      "ticks": 1011,
-      "score": 17200,
-      "remaining": 4,
+      "ticks": 1193,
+      "score": 14200,
+      "remaining": 2,
       "roster": 6,
       "casts": [
         1,
         3,
-        0
+        0,
+        4
       ]
     },
     {
       "id": "A03-01",
       "phases": 1,
-      "ticks": 214,
+      "ticks": 153,
       "score": 5800,
       "remaining": 2,
       "roster": 6,
       "casts": [
-        1,
-        5
+        3,
+        2
       ]
     },
     {
       "id": "A03-02",
       "phases": 1,
-      "ticks": 144,
+      "ticks": 137,
       "score": 5800,
       "remaining": 2,
       "roster": 6,
       "casts": [
         5,
-        1
+        3
       ]
     },
     {
       "id": "A03-03",
       "phases": 1,
-      "ticks": 505,
+      "ticks": 354,
       "score": 7300,
       "remaining": 3,
       "roster": 6,
@@ -227,7 +228,7 @@
     {
       "id": "A03-04",
       "phases": 1,
-      "ticks": 425,
+      "ticks": 469,
       "score": 7700,
       "remaining": 3,
       "roster": 6,
@@ -239,7 +240,7 @@
     {
       "id": "A03-05",
       "phases": 1,
-      "ticks": 388,
+      "ticks": 383,
       "score": 7700,
       "remaining": 3,
       "roster": 6,
@@ -252,22 +253,23 @@
     {
       "id": "A03-06",
       "phases": 3,
-      "ticks": 873,
-      "score": 20200,
-      "remaining": 6,
+      "ticks": 1608,
+      "score": 14200,
+      "remaining": 2,
       "roster": 7,
       "casts": [
         0,
         1,
         4,
         2,
-        5
+        5,
+        3
       ]
     },
     {
       "id": "A04-01",
       "phases": 1,
-      "ticks": 427,
+      "ticks": 410,
       "score": 5400,
       "remaining": 2,
       "roster": 7,
@@ -280,19 +282,19 @@
     {
       "id": "A04-02",
       "phases": 1,
-      "ticks": 215,
+      "ticks": 167,
       "score": 5800,
       "remaining": 2,
       "roster": 7,
       "casts": [
-        4,
-        0
+        6,
+        1
       ]
     },
     {
       "id": "A04-03",
       "phases": 1,
-      "ticks": 237,
+      "ticks": 236,
       "score": 7300,
       "remaining": 3,
       "roster": 7,
@@ -330,9 +332,9 @@
     {
       "id": "A04-06",
       "phases": 3,
-      "ticks": 1081,
-      "score": 16800,
-      "remaining": 4,
+      "ticks": 1414,
+      "score": 13800,
+      "remaining": 2,
       "roster": 8,
       "casts": [
         0,
@@ -340,6 +342,7 @@
         1,
         2,
         6,
+        4,
         5
       ]
     },
@@ -358,7 +361,7 @@
     {
       "id": "A05-02",
       "phases": 1,
-      "ticks": 214,
+      "ticks": 215,
       "score": 5400,
       "remaining": 2,
       "roster": 8,
@@ -393,7 +396,7 @@
     {
       "id": "A05-05",
       "phases": 1,
-      "ticks": 345,
+      "ticks": 351,
       "score": 6600,
       "remaining": 2,
       "roster": 8,
@@ -405,7 +408,7 @@
     {
       "id": "A05-06",
       "phases": 3,
-      "ticks": 1329,
+      "ticks": 1335,
       "score": 17300,
       "remaining": 3,
       "roster": 9,
@@ -422,7 +425,7 @@
     {
       "id": "A06-01",
       "phases": 1,
-      "ticks": 311,
+      "ticks": 325,
       "score": 6200,
       "remaining": 2,
       "roster": 9,
@@ -435,7 +438,7 @@
     {
       "id": "A06-02",
       "phases": 1,
-      "ticks": 342,
+      "ticks": 337,
       "score": 6200,
       "remaining": 2,
       "roster": 9,
@@ -448,7 +451,7 @@
     {
       "id": "A06-03",
       "phases": 1,
-      "ticks": 227,
+      "ticks": 200,
       "score": 6200,
       "remaining": 2,
       "roster": 9,
@@ -460,36 +463,36 @@
     {
       "id": "A06-04",
       "phases": 1,
-      "ticks": 447,
+      "ticks": 444,
       "score": 6200,
       "remaining": 2,
       "roster": 9,
       "casts": [
         8,
         3,
-        1
+        7
       ]
     },
     {
       "id": "A06-05",
       "phases": 1,
-      "ticks": 437,
+      "ticks": 524,
       "score": 7000,
       "remaining": 2,
       "roster": 9,
       "casts": [
         1,
         4,
-        0,
-        3
+        2,
+        8
       ]
     },
     {
       "id": "A06-06",
       "phases": 3,
-      "ticks": 866,
-      "score": 16500,
-      "remaining": 3,
+      "ticks": 1045,
+      "score": 15000,
+      "remaining": 2,
       "roster": 10,
       "casts": [
         6,
@@ -498,13 +501,14 @@
         1,
         8,
         2,
+        4,
         3
       ]
     },
     {
       "id": "A07-01",
       "phases": 1,
-      "ticks": 568,
+      "ticks": 583,
       "score": 6200,
       "remaining": 2,
       "roster": 10,
@@ -544,7 +548,7 @@
     {
       "id": "A07-04",
       "phases": 1,
-      "ticks": 219,
+      "ticks": 250,
       "score": 6200,
       "remaining": 2,
       "roster": 10,
@@ -556,7 +560,7 @@
     {
       "id": "A07-05",
       "phases": 1,
-      "ticks": 335,
+      "ticks": 293,
       "score": 7400,
       "remaining": 2,
       "roster": 10,
@@ -569,9 +573,9 @@
     {
       "id": "A07-06",
       "phases": 3,
-      "ticks": 1001,
-      "score": 18400,
-      "remaining": 4,
+      "ticks": 1140,
+      "score": 16900,
+      "remaining": 3,
       "roster": 11,
       "casts": [
         3,
@@ -580,13 +584,13 @@
         2,
         0,
         4,
-        8
+        5
       ]
     },
     {
       "id": "A08-01",
       "phases": 1,
-      "ticks": 367,
+      "ticks": 312,
       "score": 6200,
       "remaining": 2,
       "roster": 11,
@@ -599,7 +603,7 @@
     {
       "id": "A08-02",
       "phases": 1,
-      "ticks": 213,
+      "ticks": 266,
       "score": 6200,
       "remaining": 2,
       "roster": 11,
@@ -611,7 +615,7 @@
     {
       "id": "A08-03",
       "phases": 1,
-      "ticks": 215,
+      "ticks": 205,
       "score": 6600,
       "remaining": 2,
       "roster": 11,
@@ -623,20 +627,20 @@
     {
       "id": "A08-04",
       "phases": 1,
-      "ticks": 369,
+      "ticks": 426,
       "score": 6200,
       "remaining": 2,
       "roster": 11,
       "casts": [
         0,
         4,
-        8
+        1
       ]
     },
     {
       "id": "A08-05",
       "phases": 1,
-      "ticks": 547,
+      "ticks": 543,
       "score": 7000,
       "remaining": 2,
       "roster": 11,
@@ -650,7 +654,7 @@
     {
       "id": "A08-06",
       "phases": 3,
-      "ticks": 1098,
+      "ticks": 1285,
       "score": 16500,
       "remaining": 3,
       "roster": 12,
@@ -661,7 +665,7 @@
         10,
         2,
         4,
-        8
+        7
       ]
     },
     {
@@ -679,7 +683,7 @@
     {
       "id": "A09-02",
       "phases": 1,
-      "ticks": 392,
+      "ticks": 295,
       "score": 6600,
       "remaining": 2,
       "roster": 12,
@@ -705,7 +709,7 @@
     {
       "id": "A09-04",
       "phases": 1,
-      "ticks": 361,
+      "ticks": 369,
       "score": 7400,
       "remaining": 2,
       "roster": 12,
@@ -718,7 +722,7 @@
     {
       "id": "A09-05",
       "phases": 1,
-      "ticks": 778,
+      "ticks": 819,
       "score": 7000,
       "remaining": 2,
       "roster": 12,
@@ -730,9 +734,9 @@
     {
       "id": "A09-06",
       "phases": 3,
-      "ticks": 1147,
-      "score": 17300,
-      "remaining": 3,
+      "ticks": 1299,
+      "score": 15800,
+      "remaining": 2,
       "roster": 13,
       "casts": [
         10,
@@ -742,27 +746,28 @@
         2,
         6,
         7,
-        9
+        0,
+        4
       ]
     },
     {
       "id": "A10-01",
       "phases": 1,
-      "ticks": 626,
+      "ticks": 505,
       "score": 7800,
       "remaining": 2,
       "roster": 13,
       "casts": [
         3,
         4,
-        1,
-        7
+        7,
+        1
       ]
     },
     {
       "id": "A10-02",
       "phases": 1,
-      "ticks": 366,
+      "ticks": 371,
       "score": 6200,
       "remaining": 2,
       "roster": 13,
@@ -775,20 +780,20 @@
     {
       "id": "A10-03",
       "phases": 1,
-      "ticks": 467,
+      "ticks": 475,
       "score": 7400,
       "remaining": 2,
       "roster": 13,
       "casts": [
         4,
-        0,
-        1
+        1,
+        0
       ]
     },
     {
       "id": "A10-04",
       "phases": 1,
-      "ticks": 375,
+      "ticks": 384,
       "score": 7000,
       "remaining": 2,
       "roster": 13,
@@ -815,9 +820,9 @@
     {
       "id": "A10-06",
       "phases": 3,
-      "ticks": 1145,
-      "score": 16900,
-      "remaining": 3,
+      "ticks": 1468,
+      "score": 15400,
+      "remaining": 2,
       "roster": 13,
       "casts": [
         1,
@@ -827,13 +832,14 @@
         0,
         11,
         12,
-        8
+        8,
+        9
       ]
     },
     {
       "id": "A11-01",
       "phases": 1,
-      "ticks": 227,
+      "ticks": 316,
       "score": 6600,
       "remaining": 2,
       "roster": 13,
@@ -857,7 +863,7 @@
     {
       "id": "A11-03",
       "phases": 1,
-      "ticks": 301,
+      "ticks": 303,
       "score": 7400,
       "remaining": 2,
       "roster": 13,
@@ -882,7 +888,7 @@
     {
       "id": "A11-05",
       "phases": 1,
-      "ticks": 487,
+      "ticks": 521,
       "score": 7000,
       "remaining": 2,
       "roster": 13,
@@ -896,9 +902,9 @@
     {
       "id": "A11-06",
       "phases": 3,
-      "ticks": 1109,
-      "score": 16900,
-      "remaining": 3,
+      "ticks": 1277,
+      "score": 15400,
+      "remaining": 2,
       "roster": 13,
       "casts": [
         3,
@@ -906,13 +912,14 @@
         0,
         4,
         6,
-        7
+        7,
+        8
       ]
     },
     {
       "id": "A12-01",
       "phases": 1,
-      "ticks": 331,
+      "ticks": 330,
       "score": 7400,
       "remaining": 2,
       "roster": 13,
@@ -925,7 +932,7 @@
     {
       "id": "A12-02",
       "phases": 1,
-      "ticks": 325,
+      "ticks": 330,
       "score": 7000,
       "remaining": 2,
       "roster": 13,
@@ -938,7 +945,7 @@
     {
       "id": "A12-03",
       "phases": 1,
-      "ticks": 593,
+      "ticks": 603,
       "score": 7400,
       "remaining": 2,
       "roster": 13,
@@ -965,7 +972,7 @@
     {
       "id": "A12-05",
       "phases": 1,
-      "ticks": 319,
+      "ticks": 311,
       "score": 7400,
       "remaining": 2,
       "roster": 13,
@@ -978,7 +985,7 @@
     {
       "id": "A12-06",
       "phases": 3,
-      "ticks": 1399,
+      "ticks": 1200,
       "score": 18100,
       "remaining": 3,
       "roster": 13,
@@ -994,7 +1001,7 @@
     {
       "id": "A13-01",
       "phases": 1,
-      "ticks": 556,
+      "ticks": 565,
       "score": 7400,
       "remaining": 2,
       "roster": 13,
@@ -1008,7 +1015,7 @@
     {
       "id": "A13-02",
       "phases": 1,
-      "ticks": 318,
+      "ticks": 421,
       "score": 7800,
       "remaining": 2,
       "roster": 13,
@@ -1021,7 +1028,7 @@
     {
       "id": "A13-03",
       "phases": 1,
-      "ticks": 517,
+      "ticks": 487,
       "score": 10100,
       "remaining": 3,
       "roster": 13,
@@ -1034,7 +1041,7 @@
     {
       "id": "A13-04",
       "phases": 1,
-      "ticks": 507,
+      "ticks": 572,
       "score": 7800,
       "remaining": 2,
       "roster": 13,
@@ -1042,7 +1049,7 @@
         7,
         1,
         3,
-        6
+        2
       ]
     },
     {
@@ -1060,7 +1067,7 @@
     {
       "id": "A13-06",
       "phases": 4,
-      "ticks": 1914,
+      "ticks": 2049,
       "score": 24900,
       "remaining": 3,
       "roster": 13,

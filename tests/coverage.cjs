@@ -12,10 +12,14 @@ const result=pool.map(l=>{
 });
 const campaign=result.slice(0,208);
 const sum=fn=>campaign.reduce((a,x)=>a+fn(x),0);
+const forts=require('../docs/evidence/fortress.json')
+const routes=require('../docs/hunts.json')
+assert.equal(forts.length,78)
+for(const f of forts)assert.equal(f.score,routes[f.id].score)
 const lines=[
 '# The Thirteen Moons · encounter coverage',
 '',
-'The active armor campaign has 13 chapters of six stages. See TEST_REPORT.md and evidence/fortress.json for all 78 results.',
+`The active armor campaign has 13 chapters of six stages. All 78 levels have verified three-moon routes using ${forts.reduce((n,f)=>n+f.shots,0)} launches across ${forts.reduce((n,f)=>n+f.phases.length,0)} phase layouts. See [phase results](evidence/fortress.json), [one- and two-moon routes](evidence/moon-scores.json) and [browser journey](evidence/hunt-journey.json).`,
 '',
 '## Classic road',
 '',

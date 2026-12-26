@@ -1,0 +1,1912 @@
+{
+ "browser": "158.0.8127.0",
+ "htmlSha256": "a819856cdd60307ae758e92e42d4d4c923cf1cea87f0158cf620e02630f2e185",
+ "viewport": {
+  "width": 844,
+  "height": 390
+ },
+ "deviceScaleFactor": 2,
+ "method": "Headless Chromium on Linux. Emulated touch. Isolated authoring arena selection, then queue tap, pull, launch, targeted tap, retry and full initial state comparison. First wave only.",
+ "timing": "Real RAF intervals from pull release through approximately tick 48. Retry includes touch dispatch and automation round trip. Shared host workload, no hardware FPS claim.",
+ "audio": "Peak absolute samples on effects, music and ambience buses during each flight. No physical speaker measurement.",
+ "elapsedMs": 185892,
+ "total": 78,
+ "completed": 78,
+ "castsByHero": [
+  9,
+  9,
+  9,
+  9,
+  9,
+  4,
+  8,
+  4,
+  5,
+  3,
+  5,
+  2,
+  2
+ ],
+ "frame": {
+  "intervals": 2772,
+  "medianMs": 33.3,
+  "p95Ms": 66.7,
+  "maxMs": 366.6,
+  "over50ms": 333
+ },
+ "faults": [],
+ "log": [
+  {
+   "id": "A01-01",
+   "lead": 0,
+   "swap": 1,
+   "items": 16,
+   "castTick": 24,
+   "endTick": 49,
+   "score": 400,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2987,
+    0.03123,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 33,
+    "medianMs": 33.4,
+    "p95Ms": 100,
+    "maxMs": 133.4,
+    "over50ms": 6
+   },
+   "retryMs": 240.1
+  },
+  {
+   "id": "A01-02",
+   "lead": 2,
+   "swap": 0,
+   "items": 22,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 9,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3431,
+    0.05682,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 28,
+    "medianMs": 33.4,
+    "p95Ms": 100,
+    "maxMs": 116.7,
+    "over50ms": 6
+   },
+   "retryMs": 336.9
+  },
+  {
+   "id": "A01-03",
+   "lead": 3,
+   "swap": 2,
+   "items": 35,
+   "castTick": 24,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3689,
+    0.06499,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 41,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 66.7,
+    "over50ms": 2
+   },
+   "retryMs": 305.9
+  },
+  {
+   "id": "A01-04",
+   "lead": 1,
+   "swap": 3,
+   "items": 34,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 8,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3501,
+    0.04887,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 37,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 100.1,
+    "over50ms": 3
+   },
+   "retryMs": 197.4
+  },
+  {
+   "id": "A01-05",
+   "lead": 2,
+   "swap": 3,
+   "items": 44,
+   "castTick": 24,
+   "endTick": 49,
+   "score": 1200,
+   "breaks": 15,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3618,
+    0.05239,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 34,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 66.7,
+    "over50ms": 3
+   },
+   "retryMs": 423.6
+  },
+  {
+   "id": "A01-06",
+   "lead": 2,
+   "swap": 1,
+   "items": 54,
+   "castTick": 24,
+   "endTick": 50,
+   "score": 1200,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3215,
+    0.137,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 26,
+    "medianMs": 50,
+    "p95Ms": 66.7,
+    "maxMs": 116.6,
+    "over50ms": 7
+   },
+   "retryMs": 440.5
+  },
+  {
+   "id": "A02-01",
+   "lead": 4,
+   "swap": 2,
+   "items": 23,
+   "castTick": 24,
+   "endTick": 50,
+   "score": 0,
+   "breaks": 7,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3355,
+    0.1103,
+    0.02878
+   ],
+   "frame": {
+    "intervals": 32,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 83.4,
+    "over50ms": 8
+   },
+   "retryMs": 246
+  },
+  {
+   "id": "A02-02",
+   "lead": 3,
+   "swap": 0,
+   "items": 27,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 11,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.344,
+    0.1201,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 37,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 50.1,
+    "over50ms": 1
+   },
+   "retryMs": 291.1
+  },
+  {
+   "id": "A02-03",
+   "lead": 3,
+   "swap": 1,
+   "items": 33,
+   "castTick": 24,
+   "endTick": 50,
+   "score": 800,
+   "breaks": 6,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.338,
+    0.09176,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 39,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 83.4,
+    "over50ms": 2
+   },
+   "retryMs": 316.7
+  },
+  {
+   "id": "A02-04",
+   "lead": 1,
+   "swap": 4,
+   "items": 33,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3197,
+    0.0954,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 40,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 66.6,
+    "over50ms": 1
+   },
+   "retryMs": 195.1
+  },
+  {
+   "id": "A02-05",
+   "lead": 3,
+   "swap": 4,
+   "items": 35,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2934,
+    0.1658,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 46,
+    "medianMs": 16.7,
+    "p95Ms": 50,
+    "maxMs": 50,
+    "over50ms": 0
+   },
+   "retryMs": 197.2
+  },
+  {
+   "id": "A02-06",
+   "lead": 3,
+   "swap": 2,
+   "items": 23,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3409,
+    0.137,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 36,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 83.3,
+    "over50ms": 3
+   },
+   "retryMs": 388
+  },
+  {
+   "id": "A03-01",
+   "lead": 5,
+   "swap": 3,
+   "items": 22,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.362,
+    0.1131,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 39,
+    "medianMs": 33.3,
+    "p95Ms": 50.1,
+    "maxMs": 66.7,
+    "over50ms": 2
+   },
+   "retryMs": 177.9
+  },
+  {
+   "id": "A03-02",
+   "lead": 5,
+   "swap": 1,
+   "items": 28,
+   "castTick": 22,
+   "endTick": 49,
+   "score": 800,
+   "breaks": 6,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2927,
+    0.1491,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 48,
+    "medianMs": 16.7,
+    "p95Ms": 49.9,
+    "maxMs": 50,
+    "over50ms": 0
+   },
+   "retryMs": 214.7
+  },
+  {
+   "id": "A03-03",
+   "lead": 5,
+   "swap": 4,
+   "items": 28,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2927,
+    0.1122,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 43,
+    "medianMs": 33.2,
+    "p95Ms": 50,
+    "maxMs": 66.7,
+    "over50ms": 1
+   },
+   "retryMs": 330.8
+  },
+  {
+   "id": "A03-04",
+   "lead": 5,
+   "swap": 3,
+   "items": 33,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 1200,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3623,
+    0.1037,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 36,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 66.8,
+    "over50ms": 4
+   },
+   "retryMs": 265.8
+  },
+  {
+   "id": "A03-05",
+   "lead": 5,
+   "swap": 0,
+   "items": 27,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3242,
+    0.1409,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 40,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 50,
+    "over50ms": 0
+   },
+   "retryMs": 229.8
+  },
+  {
+   "id": "A03-06",
+   "lead": 5,
+   "swap": 2,
+   "items": 22,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.356,
+    0.137,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 39,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 50.1,
+    "over50ms": 1
+   },
+   "retryMs": 207.9
+  },
+  {
+   "id": "A04-01",
+   "lead": 6,
+   "swap": 0,
+   "items": 28,
+   "castTick": 20,
+   "endTick": 48,
+   "score": 400,
+   "breaks": 9,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3237,
+    0.04827,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 52,
+    "medianMs": 16.7,
+    "p95Ms": 33.4,
+    "maxMs": 50,
+    "over50ms": 0
+   },
+   "retryMs": 146.4
+  },
+  {
+   "id": "A04-02",
+   "lead": 6,
+   "swap": 4,
+   "items": 24,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.29,
+    0.05682,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 45,
+    "medianMs": 16.8,
+    "p95Ms": 33.4,
+    "maxMs": 66.6,
+    "over50ms": 1
+   },
+   "retryMs": 291.4
+  },
+  {
+   "id": "A04-03",
+   "lead": 6,
+   "swap": 1,
+   "items": 34,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3427,
+    0.06499,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 44,
+    "medianMs": 33.3,
+    "p95Ms": 33.4,
+    "maxMs": 83.2,
+    "over50ms": 1
+   },
+   "retryMs": 276.1
+  },
+  {
+   "id": "A04-04",
+   "lead": 5,
+   "swap": 3,
+   "items": 33,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 10,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3738,
+    0.04887,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 43,
+    "medianMs": 33.3,
+    "p95Ms": 49.9,
+    "maxMs": 50,
+    "over50ms": 0
+   },
+   "retryMs": 187.2
+  },
+  {
+   "id": "A04-05",
+   "lead": 6,
+   "swap": 5,
+   "items": 37,
+   "castTick": 24,
+   "endTick": 50,
+   "score": 800,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.341,
+    0.05239,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 43,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 66.7,
+    "over50ms": 2
+   },
+   "retryMs": 249.7
+  },
+  {
+   "id": "A04-06",
+   "lead": 6,
+   "swap": 5,
+   "items": 20,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3426,
+    0.137,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 29,
+    "medianMs": 33.4,
+    "p95Ms": 66.7,
+    "maxMs": 66.7,
+    "over50ms": 6
+   },
+   "retryMs": 351
+  },
+  {
+   "id": "A05-01",
+   "lead": 7,
+   "swap": 0,
+   "items": 24,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 7,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3897,
+    0.1103,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 43,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 50.1,
+    "over50ms": 1
+   },
+   "retryMs": 275.2
+  },
+  {
+   "id": "A05-02",
+   "lead": 1,
+   "swap": 2,
+   "items": 24,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 400,
+   "breaks": 6,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3552,
+    0.1201,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 45,
+    "medianMs": 16.8,
+    "p95Ms": 49.9,
+    "maxMs": 66.6,
+    "over50ms": 1
+   },
+   "retryMs": 217.6
+  },
+  {
+   "id": "A05-03",
+   "lead": 2,
+   "swap": 4,
+   "items": 24,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3052,
+    0.09176,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 33,
+    "medianMs": 33.3,
+    "p95Ms": 66.6,
+    "maxMs": 66.8,
+    "over50ms": 5
+   },
+   "retryMs": 147.5
+  },
+  {
+   "id": "A05-04",
+   "lead": 2,
+   "swap": 1,
+   "items": 29,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 5,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2806,
+    0.1208,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 36,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 66.7,
+    "over50ms": 5
+   },
+   "retryMs": 316.2
+  },
+  {
+   "id": "A05-05",
+   "lead": 4,
+   "swap": 3,
+   "items": 29,
+   "castTick": 24,
+   "endTick": 49,
+   "score": 800,
+   "breaks": 5,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.348,
+    0.1658,
+    0.02878
+   ],
+   "frame": {
+    "intervals": 27,
+    "medianMs": 49.9,
+    "p95Ms": 100,
+    "maxMs": 150.1,
+    "over50ms": 7
+   },
+   "retryMs": 258.8
+  },
+  {
+   "id": "A05-06",
+   "lead": 7,
+   "swap": 6,
+   "items": 20,
+   "castTick": 26,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 5,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3531,
+    0.137,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 30,
+    "medianMs": 33.4,
+    "p95Ms": 66.7,
+    "maxMs": 66.7,
+    "over50ms": 7
+   },
+   "retryMs": 266.8
+  },
+  {
+   "id": "A06-01",
+   "lead": 8,
+   "swap": 2,
+   "items": 27,
+   "castTick": 26,
+   "endTick": 48,
+   "score": 1600,
+   "breaks": 5,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3603,
+    0.1131,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 36,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 66.7,
+    "over50ms": 5
+   },
+   "retryMs": 265.8
+  },
+  {
+   "id": "A06-02",
+   "lead": 6,
+   "swap": 4,
+   "items": 31,
+   "castTick": 23,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2903,
+    0.1491,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 31,
+    "medianMs": 33.4,
+    "p95Ms": 66.7,
+    "maxMs": 116.6,
+    "over50ms": 6
+   },
+   "retryMs": 253.4
+  },
+  {
+   "id": "A06-03",
+   "lead": 2,
+   "swap": 0,
+   "items": 33,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 12,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.355,
+    0.1122,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 40,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 83.3,
+    "over50ms": 2
+   },
+   "retryMs": 195
+  },
+  {
+   "id": "A06-04",
+   "lead": 3,
+   "swap": 7,
+   "items": 37,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3221,
+    0.08669,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 33,
+    "medianMs": 33.3,
+    "p95Ms": 83.4,
+    "maxMs": 183.3,
+    "over50ms": 4
+   },
+   "retryMs": 253.3
+  },
+  {
+   "id": "A06-05",
+   "lead": 8,
+   "swap": 1,
+   "items": 33,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3324,
+    0.1409,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 31,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 183.3,
+    "over50ms": 5
+   },
+   "retryMs": 386.2
+  },
+  {
+   "id": "A06-06",
+   "lead": 8,
+   "swap": 6,
+   "items": 23,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3769,
+    0.137,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 24,
+    "medianMs": 50,
+    "p95Ms": 83.4,
+    "maxMs": 116.6,
+    "over50ms": 8
+   },
+   "retryMs": 465.2
+  },
+  {
+   "id": "A07-01",
+   "lead": 9,
+   "swap": 8,
+   "items": 27,
+   "castTick": 25,
+   "endTick": 49,
+   "score": 800,
+   "breaks": 4,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2941,
+    0.04827,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 25,
+    "medianMs": 50,
+    "p95Ms": 116.7,
+    "maxMs": 183.4,
+    "over50ms": 10
+   },
+   "retryMs": 397.4
+  },
+  {
+   "id": "A07-02",
+   "lead": 9,
+   "swap": 8,
+   "items": 33,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 400,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3298,
+    0.05596,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 28,
+    "medianMs": 49.9,
+    "p95Ms": 83.3,
+    "maxMs": 116.7,
+    "over50ms": 8
+   },
+   "retryMs": 190.2
+  },
+  {
+   "id": "A07-03",
+   "lead": 9,
+   "swap": 3,
+   "items": 33,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 9,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3611,
+    0.04772,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 24,
+    "medianMs": 49.9,
+    "p95Ms": 100,
+    "maxMs": 116.7,
+    "over50ms": 10
+   },
+   "retryMs": 357.5
+  },
+  {
+   "id": "A07-04",
+   "lead": 4,
+   "swap": 6,
+   "items": 31,
+   "castTick": 25,
+   "endTick": 49,
+   "score": 800,
+   "breaks": 9,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3544,
+    0.04829,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 21,
+    "medianMs": 66.6,
+    "p95Ms": 116.7,
+    "maxMs": 216.6,
+    "over50ms": 14
+   },
+   "retryMs": 368.1
+  },
+  {
+   "id": "A07-05",
+   "lead": 9,
+   "swap": 5,
+   "items": 35,
+   "castTick": 26,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 4,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3483,
+    0.0597,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 24,
+    "medianMs": 49.9,
+    "p95Ms": 100.1,
+    "maxMs": 166.8,
+    "over50ms": 8
+   },
+   "retryMs": 385.6
+  },
+  {
+   "id": "A07-06",
+   "lead": 9,
+   "swap": 8,
+   "items": 23,
+   "castTick": 25,
+   "endTick": 49,
+   "score": 400,
+   "breaks": 7,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.2884,
+    0.137,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 25,
+    "medianMs": 50,
+    "p95Ms": 66.8,
+    "maxMs": 83.4,
+    "over50ms": 9
+   },
+   "retryMs": 563.5
+  },
+  {
+   "id": "A08-01",
+   "lead": 10,
+   "swap": 6,
+   "items": 32,
+   "castTick": 27,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3517,
+    0.1103,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 25,
+    "medianMs": 50,
+    "p95Ms": 100,
+    "maxMs": 100.1,
+    "over50ms": 9
+   },
+   "retryMs": 352.4
+  },
+  {
+   "id": "A08-02",
+   "lead": 1,
+   "swap": 2,
+   "items": 34,
+   "castTick": 22,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3384,
+    0.1077,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 30,
+    "medianMs": 33.4,
+    "p95Ms": 66.7,
+    "maxMs": 66.8,
+    "over50ms": 3
+   },
+   "retryMs": 188.2
+  },
+  {
+   "id": "A08-03",
+   "lead": 4,
+   "swap": 10,
+   "items": 34,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.358,
+    0.1208,
+    0.02878
+   ],
+   "frame": {
+    "intervals": 36,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 83.3,
+    "over50ms": 5
+   },
+   "retryMs": 376.3
+  },
+  {
+   "id": "A08-04",
+   "lead": 8,
+   "swap": 4,
+   "items": 44,
+   "castTick": 21,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.313,
+    0.2012,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 27,
+    "medianMs": 33.4,
+    "p95Ms": 83.4,
+    "maxMs": 100,
+    "over50ms": 10
+   },
+   "retryMs": 384.2
+  },
+  {
+   "id": "A08-05",
+   "lead": 10,
+   "swap": 6,
+   "items": 32,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 4,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3585,
+    0.1369,
+    0.0265
+   ],
+   "frame": {
+    "intervals": 35,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 83.3,
+    "over50ms": 3
+   },
+   "retryMs": 330.8
+  },
+  {
+   "id": "A08-06",
+   "lead": 10,
+   "swap": 9,
+   "items": 24,
+   "castTick": 28,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3236,
+    0.137,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 24,
+    "medianMs": 50,
+    "p95Ms": 83.4,
+    "maxMs": 166.7,
+    "over50ms": 8
+   },
+   "retryMs": 397.2
+  },
+  {
+   "id": "A09-01",
+   "lead": 11,
+   "swap": 1,
+   "items": 26,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 1200,
+   "breaks": 4,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3336,
+    0.1131,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 28,
+    "medianMs": 33.4,
+    "p95Ms": 83.3,
+    "maxMs": 100.1,
+    "over50ms": 5
+   },
+   "retryMs": 361.1
+  },
+  {
+   "id": "A09-02",
+   "lead": 3,
+   "swap": 5,
+   "items": 30,
+   "castTick": 27,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3352,
+    0.1491,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 28,
+    "medianMs": 33.4,
+    "p95Ms": 83.4,
+    "maxMs": 100,
+    "over50ms": 7
+   },
+   "retryMs": 314.9
+  },
+  {
+   "id": "A09-03",
+   "lead": 9,
+   "swap": 6,
+   "items": 32,
+   "castTick": 27,
+   "endTick": 49,
+   "score": 1200,
+   "breaks": 10,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.358,
+    0.1122,
+    0.02669
+   ],
+   "frame": {
+    "intervals": 33,
+    "medianMs": 33.4,
+    "p95Ms": 66.7,
+    "maxMs": 66.8,
+    "over50ms": 3
+   },
+   "retryMs": 330.8
+  },
+  {
+   "id": "A09-04",
+   "lead": 7,
+   "swap": 0,
+   "items": 31,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3523,
+    0.1037,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 32,
+    "medianMs": 33.3,
+    "p95Ms": 66.7,
+    "maxMs": 83.3,
+    "over50ms": 4
+   },
+   "retryMs": 426.1
+  },
+  {
+   "id": "A09-05",
+   "lead": 11,
+   "swap": 7,
+   "items": 31,
+   "castTick": 29,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3266,
+    0.1496,
+    0.02878
+   ],
+   "frame": {
+    "intervals": 29,
+    "medianMs": 33.4,
+    "p95Ms": 116.7,
+    "maxMs": 283.3,
+    "over50ms": 7
+   },
+   "retryMs": 267.8
+  },
+  {
+   "id": "A09-06",
+   "lead": 11,
+   "swap": 10,
+   "items": 16,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3653,
+    0.137,
+    0.02878
+   ],
+   "frame": {
+    "intervals": 28,
+    "medianMs": 33.3,
+    "p95Ms": 183.4,
+    "maxMs": 216.6,
+    "over50ms": 7
+   },
+   "retryMs": 232.8
+  },
+  {
+   "id": "A10-01",
+   "lead": 12,
+   "swap": 7,
+   "items": 25,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3236,
+    0.04827,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 30,
+    "medianMs": 33.4,
+    "p95Ms": 66.7,
+    "maxMs": 83.3,
+    "over50ms": 5
+   },
+   "retryMs": 279.7
+  },
+  {
+   "id": "A10-02",
+   "lead": 11,
+   "swap": 6,
+   "items": 28,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3479,
+    0.05596,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 35,
+    "medianMs": 33.3,
+    "p95Ms": 50.1,
+    "maxMs": 50.1,
+    "over50ms": 3
+   },
+   "retryMs": 699.6
+  },
+  {
+   "id": "A10-03",
+   "lead": 4,
+   "swap": 3,
+   "items": 29,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 4,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3709,
+    0.05159,
+    0.02761
+   ],
+   "frame": {
+    "intervals": 25,
+    "medianMs": 49.9,
+    "p95Ms": 166.8,
+    "maxMs": 216.7,
+    "over50ms": 9
+   },
+   "retryMs": 224.2
+  },
+  {
+   "id": "A10-04",
+   "lead": 12,
+   "swap": 2,
+   "items": 29,
+   "castTick": 23,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3715,
+    0.05203,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 36,
+    "medianMs": 33.3,
+    "p95Ms": 99.9,
+    "maxMs": 183.4,
+    "over50ms": 5
+   },
+   "retryMs": 392
+  },
+  {
+   "id": "A10-05",
+   "lead": 4,
+   "swap": 0,
+   "items": 29,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 4,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.324,
+    0.0597,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 33,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 166.6,
+    "over50ms": 3
+   },
+   "retryMs": 328
+  },
+  {
+   "id": "A10-06",
+   "lead": 12,
+   "swap": 11,
+   "items": 25,
+   "castTick": 27,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.344,
+    0.137,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 26,
+    "medianMs": 49.9,
+    "p95Ms": 100.1,
+    "maxMs": 116.6,
+    "over50ms": 8
+   },
+   "retryMs": 246.4
+  },
+  {
+   "id": "A11-01",
+   "lead": 10,
+   "swap": 9,
+   "items": 30,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3442,
+    0.1103,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 37,
+    "medianMs": 33.3,
+    "p95Ms": 116.7,
+    "maxMs": 300,
+    "over50ms": 5
+   },
+   "retryMs": 261
+  },
+  {
+   "id": "A11-02",
+   "lead": 5,
+   "swap": 1,
+   "items": 30,
+   "castTick": 23,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3245,
+    0.1201,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 35,
+    "medianMs": 33.3,
+    "p95Ms": 99.9,
+    "maxMs": 233.3,
+    "over50ms": 6
+   },
+   "retryMs": 262.5
+  },
+  {
+   "id": "A11-03",
+   "lead": 5,
+   "swap": 4,
+   "items": 32,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3069,
+    0.08127,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 27,
+    "medianMs": 33.4,
+    "p95Ms": 100.1,
+    "maxMs": 166.6,
+    "over50ms": 8
+   },
+   "retryMs": 213.2
+  },
+  {
+   "id": "A11-04",
+   "lead": 2,
+   "swap": 3,
+   "items": 27,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3547,
+    0.08685,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 30,
+    "medianMs": 33.4,
+    "p95Ms": 83.4,
+    "maxMs": 116.6,
+    "over50ms": 7
+   },
+   "retryMs": 296.7
+  },
+  {
+   "id": "A11-05",
+   "lead": 6,
+   "swap": 10,
+   "items": 31,
+   "castTick": 23,
+   "endTick": 50,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3353,
+    0.1658,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 40,
+    "medianMs": 33.3,
+    "p95Ms": 66.6,
+    "maxMs": 233.4,
+    "over50ms": 4
+   },
+   "retryMs": 163.9
+  },
+  {
+   "id": "A11-06",
+   "lead": 6,
+   "swap": 12,
+   "items": 22,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3413,
+    0.137,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 40,
+    "medianMs": 33.3,
+    "p95Ms": 50,
+    "maxMs": 50.1,
+    "over50ms": 2
+   },
+   "retryMs": 305.9
+  },
+  {
+   "id": "A12-01",
+   "lead": 5,
+   "swap": 2,
+   "items": 30,
+   "castTick": 22,
+   "endTick": 48,
+   "score": 400,
+   "breaks": 8,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.383,
+    0.1131,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 63,
+    "medianMs": 16.7,
+    "p95Ms": 33.3,
+    "maxMs": 33.4,
+    "over50ms": 0
+   },
+   "retryMs": 345
+  },
+  {
+   "id": "A12-02",
+   "lead": 2,
+   "swap": 8,
+   "items": 32,
+   "castTick": 23,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 6,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.305,
+    0.1491,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 45,
+    "medianMs": 33.2,
+    "p95Ms": 50,
+    "maxMs": 66.6,
+    "over50ms": 1
+   },
+   "retryMs": 134.4
+  },
+  {
+   "id": "A12-03",
+   "lead": 2,
+   "swap": 7,
+   "items": 30,
+   "castTick": 21,
+   "endTick": 48,
+   "score": 400,
+   "breaks": 7,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3054,
+    0.1122,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 50,
+    "medianMs": 16.7,
+    "p95Ms": 49.9,
+    "maxMs": 50.1,
+    "over50ms": 1
+   },
+   "retryMs": 230.1
+  },
+  {
+   "id": "A12-04",
+   "lead": 2,
+   "swap": 8,
+   "items": 33,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3034,
+    0.1037,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 46,
+    "medianMs": 33.2,
+    "p95Ms": 50,
+    "maxMs": 133.4,
+    "over50ms": 2
+   },
+   "retryMs": 149.4
+  },
+  {
+   "id": "A12-05",
+   "lead": 8,
+   "swap": 0,
+   "items": 35,
+   "castTick": 27,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 13,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3595,
+    0.1245,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 35,
+    "medianMs": 33.3,
+    "p95Ms": 83.3,
+    "maxMs": 366.6,
+    "over50ms": 3
+   },
+   "retryMs": 221.5
+  },
+  {
+   "id": "A12-06",
+   "lead": 2,
+   "swap": 11,
+   "items": 26,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 400,
+   "breaks": 5,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3681,
+    0.137,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 34,
+    "medianMs": 33.3,
+    "p95Ms": 150,
+    "maxMs": 250,
+    "over50ms": 5
+   },
+   "retryMs": 244.5
+  },
+  {
+   "id": "A13-01",
+   "lead": 1,
+   "swap": 10,
+   "items": 33,
+   "castTick": 29,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 2,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.372,
+    0.04827,
+    0.02846
+   ],
+   "frame": {
+    "intervals": 43,
+    "medianMs": 16.7,
+    "p95Ms": 66.7,
+    "maxMs": 150.1,
+    "over50ms": 3
+   },
+   "retryMs": 170.3
+  },
+  {
+   "id": "A13-02",
+   "lead": 3,
+   "swap": 9,
+   "items": 37,
+   "castTick": 24,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 1,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3224,
+    0.05682,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 46,
+    "medianMs": 16.7,
+    "p95Ms": 50,
+    "maxMs": 233.3,
+    "over50ms": 2
+   },
+   "retryMs": 182.6
+  },
+  {
+   "id": "A13-03",
+   "lead": 11,
+   "swap": 10,
+   "items": 35,
+   "castTick": 22,
+   "endTick": 50,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3492,
+    0.06499,
+    0.02887
+   ],
+   "frame": {
+    "intervals": 50,
+    "medianMs": 16.7,
+    "p95Ms": 33.4,
+    "maxMs": 83.3,
+    "over50ms": 1
+   },
+   "retryMs": 220.1
+  },
+  {
+   "id": "A13-04",
+   "lead": 7,
+   "swap": 6,
+   "items": 33,
+   "castTick": 25,
+   "endTick": 48,
+   "score": 800,
+   "breaks": 3,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3754,
+    0.04887,
+    0.02878
+   ],
+   "frame": {
+    "intervals": 38,
+    "medianMs": 33.3,
+    "p95Ms": 50.1,
+    "maxMs": 83.3,
+    "over50ms": 2
+   },
+   "retryMs": 145.1
+  },
+  {
+   "id": "A13-05",
+   "lead": 1,
+   "swap": 4,
+   "items": 35,
+   "castTick": 23,
+   "endTick": 48,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.3109,
+    0.05239,
+    0.02921
+   ],
+   "frame": {
+    "intervals": 53,
+    "medianMs": 16.7,
+    "p95Ms": 33.4,
+    "maxMs": 33.4,
+    "over50ms": 0
+   },
+   "retryMs": 167.6
+  },
+  {
+   "id": "A13-06",
+   "lead": 1,
+   "swap": 12,
+   "items": 27,
+   "castTick": 23,
+   "endTick": 49,
+   "score": 0,
+   "breaks": 0,
+   "lowDetail": true,
+   "audioPeaks": [
+    0.341,
+    0.137,
+    0.02691
+   ],
+   "frame": {
+    "intervals": 34,
+    "medianMs": 33.4,
+    "p95Ms": 50.1,
+    "maxMs": 66.7,
+    "over50ms": 2
+   },
+   "retryMs": 357
+  }
+ ]
+}
