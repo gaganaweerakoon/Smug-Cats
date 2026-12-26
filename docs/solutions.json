@@ -806,14 +806,20 @@
   "moves": [
    {
     "hero": 5,
-    "angle": 28.1,
+    "angle": -1.6,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 28.4,
     "power": 1,
     "taps": []
    }
   ],
   "remaining": 3,
-  "ticks": 179,
-  "score": 5900
+  "ticks": 396,
+  "score": 6200
  },
  "03-08": {
   "seed": 3126,
@@ -1219,11 +1225,17 @@
     "angle": 17.3,
     "power": 1,
     "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 22.8,
+    "power": 1,
+    "taps": []
    }
   ],
   "remaining": 3,
-  "ticks": 147,
-  "score": 6400
+  "ticks": 255,
+  "score": 6500
  },
  "04-08": {
   "seed": 3299,
@@ -1591,11 +1603,17 @@
     "angle": -6,
     "power": 1,
     "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 31.7,
+    "power": 1,
+    "taps": []
    }
   ],
   "remaining": 3,
-  "ticks": 209,
-  "score": 5100
+  "ticks": 293,
+  "score": 5200
  },
  "05-07": {
   "seed": 3155,
@@ -2268,7 +2286,7 @@
    }
   ],
   "remaining": 4,
-  "ticks": 1121,
+  "ticks": 1127,
   "score": 10100
  },
  "07-01": {
@@ -2397,11 +2415,17 @@
     "angle": 9.7,
     "power": 1,
     "taps": []
+   },
+   {
+    "hero": 4,
+    "angle": 35.6,
+    "power": 1,
+    "taps": []
    }
   ],
   "remaining": 4,
-  "ticks": 101,
-  "score": 10700
+  "ticks": 271,
+  "score": 10900
  },
  "07-07": {
   "seed": 3501,
@@ -2731,21 +2755,33 @@
   "seed": 2406,
   "moves": [
    {
-    "hero": 6,
-    "angle": 18.1,
+    "hero": 1,
+    "angle": 40.6,
     "power": 1,
     "taps": [
      [
-      42,
-      1134,
-      487
+      23,
+      588,
+      212
+     ]
+    ]
+   },
+   {
+    "hero": 6,
+    "angle": 8.1,
+    "power": 1,
+    "taps": [
+     [
+      30,
+      978,
+      564
      ]
     ]
    }
   ],
-  "remaining": 2,
-  "ticks": 46,
-  "score": 3900
+  "remaining": 3,
+  "ticks": 170,
+  "score": 5200
  },
  "08-04": {
   "seed": 2723,
@@ -4140,14 +4176,38 @@
   "moves": [
    {
     "hero": 5,
-    "angle": 31.2,
+    "angle": 66.1,
+    "power": 0.83,
+    "taps": [
+     [
+      86,
+      809,
+      215
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 14.2,
     "power": 1,
     "taps": []
+   },
+   {
+    "hero": 7,
+    "angle": 14.2,
+    "power": 1,
+    "taps": [
+     [
+      33,
+      978,
+      485
+     ]
+    ]
    }
   ],
   "remaining": 1,
-  "ticks": 64,
-  "score": 2100
+  "ticks": 468,
+  "score": 3700
  },
  "11-06": {
   "seed": 3876,
@@ -4776,20 +4836,26 @@
   "moves": [
    {
     "hero": 2,
-    "angle": 25.3,
+    "angle": 35.7,
+    "power": 1,
+    "taps": []
+   },
+   {
+    "hero": 5,
+    "angle": 23.6,
     "power": 1,
     "taps": [
      [
-      39,
-      1171,
+      35,
+      1094,
       396
      ]
     ]
    }
   ],
-  "remaining": 1,
-  "ticks": 40,
-  "score": 2700
+  "remaining": 2,
+  "ticks": 242,
+  "score": 4300
  },
  "12-11": {
   "seed": 5634,

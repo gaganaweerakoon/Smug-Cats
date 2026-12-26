@@ -345,6 +345,45 @@ globalThis.Sim=class Sim{
     }
     if(ai==='regen'&&!o.burn&&this.items.some(a=>a.mat==='crystal'||a.mat==='flesh'))o.hp=Math.min(o.maxHp,o.hp+.42);
   }
+  // The arena and simulation read the same moving hazards. Windup uses live
+  // physics ticks, so a player can inspect a corridor for as long as needed.
+  fields(){
+    if(!this.level.boss)return [];
+    const c=this.level.chapter,p=this.phase,t=this.clock,fields=[];
+    const field=(type,x,y,w,h,dx,dy,period=126,phase=0)=>{
+      const tick=(t+phase)%period;
+      fields.push({type,x,y,w,h,dx,dy,warning:tick<30,active:tick>=30&&tick<68,tick});
+    };
+    const alive=m=>this.items.some(o=>o.mat===m&&!o.dead);
+    if(c===2&&p===2){
+      for(const o of this.items)if(o.motor)field('silk',o.x,350+110*Math.sin(t/43),18,206,-4,1,124);
+    }
+    if(c===4&&p===2){
+      field('updraft',540,362,112,376,0,-6,152);
+      field('downdraft',912,362,112,376,0,6,152,84);
+    }
+    if(c===6&&p===2&&alive('crystal'))field('dream',842,356,205,370,-3,1,144);
+    if(c===7&&p===1&&this.items.some(o=>o.target&&o.mat==='paper'))field('sash',690+65*Math.sin(t/27),360,30,352,-6,-3);
+    if(c===7&&p===2){
+      const o=this.items.find(a=>a.boss&&a.spawnX>900);
+      if(o)field('venom',o.x+108*Math.cos(t/24),o.y+108*Math.sin(t/24),74,74,-9,6);
+    }
+    if(c===11&&p===2&&this.items.some(o=>o.boss)){
+      const w=80+Math.min(168,Math.max(0,(t%150)-15)*3);
+      field('frost',868,379,w,w,-4,1,150);
+    }
+    if(c===13&&p===4&&alive('seal'))field('eclipse',812+100*Math.sin(t/46),356,46,416,-6,4,120);
+    return fields;
+  }
+  crossFields(h){
+    if(!h||h.ghost||h.active&&[2,4,6].includes(h.index))return;
+    for(const f of this.fields()){
+      if(!f.active||Math.abs(h.x-f.x)>f.w/2||Math.abs(h.y-f.y)>f.h/2)continue;
+      if(f.type==='silk'&&h.index===3&&h.active)continue;
+      if(f.type==='frost'||f.type==='dream')vel(h,h.vx*.983,h.vy*.983);
+      push(h,f.dx,f.dy);
+    }
+  }
   bossAction(o,h){
     const c=this.level.chapter,p=this.phase,d=distance(o,h);
     if(c===1&&p===1)for(const a of this.items)if(a.mat==='glass')a.shield=true;
@@ -424,6 +463,7 @@ globalThis.Sim=class Sim{
     this.tick++;this.clock++;this.time++;
     if(this.hero)this.updateHero(this.hero);
     for(const o of this.items)this.upkeep(o,this.hero);
+    if(this.level.boss)this.crossFields(this.hero);
     this.world.step(1/60,8,4);
     for(const o of this.items)sync(o);
     for(const [a,b,s,j] of this.contacts){this.collide(a,b,s,j);this.collide(b,a,s,j);}

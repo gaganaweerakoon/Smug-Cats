@@ -175,7 +175,7 @@ False Lights|cQ2w% eQ3w% gQ1w* iQ3w% kQ2w%
 The Long Jetty|>bT1w# eT1w% hT1b# jI2r
 Still Reflection|cF3m fN1g$ hH3g? jV2m
 Lily Pads|bP1b* eP2g* hP3w* kQ2b%
-Tilted Shrine|dE3c* gI1m jB2w*
+Tilted Shrine|bP1m+ dE3c* gI1m gQ4g% jB2w*
 Night Ferry|>bM2w% fA1c$ iM3w$
 Flood Gates|bD2b dR3g^ fR2x hT2w# jE3w*
 The Other Shore|bV3s eI2m hM1g* jQ3w*3
@@ -191,7 +191,7 @@ Crosswind|>bW2b fM2b* jP3w*
 The Lookout|cG2s eS3b*3 hN1w$ jI2r
 Thread the Gale|bF3b? eW2r hT1w$ jP3b%
 Hanging Hamlet|>bV1s dH2w# gM3b* jH2b#
-Twin Peaks|bL1s dL2c* gV3h jB4w*
+Twin Peaks|bL1s dL2c* gV3h# jB4w*
 Sparks in Flight|cW3b fM2x^ iR4p^ kQ3w%
 Wind Chimes|bH3b* dV2m fH2g# iP1g$
 Cutting Air|>bW3r eQ2g* hW2h jE3w*3
@@ -206,7 +206,7 @@ A Delayed Reply|bG1s eL2s+ hI1r jT3q+
 Ore Cart|>cJ3s fD2w hR3x^ jB2r*
 The Lodestone|cV2h fT1h*4 iH3r*4
 One Loose Stone|bF3s? eI2s hC2g$ jV3h
-Weight and See|>cV3s eH1g# hV2h jT3s*
+Weight and See|>cV3s eH1g# hV2h jT3s* kQ4w+
 Iron Choir|bT1s* eI1h gH3h+ jP2r*
 A Hot Seam|cR2c^ eR4x gE3s* jR3r^
 Chain Lift|bP2h# eH3s+ hI2r jP1s$
@@ -238,7 +238,7 @@ Silk Screen|bI3r dI3b fT2p* hI2g jA1f$
 Double Bill|&dT1g* hS2b*
 The Red Balcony|>bT1b% dF3r*6 gM2p* jA2w+
 A Thread Apart|bF4w? dI1p gH2b# jP1q$
-Night Market|bR3p^ dA2w%d fR2c^ hR4x jB3w*
+Night Market|bR3p^ dA2w%d fR2c^ fM4p$ hR4x jB3w*
 Pair of Aces|&bW3r eP2g* hH2w* jW1b
 Canal Crossing|>bG2s eH3p# hM2b*6 kQ4q$
 Spinning Sashes|bW1b dF3p$ gW2r jP3w*6
@@ -251,7 +251,7 @@ Duel at Dusk|&bW2r eM3w*6 hT2q*6 kV3s
 The Broken Bell|bW2p eH3p# hM2b!6 kW3p/cW3f fU2f!6 iP3r!6/&cT2w!6 fW2r iT2b!6`,
 `A Hard Landing|dA1s# gL1s# jR2c*
 Paving Stones|>bP3h% dI1s fR2s# hR2c# jA1r*
-Clay Post|bO2w eI3s gO3w jC2c*
+Clay Post|bO2w cP4c+ eI3s gO3w hV1c# jC2c*
 The Wandering Jar|dP2c*7 gV2m jS3c*7
 Potter’s Window|bF3w? dO1b gI4c iO2b kQ2w$
 Mill Race|>bW2w eR3c^ gW3h jH2c#
@@ -301,7 +301,7 @@ True North|cW2m fP2r!9 jW2h/bP3h+ eF1s+ hM3h+ kQ2g%9/bV3h eT2r# gE3s!9 iV2h kQ1w
 Thin Ice|>bH3i# eH2i# hU2i* jP3q+
 A Hot Bath|cR2x^ eD1i gU2i*a jC3f+
 The Ice Sculptor|bF3i% dP1i*a gM3i*a jI2q+
-Winter Window|bF4i? dI2i gW2i jE3i$
+Winter Window|bF4i? dI2i gW2i jE3i$ fQ4i*a hQ1i+
 A Long Slide|>bJ4s eD2i gR2i# jB3i*a
 Cold Snap|bH3i*a eH1m# hP2i+ kQ4w*
 Palace Pond|bP1i# eM2i* hV2m jP3i$
@@ -322,7 +322,7 @@ Moving Stair|>bL2s# eP3h# hM2r*9 kQ4g+
 Night Patrol|bP3r*6 eW2m hP1q*b jQ4r*3
 Sparking Blades|bW3h dA1x^ gM2x^ jC3r*b
 The Long Fall|>bG3s dH4h# fV2s hA1r* jH3w#
-Parry|bO3b dW2m fI3h hO1b jM2h*9
+Parry|&bO3b dW2m fI3h hO1b jM2h*9 hQ4r*6
 An Untouched Moon|bV2m dQ4w? gN1q+ iT3r*6 kQ2w$
 The Final Edge|>bI3s dM3m*2 gW2r jU2h*b
 Spiral Watch|bP1q*b dW3h gM2h*6 jP3r*9
@@ -379,7 +379,16 @@ function stage(row,chapter,number,hero=-1,material){
  const head=teach>=0?teach:unlocks.includes(index-1)?unlocks.indexOf(index-1):boss||number%3===0?signature:choices[0];
  const order=[head,...choices.filter(v=>v!==head)];
  const squad=Array.from({length:count},(_,n)=>hero>=0?hero:order[n%order.length]);
- const hint=hero>=0?tutorial[hero]:teach>=0?tutorial[teach]:phases[0].linked?'Finish both marks within six seconds of live flight.':tactics[chapter-1];
+ const focus={
+ '03-07':'The lift carries the crystal. The high lantern has no gold mark.',
+ '04-07':'Strike the marked iron weight or cut the rope and send it tumbling.',
+ '05-06':'Go over the tower to reach the crystal. Use the weight to crack stone.',
+ '07-06':'One fuse can level the stalls. Save a high shot for the moving seal.',
+ '08-03':'The portal bypasses the tall wall. Watch where the exit points.',
+ '11-05':'Clear the frost guard before it raises a wall. Spare the shield on the left.',
+ '12-10':'The guards revive after six seconds of flight. Plan both throws before the first hit.'
+ };
+ const hint=focus[id]||(hero>=0?tutorial[hero]:teach>=0?tutorial[teach]:phases[0].linked?'Finish both marks within six seconds of live flight.':tactics[chapter-1]);
  const medals=globalThis.ratings?.[id]||[1000,1000*phases.length+targets*100+200,1000*phases.length+targets*400+1000];
  return {id,chapter,stage:number,name,boss,phases,squad,fixed,seed,hint,medals,sling:[190,elevated?350:455]};
 }

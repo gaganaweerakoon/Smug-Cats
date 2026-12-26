@@ -1,0 +1,133 @@
+{
+  "03-07": {
+    "row": "Tilted Shrine|dE3c* gI1m jB2w*",
+    "record": {
+      "seed": 2809,
+      "moves": [
+        {
+          "hero": 5,
+          "angle": 28.1,
+          "power": 1,
+          "taps": []
+        }
+      ],
+      "remaining": 3,
+      "ticks": 179,
+      "score": 5900
+    }
+  },
+  "04-07": {
+    "row": "Twin Peaks|bL1s dL2c* gV3h jB4w*",
+    "record": {
+      "seed": 2982,
+      "moves": [
+        {
+          "hero": 6,
+          "angle": 17.3,
+          "power": 1,
+          "taps": []
+        }
+      ],
+      "remaining": 3,
+      "ticks": 147,
+      "score": 6400
+    }
+  },
+  "05-06": {
+    "row": "Weight and See|>cV3s eH1g# hV2h jT3s*",
+    "record": {
+      "seed": 2838,
+      "moves": [
+        {
+          "hero": 7,
+          "angle": -6,
+          "power": 1,
+          "taps": []
+        }
+      ],
+      "remaining": 3,
+      "ticks": 209,
+      "score": 5100
+    }
+  },
+  "07-06": {
+    "row": "Night Market|bR3p^ dA2w%d fR2c^ hR4x jB3w*",
+    "record": {
+      "seed": 3184,
+      "moves": [
+        {
+          "hero": 9,
+          "angle": 9.7,
+          "power": 1,
+          "taps": []
+        }
+      ],
+      "remaining": 4,
+      "ticks": 101,
+      "score": 10700
+    }
+  },
+  "08-03": {
+    "row": "Clay Post|bO2w eI3s gO3w jC2c*",
+    "record": {
+      "seed": 2406,
+      "moves": [
+        {
+          "hero": 6,
+          "angle": 18.1,
+          "power": 1,
+          "taps": [
+            [
+              42,
+              1134,
+              487
+            ]
+          ]
+        }
+      ],
+      "remaining": 2,
+      "ticks": 46,
+      "score": 3900
+    }
+  },
+  "11-05": {
+    "row": "Winter Window|bF4i? dI2i gW2i jE3i$",
+    "record": {
+      "seed": 3559,
+      "moves": [
+        {
+          "hero": 5,
+          "angle": 31.2,
+          "power": 1,
+          "taps": []
+        }
+      ],
+      "remaining": 1,
+      "ticks": 64,
+      "score": 2100
+    }
+  },
+  "12-10": {
+    "row": "Parry|bO3b dW2m fI3h hO1b jM2h*9",
+    "record": {
+      "seed": 5317,
+      "moves": [
+        {
+          "hero": 2,
+          "angle": 25.3,
+          "power": 1,
+          "taps": [
+            [
+              39,
+              1171,
+              396
+            ]
+          ]
+        }
+      ],
+      "remaining": 1,
+      "ticks": 40,
+      "score": 2700
+    }
+  }
+}

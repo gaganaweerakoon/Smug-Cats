@@ -290,6 +290,40 @@ function renderHead(opt,k,i,x,y,r,t,a){
  if(opt.head)opt.head(c,k,i,x,y,r,t,a)
  else dot(x,y,r,k==='hero'?'#cc7d39':'#737486',ivory,2)
 }
+function dangerField(f,t){
+ const {type,x,y,w,h,warning,active}=f
+ const k=({silk:'#eafffa',updraft:'#bafaff',downdraft:'#fff1a3',dream:'#cdb3ff',sash:'#ff72ab',venom:'#cbff88',frost:'#a8ecff',eclipse:'#ff737d'})[type]
+ c.save();c.translate(x,y)
+ c.globalAlpha=active?.92:warning?.67:.26
+ c.strokeStyle=k;c.lineWidth=active?3:2
+ if(!active)c.setLineDash([6,8])
+ if(active)box(-w/2,-h/2,w,h,k+'24')
+ c.strokeRect(-w/2,-h/2,w,h)
+ c.setLineDash([])
+ const flow=active?t*4:0
+ if(type==='sash'||type==='silk'||type==='eclipse'){
+  for(let d of [-1,1]){
+   const p=[]
+   for(let j=0;j<=18;j++)p.push(d*w*.37*sin(j*.6+flow),h*(j/18-.5))
+   poly(p,null,k,type==='sash'?6:2)
+  }
+ }else if(type==='dream'||type==='frost'){
+  for(let j=0;j<4;j++)for(let d of [-1,1])deco(d*w*.35,(j-1.5)*h*.22,flow*.37+j,()=>{
+   if(type==='dream')path('M-7 -9 Q7 -12 8 1 Q7 11 -6 9 Q6 0 -7 -9',k)
+   else path('M0 -10 V10 M-9 -5 L9 5 M9 -5 L-9 5',null,k,2)
+  })
+ }else if(type==='venom'){
+  for(let j=0;j<4;j++)deco(0,0,flow+j*PI/2,()=>path('M2 -25 Q25 -24 27 2 Q20 -15 2 -25',k))
+ }else{
+  const d=type==='updraft'?-1:1
+  for(let j=0;j<6;j++)deco(0,d*(j*h/6-h/2+15+flow*6%(h/6)),d<0?PI:0,()=>path('M-24 -9 L0 6 24 -9',null,k,4))
+ }
+ if(warning||active){
+  dot(0,-h/2,12,ink,k,2)
+  deco(0,-h/2,Math.atan2(f.dy,f.dx),()=>path('M-5 -5 L5 0 -5 5',null,k,2.6))
+ }
+ c.restore()
+}
 function target(o,t,opt){
  if(!o.r||!o.target&&!o.protect)return
  const {x,y,r}=o,s=r+(o.boss?8:6),k=o.protect?aqua:gold
@@ -298,6 +332,9 @@ function target(o,t,opt){
  deco(x,y-s-8+2*sin(t*4),0,()=>{
    path('M -10 -6 L 0 -3 10 -6 0 6Z',k,ink,2)
  })
+ if(o.boss){
+   box(x-31,y+s+5,62,8,ink);box(x-29,y+s+7,58*max(0,min(1,o.hp/o.maxHp)),4,'#ffad69')
+ }
  if(o.boss)for(let j=0;j<4;j++){const a=.7+j*PI*.5;star(x+s*cos(a),y+s*sin(a),7,ivory)}
 }
 function telegraph(o,sim,t){
@@ -522,7 +559,9 @@ globalThis.Arena=class Arena{
  }
  event(e){
    const {type,x,y,mat,index}=e
-   if(type==='phase'||type==='launch')this.trail.length=0
+   if(type==='phase'||type==='launch'){this.trail.length=0;this.bends=[]}
+   if(type==='phase'){this.fx.length=this.bits.length=this.bursts.length=0}
+   if(type==='ability'&&index===12&&this.bends?.length<3)this.bends.push([x,y])
    const pal=swatches[mat]||[ivory,gold,ruby],rng=this.rand
    if(type==='launch'||type==='ability')this.index=index
    const k=index!=null?tone(index):type==='chain'?tone(this.index):type==='blast'?'#ff912e':type==='pulse'?ruby:pal[0]
@@ -530,7 +569,7 @@ globalThis.Arena=class Arena{
    if(type==='launch')this.bursts.length=0
    if(opt.motion!==false&&this.bursts.length<3&&(
      type==='impact'&&index!=null&&e.power>.32&&!this.bursts.some(b=>b.age<.2)||
-     type==='blast'&&this.index===7&&mat==='charge'||type==='ability'&&index===1||
+     type==='blast'&&(this.index===7&&mat==='charge'||index===9||index===6)||type==='ability'&&index===1||
      type==='pulse'&&[4,9].includes(index))){
     this.bursts.push({x,y,index:index??this.index,age:0,flight:this.direction})
    }
@@ -542,6 +581,7 @@ globalThis.Arena=class Arena{
          s:rng()*3+1,k:j%5?pal[j%3]:ivory,shard:['ice','glass','crystal','mirror'].includes(mat),beam:['wood','bamboo','reinforced'].includes(mat),spark:j%5===0})
      }
    }
+   if(opt.flash===false&&['blast','impact','break'].includes(type))return
    if(!['pulse','blast','chain','launch','ability','break','impact','cut'].includes(type)||this.fx.length>30)return
    if(type==='impact'&&(!opt.flash||e.power<.38))return
    this.fx.push({...e,k,age:0,end:type==='chain'?.27:type==='pulse'?.49:type==='blast'?.33:.22,radius:e.radius||(type==='ability'?76:type==='break'?42:33)})
@@ -559,6 +599,7 @@ globalThis.Arena=class Arena{
      if(this.trail.length>24)this.trail.shift()
    }
    landscape(ch)
+   for(const f of sim.fields())dangerField(f,t)
    for(const o of sim.items){
      if(o.rope){
        const [x,y]=o.rope
@@ -595,6 +636,10 @@ globalThis.Arena=class Arena{
      }
    }
    if(h)aura(h,t,opt.low)
+   if(h?.index===12){
+    for(const [x,y] of this.bends||[])poly([x-7,y-7,x,y,x-7,y+7],null,ivory,3)
+    for(let j=0;j<h.uses;j++)dot(h.x-8+8*j,h.y+32,3,ivory,'#64468d',1)
+   }
    for(const o of sim.items){
      const {x,y,r,mat}=o
      if(mat==='enemy'){
