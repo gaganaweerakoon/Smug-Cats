@@ -157,7 +157,7 @@
   ],
   "score": 7000,
   "remaining": 2,
-  "ticks": 507
+  "ticks": 559
  },
  "A01-05": {
   "moves": [
@@ -267,7 +267,7 @@
   ],
   "score": 14000,
   "remaining": 4,
-  "ticks": 743
+  "ticks": 847
  },
  "A02-01": {
   "moves": [
@@ -329,7 +329,7 @@
   ],
   "score": 5800,
   "remaining": 2,
-  "ticks": 225
+  "ticks": 216
  },
  "A02-03": {
   "moves": [
@@ -523,21 +523,21 @@
     ]
    },
    {
-    "hero": 1,
-    "angle": 2.8,
-    "power": 1,
+    "hero": 4,
+    "angle": 15.1,
+    "power": 0.99,
     "taps": [
      [
-      33,
-      853,
-      577
+      37,
+      1164,
+      549
      ]
     ]
    }
   ],
   "score": 17200,
   "remaining": 4,
-  "ticks": 1011
+  "ticks": 1007
  },
  "A03-01": {
   "moves": [
@@ -568,7 +568,7 @@
   ],
   "score": 5800,
   "remaining": 2,
-  "ticks": 214
+  "ticks": 206
  },
  "A03-02": {
   "moves": [
@@ -642,7 +642,7 @@
   ],
   "score": 7300,
   "remaining": 3,
-  "ticks": 505
+  "ticks": 433
  },
  "A03-04": {
   "moves": [
@@ -728,7 +728,7 @@
   ],
   "score": 7700,
   "remaining": 3,
-  "ticks": 388
+  "ticks": 389
  },
  "A03-06": {
   "moves": [
@@ -805,21 +805,69 @@
     ]
    },
    {
-    "hero": 0,
+    "hero": 3,
+    "angle": 17.4,
+    "power": 0.93,
+    "taps": [
+     [
+      49,
+      1216,
+      593
+     ]
+    ]
+   },
+   {
+    "hero": 1,
+    "angle": 1.9,
+    "power": 1,
+    "taps": [
+     [
+      31,
+      828,
+      577
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 13.7,
+    "power": 1,
+    "taps": [
+     [
+      39,
+      1194,
+      577
+     ]
+    ]
+   },
+   {
+    "hero": 2,
+    "angle": 26.3,
+    "power": 0.83,
+    "taps": [
+     [
+      68,
+      1192,
+      581
+     ]
+    ]
+   },
+   {
+    "hero": 5,
     "angle": 14.1,
     "power": 1,
     "taps": [
      [
-      58,
+      40,
       1205,
       577
      ]
     ]
    }
   ],
-  "score": 20200,
-  "remaining": 6,
-  "ticks": 873
+  "score": 14200,
+  "remaining": 2,
+  "ticks": 1436
  },
  "A04-01": {
   "moves": [
@@ -862,7 +910,7 @@
   ],
   "score": 5400,
   "remaining": 2,
-  "ticks": 427
+  "ticks": 410
  },
  "A04-02": {
   "moves": [
@@ -893,7 +941,7 @@
   ],
   "score": 5800,
   "remaining": 2,
-  "ticks": 215
+  "ticks": 217
  },
  "A04-03": {
   "moves": [
@@ -1137,7 +1185,7 @@
   ],
   "score": 16800,
   "remaining": 4,
-  "ticks": 1081
+  "ticks": 1056
  },
  "A05-01": {
   "moves": [
@@ -1199,7 +1247,7 @@
   ],
   "score": 5400,
   "remaining": 2,
-  "ticks": 214
+  "ticks": 215
  },
  "A05-03": {
   "moves": [
@@ -1316,7 +1364,7 @@
   ],
   "score": 6600,
   "remaining": 2,
-  "ticks": 345
+  "ticks": 351
  },
  "A05-06": {
   "moves": [
@@ -1455,7 +1503,7 @@
   ],
   "score": 17300,
   "remaining": 3,
-  "ticks": 1329
+  "ticks": 1335
  },
  "A06-01": {
   "moves": [
@@ -1498,7 +1546,7 @@
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 311
+  "ticks": 298
  },
  "A06-02": {
   "moves": [
@@ -1572,7 +1620,7 @@
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 227
+  "ticks": 201
  },
  "A06-04": {
   "moves": [
@@ -1601,21 +1649,21 @@
     ]
    },
    {
-    "hero": 1,
+    "hero": 7,
     "angle": 20,
     "power": 1,
     "taps": [
      [
-      53,
+      40,
       1133,
-      459
+      458
      ]
     ]
    }
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 447
+  "ticks": 411
  },
  "A06-05": {
   "moves": [
@@ -1759,21 +1807,21 @@
     ]
    },
    {
-    "hero": 3,
-    "angle": 10.6,
+    "hero": 4,
+    "angle": 16,
     "power": 1,
     "taps": [
      [
-      28,
-      891,
-      501
+      32,
+      1100,
+      503
      ]
     ]
    }
   ],
   "score": 16500,
   "remaining": 3,
-  "ticks": 866
+  "ticks": 916
  },
  "A07-01": {
   "moves": [
@@ -1828,7 +1876,7 @@
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 568
+  "ticks": 583
  },
  "A07-02": {
   "moves": [
@@ -1945,7 +1993,7 @@
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 219
+  "ticks": 250
  },
  "A07-05": {
   "moves": [
@@ -1988,7 +2036,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 335
+  "ticks": 293
  },
  "A07-06": {
   "moves": [
@@ -2077,21 +2125,33 @@
     ]
    },
    {
-    "hero": 8,
-    "angle": 15.3,
+    "hero": 3,
+    "angle": 24.9,
+    "power": 0.78,
+    "taps": [
+     [
+      63,
+      1021,
+      542
+     ]
+    ]
+   },
+   {
+    "hero": 5,
+    "angle": 9.8,
     "power": 1,
     "taps": [
      [
-      47,
-      1171,
-      543
+      18,
+      859,
+      500
      ]
     ]
    }
   ],
-  "score": 18400,
-  "remaining": 4,
-  "ticks": 1001
+  "score": 16900,
+  "remaining": 3,
+  "ticks": 1140
  },
  "A08-01": {
   "moves": [
@@ -2134,7 +2194,7 @@
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 367
+  "ticks": 312
  },
  "A08-02": {
   "moves": [
@@ -2152,20 +2212,20 @@
    },
    {
     "hero": 3,
-    "angle": 10.7,
+    "angle": 14.2,
     "power": 1,
     "taps": [
      [
-      28,
-      902,
-      503
+      32,
+      914,
+      466
      ]
     ]
    }
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 213
+  "ticks": 266
  },
  "A08-03": {
   "moves": [
@@ -2196,7 +2256,7 @@
   ],
   "score": 6600,
   "remaining": 2,
-  "ticks": 215
+  "ticks": 205
  },
  "A08-04": {
   "moves": [
@@ -2225,13 +2285,13 @@
     ]
    },
    {
-    "hero": 8,
-    "angle": 8.6,
+    "hero": 1,
+    "angle": 11.6,
     "power": 1,
     "taps": [
      [
-      37,
-      1028,
+      50,
+      1124,
       577
      ]
     ]
@@ -2239,7 +2299,7 @@
   ],
   "score": 6200,
   "remaining": 2,
-  "ticks": 369
+  "ticks": 426
  },
  "A08-05": {
   "moves": [
@@ -2294,7 +2354,7 @@
   ],
   "score": 7000,
   "remaining": 2,
-  "ticks": 547
+  "ticks": 543
  },
  "A08-06": {
   "moves": [
@@ -2409,7 +2469,7 @@
   ],
   "score": 16500,
   "remaining": 3,
-  "ticks": 1098
+  "ticks": 1176
  },
  "A09-01": {
   "moves": [
@@ -2483,7 +2543,7 @@
   ],
   "score": 6600,
   "remaining": 2,
-  "ticks": 392
+  "ticks": 295
  },
  "A09-03": {
   "moves": [
@@ -2569,7 +2629,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 361
+  "ticks": 369
  },
  "A09-05": {
   "moves": [
@@ -2612,7 +2672,7 @@
   ],
   "score": 7000,
   "remaining": 2,
-  "ticks": 778
+  "ticks": 819
  },
  "A09-06": {
   "moves": [
@@ -2713,21 +2773,33 @@
     ]
    },
    {
-    "hero": 9,
-    "angle": 14.2,
-    "power": 1,
+    "hero": 0,
+    "angle": 19.5,
+    "power": 0.88,
     "taps": [
      [
-      35,
-      1034,
-      503
+      49,
+      1087,
+      539
+     ]
+    ]
+   },
+   {
+    "hero": 4,
+    "angle": 20.9,
+    "power": 0.9,
+    "taps": [
+     [
+      44,
+      1145,
+      533
      ]
     ]
    }
   ],
-  "score": 17300,
-  "remaining": 3,
-  "ticks": 1147
+  "score": 15800,
+  "remaining": 2,
+  "ticks": 1299
  },
  "A10-01": {
   "moves": [
@@ -2868,7 +2940,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 467
+  "ticks": 506
  },
  "A10-04": {
   "moves": [
@@ -2923,7 +2995,7 @@
   ],
   "score": 7000,
   "remaining": 2,
-  "ticks": 375
+  "ticks": 384
  },
  "A10-05": {
   "moves": [
@@ -2978,7 +3050,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 564
+  "ticks": 445
  },
  "A10-06": {
   "moves": [
@@ -3105,7 +3177,7 @@
   ],
   "score": 16900,
   "remaining": 3,
-  "ticks": 1145
+  "ticks": 1091
  },
  "A11-01": {
   "moves": [
@@ -3136,7 +3208,7 @@
   ],
   "score": 6600,
   "remaining": 2,
-  "ticks": 227
+  "ticks": 316
  },
  "A11-02": {
   "moves": [
@@ -3210,7 +3282,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 301
+  "ticks": 303
  },
  "A11-04": {
   "moves": [
@@ -3296,7 +3368,7 @@
   ],
   "score": 7000,
   "remaining": 2,
-  "ticks": 487
+  "ticks": 521
  },
  "A11-06": {
   "moves": [
@@ -3398,20 +3470,32 @@
    },
    {
     "hero": 6,
-    "angle": 11.8,
-    "power": 0.83,
+    "angle": 3,
+    "power": 1,
     "taps": [
      [
-      28,
-      839,
-      541
+      24,
+      853,
+      574
+     ]
+    ]
+   },
+   {
+    "hero": 8,
+    "angle": 6.5,
+    "power": 1,
+    "taps": [
+     [
+      33,
+      963,
+      577
      ]
     ]
    }
   ],
-  "score": 16900,
-  "remaining": 3,
-  "ticks": 1109
+  "score": 15400,
+  "remaining": 2,
+  "ticks": 1277
  },
  "A12-01": {
   "moves": [
@@ -3454,7 +3538,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 331
+  "ticks": 330
  },
  "A12-02": {
   "moves": [
@@ -3497,7 +3581,7 @@
   ],
   "score": 7000,
   "remaining": 2,
-  "ticks": 325
+  "ticks": 330
  },
  "A12-03": {
   "moves": [
@@ -3552,7 +3636,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 593
+  "ticks": 603
  },
  "A12-04": {
   "moves": [
@@ -3650,7 +3734,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 319
+  "ticks": 311
  },
  "A12-06": {
   "moves": [
@@ -3771,7 +3855,7 @@
   ],
   "score": 18100,
   "remaining": 3,
-  "ticks": 1399
+  "ticks": 1200
  },
  "A13-01": {
   "moves": [
@@ -3826,7 +3910,7 @@
   ],
   "score": 7400,
   "remaining": 2,
-  "ticks": 556
+  "ticks": 565
  },
  "A13-02": {
   "moves": [
@@ -3869,7 +3953,7 @@
   ],
   "score": 7800,
   "remaining": 2,
-  "ticks": 318
+  "ticks": 320
  },
  "A13-03": {
   "moves": [
@@ -3912,7 +3996,7 @@
   ],
   "score": 10100,
   "remaining": 3,
-  "ticks": 517
+  "ticks": 487
  },
  "A13-04": {
   "moves": [
@@ -3953,21 +4037,21 @@
     ]
    },
    {
-    "hero": 6,
-    "angle": 0.6,
+    "hero": 2,
+    "angle": 18.2,
     "power": 1,
     "taps": [
      [
-      20,
-      794,
-      577
+      44,
+      1173,
+      500
      ]
     ]
    }
   ],
   "score": 7800,
   "remaining": 2,
-  "ticks": 507
+  "ticks": 572
  },
  "A13-05": {
   "moves": [
@@ -4209,6 +4293,6 @@
   ],
   "score": 24900,
   "remaining": 3,
-  "ticks": 1914
+  "ticks": 2049
  }
 }

@@ -19,7 +19,7 @@ for(const l of hunts){
    const moves=[
     {hero:1,angle:18.2,power:.99,taps:[[61,1215,526]]},
     {hero:3,angle:18.6,power:1,taps:[[49,1195,503]]},
-    {hero:4,angle:34.3,power:.83,taps:[[81,1242,542]]}
+    {hero:4,angle:34.3,power:.83,taps:[[62,1242,542]]}
    ]
    const result=replay(l,moves)
    assert.equal(result.status,'won')

@@ -126,6 +126,11 @@ globalThis.Sim=class Sim{
     const slot=this.squad.indexOf(index);
     if(this.status!=='ready'||slot<0||this.level.fixed&&slot!==0||!Number.isFinite(a)||!Number.isFinite(p)||p<=0)return false;
     this.caster=index;this.turn++;this.rest=0;this.squad.splice(slot,1); this.status='flight'; this.tick=0; this.quiet=0;
+    // Never resume a half-finished warning on the next throw. A wounded
+    // guard can respond once per launch, even if its old cooldown was long.
+    if(this.level.armor)for(const o of this.items)if(o.tier&&o.hp<o.maxHp){
+      this.dropGuard(o);o.state='idle';o.timer=0;
+    }
     const [x,y]=this.sling;
     const hero=this.hero=this.add({mat:'hero',shot:true,x,y,r:22,index,active:0,uses:index===12?3:1,radiusFX:0});
     vel(hero,...velocity(a,p)); this.emit('launch',hero); return true;
@@ -155,6 +160,11 @@ globalThis.Sim=class Sim{
     this.score+=points;
     this.emit('points',o,{points,object:o.id});
   }
+  dropGuard(o){
+    o.shield=false;
+    if(o.thread?.link===o&&!o.thread.dead)this.cut(o.thread);
+    o.thread=null;
+  }
   // A throw can upgrade a glancing debris hit to a direct or ultimate hit.
   // Repeated contacts, burn ticks and ricochets cannot stack past the strongest one.
   hitArmor(o,kind){
@@ -164,6 +174,12 @@ globalThis.Sim=class Sim{
     if(o.turnHit!==this.turn){o.turnHit=this.turn;o.taken=0}
     const extra=Math.min(o.hp,amount-o.taken);
     if(extra<=0)return;
+    // A raised ward catches the first piece of rubble. A strike always
+    // lands, breaks the ward and interrupts the counter. No health refill.
+    if(o.shield&&kind==='debris'&&o.hp<o.maxHp){
+      o.shield=false;this.emit('pulse',o,{radius:o.r+16});return;
+    }
+    this.dropGuard(o);
     o.hp-=extra;o.taken+=extra;o.flash=24;
     if(t===2&&kind==='debris')o.blueEye=true;
     o.state='stagger';o.timer=30;
@@ -358,6 +374,15 @@ globalThis.Sim=class Sim{
     const b=this.add({x:o.x+dx*(o.r+10),y:o.y+dy*(o.r+10),r:8,mat:'shot',shot:true,life:90});
     b.body.setGravityScale(0);vel(b,dx*430,dy*430);
   }
+  // Shared with the warning renderer. No duplicate center bolt when a
+  // surviving boss also has a spread attack.
+  volley(o){
+    const c=this.level.chapter;
+    if(o.boss&&(c===12||c===13&&this.phase===3))return [-.42,0,.42];
+    if(o.boss&&c===7&&this.phase>=2)return [0,.23];
+    if(['poison','frost','summon'].includes(o.ai)||o.hp<o.maxHp)return [0];
+    return [];
+  }
   brain(o,h){
     if(!h||o.poison)return;
     const d=distance(o,h),ai=o.ai||'fear';
@@ -382,20 +407,19 @@ globalThis.Sim=class Sim{
               this.add({x:o.x-82,y:o.y-22,w:18,h:86,mat:ai==='frost'?'ice':'crystal',static:true,life:96});
               o.spawned=true;
             }break;
-          case 'poison':this.bolt(o,h);break;
+          case 'poison':if(!o.tier)this.bolt(o,h);break;
           case 'fear':this.emit('pulse',o,{radius:360});if(d<360)push(h,-72,-39);break;
         }
         // An exposed survivor can still disrupt the next throw. Reuse the
         // alert window and projectile so the player has a chance to respond.
-        if(o.tier&&ai!=='poison'&&(o.y>550&&o.hp<o.maxHp||ai==='summon'||ai==='frost'))this.bolt(o,h);
+        if(o.tier)for(const angle of this.volley(o))this.bolt(o,h,angle);
         if(o.boss)this.bossAction(o,h);
       }else if(o.state==='active'){
-        o.shield=false;
-        if(o.thread?.link===o&&!o.thread.dead)this.cut(o.thread);
-        o.thread=null;
+        this.dropGuard(o);
         o.state='recover';o.timer=90;
       }else if(o.state==='idle'){
-        if(d<520){
+        if(d<520&&(!o.tier||o.hp===o.maxHp||o.warnedTurn!==this.turn)){
+          if(o.tier)o.warnedTurn=this.turn;
           o.state='alert';o.timer=22;this.emit('alert',o);
           if(ai==='teleport')o.destination=[o.spawnX+(o.x<o.spawnX+10?55:-36),o.spawnY-12];
         }
@@ -470,12 +494,12 @@ globalThis.Sim=class Sim{
     if(c===4&&p>=2)push(h,-63,p===2?-75:82);
     if(c===5&&p===2)for(const b of this.items)if(b.mat==='stone')push(b,-170,26);
     if(c===6&&p===2)for(const b of this.items)if(b.mat==='flesh'&&!b.burn)b.hp=Math.min(b.maxHp,b.hp+18);
-    if(c===7&&p>=2)this.bolt(o,h,.23);
+    if(!o.tier&&c===7&&p>=2)this.bolt(o,h,.23);
     if(c===8&&p===2&&this.portals.length)this.bolt(o,this.portals[0]);
     if(c===9&&p===2){this.emit('chain',o,{tx:h.x,ty:h.y}); push(h,-85,60);}
     if(c===10&&p===3)for(const b of this.items)if(!b.shot&&b!==o&&distance(o,b)<180)push(b,-150,-120);
     if(c===11&&p===2&&d<380)push(h,-.13*h.vx,-.12*h.vy);
-    if(c===12||c===13&&p===3)for(const a of [-.42,0,.42])this.bolt(o,h,a);
+    if(!o.tier&&(c===12||c===13&&p===3))for(const a of [-.42,0,.42])this.bolt(o,h,a);
     if(!o.tier&&c===13&&p===4&&!o.burn)o.hp=Math.min(o.hp+20,o.maxHp);
   }
   upkeep(o,h){
