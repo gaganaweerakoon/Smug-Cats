@@ -1,0 +1,28 @@
+.hud .playTools{
+ position:absolute;right:18px;bottom:13px;
+ display:flex;gap:12px;align-items:center;pointer-events:auto
+}
+.hud .playTools>button{
+ box-sizing:border-box;flex:none;width:136px;height:84px;
+ padding:0 8px;gap:7px;border:3px solid #e8b563;border-radius:26px;
+ background:linear-gradient(#30415b,#101b30 72%,#0d1424);
+ box-shadow:0 0 0 3px #140e1a,inset 0 2px 0 #ffffff35,0 5px 8px #0f0719aa;
+ color:#fff2cf;font:800 26px/1 sans,system-ui;white-space:nowrap;
+ text-shadow:0 2px 2px #140d20;touch-action:manipulation;pointer-events:auto
+}
+.hud .playTools>button[data-act="assist"]{width:190px}
+.hud .playTools>button svg{
+ width:39px;height:39px;flex:none;color:#ffd584;pointer-events:none
+}
+.hud .playTools>button span{pointer-events:none}
+.hud .playTools>button[aria-pressed="true"]{
+ border-color:#ffed9e;background:linear-gradient(#e85930,#a02228 72%,#72152a);
+ box-shadow:0 0 0 3px #a5522d,inset 0 2px 0 #ffffff4d,0 0 16px #ffb82e99
+}
+.hud .playTools>button[aria-pressed="true"] svg{color:#fff4a5}
+.hud .playTools>button.assistLaunch{
+ width:132px;color:#371623;border-color:#fff1ae;
+ background:linear-gradient(#ffe789,#ffb433 68%,#ef8323);
+ font:29px/1 brush,sans-serif;text-shadow:0 1px #ffe69f
+}
+.hud .playTools>button:enabled:active{transform:translateY(2px);filter:brightness(1.12)}

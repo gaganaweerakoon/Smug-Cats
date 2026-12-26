@@ -80,7 +80,7 @@ function timing(samples){
      return {state:touchProbe.state(),hero,button:touchProbe.point('[data-act="choose:'+hero+'"]'),sling:G.sim.sling}
     },{n,uses})
     assert.deepEqual(state.slice(0,6),['play',current,1,0,'ready',0])
-    rect=await p.locator('#world').boundingBox()
+    rect=await p.locator('#stage').boundingBox()
     Object.assign(row,{lead:state[6],swap:hero,items:state[9].length})
     await tap(button)
     assert.equal(await p.evaluate(()=>G.selected),hero)

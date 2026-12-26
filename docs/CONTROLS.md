@@ -6,6 +6,8 @@ Use the paw to open saves, the speaker to toggle sound and the gear to open Opti
 
 | Action | Mouse or touch | Keyboard |
 |---|---|---|
+| Aim assist | Preview a suggested shot, then tap Launch. Tap Aim assist again to turn it off. | A |
+| Hero help | Pause and view the current ability, timing and goal | H |
 | Aim | Pull the head away from the tower, left of the sling | Up and Down change angle, Left and Right adjust power. Hold Shift for fine steps |
 | Cancel | Return to the cradle before release | Escape |
 | Launch | Release a valid pull | Enter |
@@ -25,7 +27,7 @@ Aim accepts −55° to 89° and up to 100% power. A timed cast fires before the 
 
 Two-finger input cancels a pending pull. Power input begins on a new tap. Dropping focus pauses ordinary play. Normal flight runs at 70% speed. Extra slow flight runs at 50%. Both keep every physics tick intact. Low detail limits draw frequency and particles. Motion, shake and flashes are separate controls. Warnings include countdown arcs and triangles. In Classic, a gold chevron or sun identifies a target. A shield marks a protected relic.
 
-In campaign play, the aim dots, red prompt and target ring appear only on the first launch of a new cat in each save slot. You can cast at any time in flight while the ability is available. Practice has independent aim settings. Options → How to play → Tutorial replays the opening guidance. Heroes → Replay restarts the automatic shot. Replay lesson waits for each tap. Switching heroes resets the demonstration only. In a level, open Pause → Squad & timing and choose Try the timing to rehearse your current cat.
+The opening tutorial appears once per cat in each slot. Aim assist can restore trajectory and timing cues on any throw except a No dots run. Recorded suggestions follow matching inputs. Other suggestions estimate the path to remaining targets. You can cast at any time in flight while the ability is available. Practice has independent aim settings. Options → How to play → Tutorial replays the opening guidance. Heroes → Replay restarts the automatic shot. Replay lesson waits for each tap. Switching heroes resets the demonstration only. In a level, open Pause → Squad & timing and choose Try the timing to rehearse your current cat.
 
 ## Moon road armor
 

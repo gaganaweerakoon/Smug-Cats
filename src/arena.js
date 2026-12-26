@@ -462,14 +462,15 @@ function armor(o,i,t){
 }
 // Pin to the screen on the first frame. Subsequent camera pans cannot
 // bunch the labels together or move a defeat behind the HUD.
-function drawScores(labels,dt,motion){
+function drawScores(labels,dt,motion,view){
  if(!labels.length)return labels
  const cam=c.getTransform(),placed=[]
- c.save();c.resetTransform()
+ const ox=view?.x||0,oy=view?.y||0
+ c.save();c.setTransform(1,0,0,1,ox,oy)
  c.textAlign='center';c.textBaseline='middle';c.font='900 28px sans'
  for(const a of labels){
   if(a.left==null){
-   const x=max(78,min(1202,cam.a*a.x+cam.e)),y=max(183,min(565,cam.d*a.y+cam.f-38))
+   const x=max(78,min(1202,cam.a*a.x+cam.e-ox)),y=max(183,min(565,cam.d*a.y+cam.f-oy-38))
    // Prefer the next free row above the hit, then below, then one column over.
    search:for(let col=0;col<8;col++)for(let row=0;row<20;row++){
     const u=x+(x>640?-1:1)*col*149,v=y+47*(row%2?(row+1)/-2:row/2)
@@ -951,7 +952,15 @@ globalThis.Arena=class Arena{
      point.x=h.x;point.y=h.y;point.i=h.index;point.life=0
      this.trail.push(point);this.tick=sim.time
    }
-   landscape(ch)
+   if(opt.view){
+     // Tile the cached floor beyond the board without moving its collision plane.
+     const m=c.getTransform(),left=-m.e/m.a,right=(c.canvas.width-m.e)/m.a
+     const base=(c.canvas.height-m.f)/m.d
+     if(base>720)box(left,719,right-left,base-718,'#110f20')
+     for(let tile=Math.floor(left/1280);tile<Math.ceil(right/1280);tile++){
+       c.save();c.translate(1280*tile,0);landscape(ch);c.restore()
+     }
+   }else landscape(ch)
    for(const f of sim.fields())dangerField(f,t)
    for(const o of sim.items){
      if(o.rope){
@@ -1049,7 +1058,7 @@ globalThis.Arena=class Arena{
      this.intro=opt.pull||opt.motion===false?1.9:this.intro+dt
      if(this.intro<1.9)introduction(sim,opt,t,this.intro)
    }
-   this.labels=drawScores(this.labels,dt,opt.motion!==false)
+   this.labels=drawScores(this.labels,dt,opt.motion!==false,opt.view)
    c.restore();c=null
  }
 }

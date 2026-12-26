@@ -53,7 +53,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'), assert=require('no
  assert.equal(await p.evaluate(()=>G.selected),1)
  releaseSky()
  await p.waitForFunction(()=>G.currentSky===sky(0)&&G.currentSky.ready)
- const game=await p.locator('#world').boundingBox()
+ const game=await p.locator('#stage').boundingBox()
  const convert=([x,y])=>[game.x+x*game.width/1280,game.y+y*game.height/720]
  const cd=await p.context().newCDPSession(p)
  const touch=(type,points)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(convert).map(([x,y],id)=>({x,y,id}))})

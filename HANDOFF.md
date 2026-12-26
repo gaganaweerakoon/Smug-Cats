@@ -6,6 +6,10 @@ Read the [mobile report](docs/MOBILE_SIZE.md) and [build guide](docs/BUILD.md). 
 
 The [Android APK](android/README.md) is committed under android alongside the native wrapper and adaptive launcher artwork. Rebuild it separately after future game changes. Keep the signing key private. Android installation and gameplay remain unverified for version 1.0.
 
+## Android 1.1
+
+Version code 2 adds gameplay Aim assist and Hero Help, edge-to-edge artwork, startup audio and a read-only gallery. Keep the same key and package for updates. This revision was built without running the regression suite at the owner’s request.
+
 ## Previous Phase 3 handoff
 
 

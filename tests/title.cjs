@@ -32,7 +32,7 @@ const {pathToFileURL}=require('node:url')
    assert(!hits.includes(null),'Unreachable title control at '+width+' × '+height)
    assert.equal(await page.locator('#rotate').isVisible(),false)
   }
-  for(const expected of ['Mute sound','Enable sound']){
+  for(const expected of ['Enable sound','Mute sound']){
    await tap('sound')
    await page.locator('.utilities [aria-label="'+expected+'"] svg').waitFor()
   }
@@ -55,7 +55,7 @@ const {pathToFileURL}=require('node:url')
   await tap('resume');await page.waitForFunction(s=>G.step>s,step)
   await tap('pause');await tap('home');await page.locator('.wideTitle .home').waitFor()
   await page.reload();await page.locator('.wideTitle .home').waitFor()
-  assert.equal(await page.evaluate(()=>pref.mute),true)
+  assert.equal(await page.evaluate(()=>pref.mute),false)
   assert.deepEqual(faults,[])
   console.log('PASS six landscape sizes, all nine touch controls, portrait gate and mid-shot rotation, pause, home and saved mute')
  }finally{await browser.close()}

@@ -25,47 +25,57 @@ const {pathToFileURL}=require('node:url');
     };
     await setup();
     const ui=id=>p.locator('#cat-studio #'+id);
-    assert.equal(await ui('state').textContent(),'Bundled PNG');
+    const gallery=p.locator('#cat-studio');
+    assert.equal(await gallery.locator('input,#choose,#download,#apply,#adjust,#cancel').count(),0);
+    assert.equal(await gallery.getByText(/Choose PNG|Save PNG/i).count(),0);
+    assert.equal(await ui('state').textContent(),'Bundled portrait');
+    assert(await ui('revert').isHidden());
     await ui('person').selectOption('2');assert.equal(await ui('state').textContent(),'Original');
-    const [dl]=await Promise.all([p.waitForEvent('download'),ui('download').click()]);
-    assert.equal(dl.suggestedFilename(),'hero2.png');
-    const png=fs.readFileSync(await dl.path());assert.equal(png[0],137);
+    assert(await ui('revert').isHidden());
     const pic=async i=>p.evaluate(id=>{
       const a=document.createElement('canvas');a.width=a.height=768;
       drawHead(a.getContext('2d'),'hero',id,384,384,768/3.08);return a.toDataURL();
     },i);
     const first=await pic(0),second=await pic(2);assert(first!==second);
-    await ui('person').selectOption('0');
-    await ui('file').setInputFiles({name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('not an image')});
-    await p.locator('#cat-studio #status').filter({hasText:'transparent'}).waitFor();
-    assert((await pic(0))===first);
-    await ui('file').setInputFiles({name:'hero0.png',mimeType:'image/png',buffer:png});
-    await ui('apply').waitFor();
-    await ui('apply').click();await ui('state').filter({hasText:'Local PNG'}).waitFor();
-    assert((await pic(0))!==first);
-    const custom=await pic(0);
+    // Seed a legacy override directly, as an earlier installation would have left it.
+    await p.evaluate(async()=>{
+      const db=await new Promise((resolve,reject)=>{
+        const req=indexedDB.open('smug-cats.portraits',1);
+        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+      });
+      const canvas=document.getElementById('cat-studio').firstChild.shadowRoot.getElementById('preview');
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve));
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('heads','readwrite');
+        tx.objectStore('heads').put(blob,'hero0');
+        tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+      });
+      db.close();
+    });
     await p.reload();await setup();
-    assert.equal(await ui('state').textContent(),'Local PNG');assert.equal((await pic(0))===custom,true);
-    await ui('revert').click();await ui('state').filter({hasText:'Bundled PNG'}).waitFor();
-    assert((await pic(0))===first);
-    await ui('boss').click();await ui('next').click();assert.equal(await ui('state').textContent(),'Bundled PNG');
-    await ui('person').selectOption('15');assert.equal(await ui('fileName').textContent(),'boss15.png');
+    assert.equal(await ui('state').textContent(),'Local portrait');
+    assert.notEqual(await pic(0),first);
+    await ui('next').click();await ui('prev').click();
+    assert.equal(await ui('revert').count(),0);
+    assert.notEqual(await pic(0),first);
+    await ui('boss').click();await ui('next').click();assert.equal(await ui('state').textContent(),'Bundled portrait');
+    await ui('person').selectOption('15');assert.equal(await ui('position').textContent(),'16 / 16');
     for(const [role,count] of [['hero',13],['boss',16]]){
       await ui(role).click();
       assert.equal(await ui('person').locator('option').count(),count);
       for(let i=0;i<count;i++){
         await ui('person').selectOption(String(i));
-        assert.equal(await ui('fileName').textContent(),role+i+'.png');
+        assert.equal(await ui('position').textContent(),(i+1)+' / '+count);
       }
     }
     await ui('hero').click();await ui('person').selectOption('3');
     for(const [w,h] of [[1320,790],[800,360],[390,844]]){
       await p.setViewportSize({width:w,height:h});
       await p.screenshot({path:process.env.STUDIO_EVIDENCE?path.resolve(process.env.STUDIO_EVIDENCE,'studio-'+w+'.png'):path.resolve('/tmp','studio-'+w+'.png')});
-      const bounds=await ui('choose').boundingBox();assert(bounds.x>=0&&bounds.y+bounds.height<=h);
+      const bounds=await ui('next').boundingBox();assert(bounds.x>=0&&bounds.y+bounds.height<=h);
     }
     await p.keyboard.press('Escape');assert(!await p.locator('#cat-studio').isVisible());
     assert.deepEqual(errors,[]);
-    console.log('PASS Chromium '+b.version()+' portrait export, invalid input, use, reload, revert, 13 hero / 16 demon selections, responsive layouts and keyboard close.');
+    console.log('PASS Chromium '+b.version()+' read-only gallery, legacy override reload, 13 hero / 16 demon selections, responsive layouts and keyboard close.');
   }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

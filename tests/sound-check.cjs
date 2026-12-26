@@ -42,7 +42,7 @@ async function listen(browser,mobile){
  const click=async act=>p.locator('[data-act="'+act+'"]').first()[mobile?'tap':'click']()
  await p.goto(site?'https://game.test/index.html':pathToFileURL(file).href)
  await p.locator('[data-act=options]').waitFor()
- assert.equal(await p.evaluate(()=>probe.meters.length),0)
+ assert.equal(await p.evaluate(()=>probe.meters.length),3)
  await click('options')
  await p.waitForFunction(()=>probe.context?.state==='running'&&probe.levels()[1]>.00001)
  await click('testSound')
@@ -102,14 +102,15 @@ async function listen(browser,mobile){
   return min
  },events)
  if(site){
-  // Exercise the low-data path on reload. Normal startup warms compressed
-  // tracks but must still wait for input before decoding or playing music.
+  // Data Saver fetches the title music at launch, then the first arena track.
   await p.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}))
   tracks.length=0
   await p.reload()
+  await p.locator('[data-act="start:0"]').first().waitFor()
+  await p.waitForFunction(()=>probe.loops===1)
   await click('start:0')
-  await p.waitForFunction(()=>probe.loops===1&&probe.levels()[1]>.00001)
-  assert.deepEqual(tracks,['theme2.mp3'],'First flight should skip the title track')
+  await p.waitForFunction(()=>probe.loops>=2&&probe.levels()[1]>.00001)
+  assert.deepEqual(tracks,['theme0.mp3','theme2.mp3'])
  }
  assert.deepEqual(faults,[])
  await ctx.close()

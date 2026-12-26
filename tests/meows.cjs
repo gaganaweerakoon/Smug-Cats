@@ -92,7 +92,7 @@ async function check(browser,mobile){
  await click('home');await click('start:0');await click('begin')
  await p.evaluate(()=>probe.notes.length=0)
  if(mobile){
-  const rect=await p.locator('#world').boundingBox(),cdp=await ctx.newCDPSession(p)
+  const rect=await p.locator('#stage').boundingBox(),cdp=await ctx.newCDPSession(p)
   const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,
    touchPoints:x===undefined?[]:[{x:rect.x+x*rect.width/1280,y:rect.y+y*rect.height/720}]})
   await touch('touchStart',190,455);await touch('touchMove',51,510);await touch('touchEnd')

@@ -95,7 +95,7 @@ function options(){
  row(button('How to play','guide'),canCache?button('Keep offline','offline'):'',button('Practice','practice','prime')),button('Saves','saves','roadBack'))
 }
 function guide(){
- court('guide','How to play','<div class="notes"><div>'+menuIcon('practice')+'<h3>Launch</h3><p>Tap a cat to swap. Pull left and release. Drag back to cancel.</p><p>Tap a target in flight to cast. Pinch to zoom and drag empty space to look around.</p></div>'+
+ court('guide','How to play','<div class="notes"><div>'+menuIcon('practice')+'<h3>Launch</h3><p>Pull left and release, or use Aim assist to preview a throw and tap Launch.</p><p>Tap Help for your cat’s ability. Tap a target in flight to cast. Pinch to zoom.</p></div>'+
  '<div>'+menuIcon('modes')+'<h3>Strike</h3><p>Break guards inside towers. Hit gold marks and spare cyan shields.</p><p>On Moon Road, each cat left in reserve adds 1,500 points.</p></div>'+
  '<div>'+menuIcon('options')+'<h3>Controls</h3><p>Arrows aim. Shift fine-tunes. Enter fires, Space casts, 1–9 select. R retries, Esc cancels or pauses.</p><p>Use the D-pad to aim, A to fire, X to cast, B to cancel and Start to pause.</p></div></div>',
  row(button('Options','options'),button('Tutorial','lesson'),button('Practice','practice','prime')))

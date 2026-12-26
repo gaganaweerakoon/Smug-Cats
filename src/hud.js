@@ -13,7 +13,7 @@ function phase(x,k,earned,n){
 
 function panel(){
  const control=(x,act,label)=>'<button class="hudControl" style="left:'+x+'px" data-act="'+act+'" aria-label="'+label+'"></button>'
- return `<svg viewBox="0 0 1280 720" role="img" aria-label="Smug Cats heads-up display">
+ return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Smug Cats heads-up display">
 <defs>
 <linearGradient id="night" x2="0%" y2="100%"><stop stop-color="#070c21" stop-opacity=".94"/><stop offset=".55" stop-color="#130d23" stop-opacity=".64"/><stop offset="1" stop-color="#16091b" stop-opacity="0"/></linearGradient>
 <linearGradient id="g" x2="0%" y2="100%"><stop stop-color="#fff4b9"/><stop offset=".28" stop-color="#fcca70"/><stop offset=".55" stop-color="#bd7432"/><stop offset=".83" stop-color="#ffda83"/><stop offset="1" stop-color="#8b4923"/></linearGradient>
@@ -25,7 +25,7 @@ function panel(){
 <pattern id="wave" width="32" height="18" patternUnits="userSpaceOnUse"><path d="M-16 18A16 16 0 0 1 16 18A16 16 0 0 1 48 18M-12 18A12 12 0 0 1 12 18M20 18A12 12 0 0 1 44 18M-8 18A8 8 0 0 1 8 18M24 18A8 8 0 0 1 40 18" fill="none" stroke="#ffe1a5" opacity=".11"/></pattern>
 <g id="star"><path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fff2be"/></g>
 </defs>
-<path d="M0 0H1280V147H0Z" fill="url(#night)"/>
+<path d="M-4096 0H5376V147H-4096Z" fill="url(#night)"/>
 <g id="paint"></g><g id="timingCue" style="display:none"><g class="shadow">
  <path d="M-108-26L103-30 94-20 117-20 101 6 110 16 6 22 0 33-8 22-111 27-99 16-120 16-101-12-116-12Z" fill="#76151b" stroke="#ffc868" stroke-width="2"/>
  <path d="M-103-22L91-26 81-17 111-17 94 5 101 13-105 22-90 11-111 11Z" fill="url(#red)"/>
@@ -41,10 +41,12 @@ function draw(paint,s,left){
  const width=k===3?390:130*(k+(points-start)/(m[k]-start)),barX=518,tip=barX+width
  const next=k===3?'All moons lit':num(m[k]-points)+' to next moon'
  paint.innerHTML=`<g class="shadow">
+ <g class="leftGroup">
  ${coin(48,52,36,'<path d="M-8-10V10M8-10V10" stroke="#ffe5ac" stroke-width="8" stroke-linecap="round"/>')}
  ${coin(143,52,36,'<path d="M-9-8A13 13 0 1 1-12 5" fill="none" stroke="#ffe5ac" stroke-width="5" stroke-linecap="round"/><path d="M-15-17-15-3-1-5Z" fill="#ffe5ac"/>')}
  <path d="M195 19 L331 18 324 23 338 23 327 40 191 42 199 34 191 35Z" fill="#b83728"/>
  <text x="201" y="36" class="small">${label}</text><text x="193" y="72" class="heavy strong" font-size="${Math.min(21,222/d.name.length)}">${d.name}</text>
+ </g>
  <path d="M362 25H937L955 48 937 72H362L349 48Z" fill="#100e22" stroke="url(#g)" stroke-width="2"/>
  <path d="M366 29H935L949 48 935 68H366L354 48Z" fill="url(#wave)" stroke="#977042"/>
  <path d="M381 15H480L496 32V66L483 82H378L364 65V32Z" fill="url(#jade)" stroke="url(#g)" stroke-width="2.8"/>
@@ -57,25 +59,27 @@ function draw(paint,s,left){
  ${Array.from({length:19},(_,j)=>'<path d="M'+(537.5+j*19.5)+' 52v4" stroke="#f1d79b" stroke-width="1.25" opacity=".56"/>').join('')}
  ${m.map((n,i)=>phase(barX+(i+1)*130,i,i<k,n)).join('')}
  <text x="369" y="105" font-size="19" class="strong gold">${next}</text>
+ <g class="rightGroup">
  <path d="M993 26H1157L1174 50 1157 76H992Z" fill="url(#jade)" stroke="url(#g)" stroke-width="2"/>
  <path d="M994 30H1154L1168 50 1154 72H994Z" fill="url(#wave)"/>
  ${coin(1005,51,31,'','url(#red)')}
  <text x="1039" y="63" class="heavy" font-size="33">${d.left}</text>
  <text x="1086" y="47" font-size="14" letter-spacing="1">${l.armor?"ENEMIES":"TARGETS"}</text><text x="1086" y="65" class="small gold">LEFT</text>
  ${coin(1220,51,35,'<g fill="none" stroke="#ffe3ab" stroke-width="4" stroke-linecap="round"><circle cx="-3" cy="-3" r="11"/><path d="M6 6L15 15M-8-3H2M-3-8V2"/></g>')}
- </g>
+ </g></g>
  `
  const note=[l.phases.length>1?'Wave '+s.phase+' / '+l.phases.length:'',s.linkedTimer?'Linked '+(s.linkedTimer/60).toFixed(1)+'s':'',s.items.some(o=>o.protect)?'Spare cyan':''].filter(Boolean).join(' · ')
- if(note)paint.insertAdjacentHTML('beforeend','<text x="1000" y="103" class="strong" font-size="18">'+note+'</text>')
+ if(note)paint.insertAdjacentHTML('beforeend','<text x="1000" y="103" class="strong rightGroup" font-size="18">'+note+'</text>')
 }
 return {panel,draw}
 })()
 function hud(){
+ refreshAssist()
  const s=G.sim,l=s.level,ready=s.status==='ready',q=[...new Set(s.squad)]
  if(ready&&q.length>8&&G.queuePage>=Math.ceil(q.length/7))G.queuePage=0
  const group=q.length>8?q.slice(G.queuePage*7,G.queuePage*7+7):q
  const queue=group.map(i=>'<button data-act="choose:'+i+'" aria-label="'+heroes[i][0]+'" aria-pressed="'+(ready&&G.selected===i)+'" '+(!ready||G.replay||l.fixed&&s.squad[0]!==i?'disabled':'')+' class="'+(ready&&G.selected===i?'on':'')+'">'+heroIcon(i,88)+'<b>'+s.squad.filter(v=>v===i).length+'</b></button>').join('')+(ready&&q.length>8?button(G.queuePage?'‹ 1':'2 ›','more','square'):'')
- renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div></div>')
+ renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div>'+playTools()+'</div>')
  updateDock()
 }
 function updateDock(){
@@ -92,7 +96,7 @@ function updateDock(){
  if(show){
   const cam=G.camera,x=clamp(640+(h.x-cam.x)*cam.z,123,1157),y=clamp(360+(h.y-cam.y)*cam.z-86,150,548)
   const blocked=G.arena.labels.some(a=>Math.abs(640+(a.x-cam.x)*cam.z-x)<165&&Math.abs(360+(a.y-cam.y)*cam.z-y)<95)
-  cue.setAttribute('transform','translate('+(blocked?clamp(x-206,130,575):x)+' '+y+')')
+  cue.setAttribute('transform','translate('+(blocked?clamp(x-206,130,575):x)+' '+(y+G.view.extraY)+')')
  }
 }
 
@@ -126,7 +130,7 @@ function applyShot(fire){
  const read=id=>$(id).value===''?null:$(id).valueAsNumber
  const t=read('tick'),x=read('tx'),y=read('ty')
  if([...ui.querySelectorAll('input')].some(el=>!el.checkValidity())||read('angle')==null||read('strength')==null||(x==null)!==(y==null))return toast('Check the values. Enter both coordinates or neither.')
- G.angle=read('angle');G.power=read('strength')/100;G.aiming=true
+ G.suggested=G.assist?{manual:true}:null;G.angle=read('angle');G.power=read('strength')/100;G.aiming=true
  if(fire){launch();if(t!=null)G.timed=[t,x,y]}else hud()
 }
 function moonAwards(l){
@@ -187,7 +191,7 @@ function cancelReset(){
 }
 ui.onclick=e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
- if(G.drag){G.drag=G.aiming=false;pointers.clear();return}
+ if(G.drag&&b.dataset.act!=='heroHelp'){G.drag=G.aiming=false;pointers.clear();return}
  if(b.dataset.act==='sound'){sound.toggle();save();return}
  if(b.dataset.act==='testSound'){sound.test();return}
  sound.init();sound.effect({type:'menu'})
@@ -198,6 +202,7 @@ ui.onclick=e=>{
   classic:()=>classic(i||Math.min(13,1+Math.floor(classicFront()/16))),old:()=>enter(levels[i],'classic'),
   start:()=>enter(hunts[i],'campaign',!authoring),trial:()=>enter(trials[i],'trial',true),duel:()=>pickDuel(i),
   timing:()=>lessonScreen(G.selected),demoTap,pause,resume:hud,retry,choose:()=>choose(i),
+  heroHelp,assist:toggleAssist,assistLaunch:()=>{if(G.assist&&G.sim.status==='ready'&&!G.replay)launch()},
   aim:()=>{pref.aim=(pref.aim+1)%3;save();options()},begin,prepare,lead:()=>{G.selected=i;sound.effect({type:'pick',index:i});prepare()},
   heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>replayLesson(),showcase:()=>toggleShowcase(),
   stars:()=>{data.cosmetics[i]=!data.cosmetics[i];save();collection(i)},

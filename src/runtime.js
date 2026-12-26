@@ -81,33 +81,47 @@ function sceneAssets(done,workshop=false){
 }
 const isWideMenu=scene=>['home','map','select'].includes(scene)
 const portraitScreen=matchMedia('(orientation: portrait)')
+// Keep the board inside the safe rectangle and continue the painted world
+// to every edge of the viewport, including under camera cutouts.
+const arenaScene=scene=>['play','results','pause','plan','restart','heroHelp'].includes(scene)
 function fit(){
  const el=$('stage'),b=getComputedStyle(document.body)
  const l=parseFloat(b.paddingLeft),r=parseFloat(b.paddingRight),u=parseFloat(b.paddingTop),d=parseFloat(b.paddingBottom)
- const w=innerWidth-l-r,h=innerHeight-u-d
+ const w=Math.max(1,innerWidth-l-r),h=Math.max(1,innerHeight-u-d)
  const title=isWideMenu(G.scene)
- // Keep the arena at 16:9. Only the menu extends into the extra space.
- const width=title?clamp(720*w/h,1280,1720):1280
- const height=title?clamp(1280*h/w,720,1000):720
- const scale=Math.min(w/width,h/height)
+ const scale=Math.min(w/1280,h/720)
+ const width=title?clamp(w/scale,1280,1720):1280
+ const height=title?clamp(h/scale,720,1000):720
+ const extraX=Math.max(0,(w/scale-width)/2),extraY=Math.max(0,h/scale-height)
+ const x=l/scale+extraX,y=u/scale+extraY*(arenaScene(G.scene)?1:.5)
+ G.view={x,y,extraX,extraY,scale}
  el.classList.toggle('wideTitle',title)
  el.inert=portraitScreen.matches
  el.style.width=width+'px';el.style.height=height+'px'
- el.style.transform='scale('+scale+')';el.style.left=(innerWidth+l-r-width*scale)/2+'px';el.style.top=(innerHeight+u-d-height*scale)/2+'px'
+ el.style.transform='scale('+scale+')'
+ el.style.left=x*scale+'px';el.style.top=y*scale+'px'
+ el.style.setProperty('--side-space',extraX+'px')
+ el.style.setProperty('--sky-space',extraY+'px')
+ const cw=portraitScreen.matches?1280:Math.ceil(innerWidth/scale)
+ const ch=portraitScreen.matches?720:Math.ceil(innerHeight/scale)
+ if(world.width!==cw)world.width=cw
+ if(world.height!==ch)world.height=ch
+ Object.assign(world.style,{left:-x+'px',top:-y+'px',width:cw+'px',height:ch+'px'})
 }
 function resizeStage(){
- pointers.clear();G.aiming=G.drag=false;fit()
+ pointers.clear();G.drag=false;G.aiming=!!(G.assist&&G.suggested&&G.sim?.status==='ready');fit()
  if(portraitScreen.matches&&!G.loading&&G.scene==='play'&&!G.finish)pause()
 }
 addEventListener('resize',resizeStage)
 portraitScreen.addEventListener('change',resizeStage)
 fit()
 function point(e){
- const b=world.getBoundingClientRect(),c=G.camera
- return [c.x+((e.clientX-b.left)*1280/b.width-640)/c.z,c.y+((e.clientY-b.top)*720/b.height-360)/c.z]
+ const [x,y]=local(e),c=G.camera
+ return [c.x+(x-640)/c.z,c.y+(y-360)/c.z]
 }
 function pull(e){
  const [x,y]=point(e),[sx,sy]=G.sim.sling
+ G.suggested=G.assist?{manual:true}:null
  G.power=clamp(Math.hypot(sx-x,y-sy)/145,0,1)
  G.angle=clamp(Math.atan2(y-sy,sx-x)*180/Math.PI,-55,89)
  G.aiming=sx>x&&G.power>.09
@@ -115,7 +129,10 @@ function pull(e){
 function resetCamera(){
  G.manual=false;G.camera={x:640,y:360,z:1}
 }
-const local=e=>{const b=world.getBoundingClientRect();return [(e.clientX-b.left)*1280/b.width,(e.clientY-b.top)*720/b.height]}
+const local=e=>{
+ const b=$('stage').getBoundingClientRect()
+ return [(e.clientX-b.left)/G.view.scale,(e.clientY-b.top)/G.view.scale]
+}
 function pinch(){
  const [[x,y],[a,b]]=[...pointers.values()]
  return {x:(x+a)/2,y:(y+b)/2,d:Math.max(1,Math.hypot(a-x,b-y))}
@@ -160,6 +177,7 @@ world.onpointerup=e=>{
  if(mode==='pull'){
   pull(e);G.drag=false
   if(G.aiming)launch()
+  else if(G.assist){G.suggested=null;refreshAssist()}
  }
  if(G.manual&&G.camera.z===1)resetCamera()
 }
@@ -168,15 +186,18 @@ document.addEventListener('keydown',e=>{
  if($('loading')||portraitScreen.matches||G.loading||$('cat-studio')?.open)return
  const k=e.key
  if(k==='Escape'&&['restart','eraseSlot'].includes(G.scene))return cancelReset()
- if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
+ if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing','heroHelp'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
  if(e.repeat&&['Enter',' ','r','R'].includes(k)){e.preventDefault();return}
  if(G.replay&&k!=='Escape'&&k!=='r')return
  if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' ')&&e.target.matches(':focus-visible'))return
  sound.init()
  if(k==='Escape'){
-  if(G.manual){resetCamera()}else if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}else pause()
+  if(G.manual){resetCamera()}else if(G.assist&&G.sim.status==='ready'&&!G.drag)toggleAssist()
+  else if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}else pause()
  }else if(k==='r'||k==='R')retry()
+ else if(k.toLowerCase()==='a')toggleAssist()
+ else if(k.toLowerCase()==='h')heroHelp()
  else if(k===' ')activate(...(G.reticle||[]))
  else if(k==='+'||k==='=')zoom(G.camera.z+.3)
  else if(k==='-')zoom(G.camera.z-.3)
@@ -188,7 +209,7 @@ document.addEventListener('keydown',e=>{
  }
  else if(k==='Enter'&&!G.drag)launch()
  else if(k.startsWith('Arrow')&&G.sim.status==='ready'){
-  G.aiming=true
+  G.suggested=G.assist?{manual:true}:null;G.aiming=true
   const a=e.shiftKey?.1:1,p=e.shiftKey?.001:.01
   G.angle=clamp(G.angle+(k==='ArrowUp'?a:k==='ArrowDown'?-a:0),-55,89)
   G.power=clamp(G.power+(k==='ArrowRight'?p:k==='ArrowLeft'?-p:0),.01,1)
@@ -253,7 +274,7 @@ function frame(now){
  const dt=Math.min(.08,(now-last)/1000);last=now
  // Limit decorative work on waiting screens without throttling controls
  // or the fixed-step accumulator during a shot.
- if(!['pause','plan'].includes(G.scene)&&pref.motion)G.anim+=dt
+ if(!['pause','plan','heroHelp'].includes(G.scene)&&pref.motion)G.anim+=dt
  const quiet=G.scene!=='play'
  const interval=G.lesson&&!G.lesson.paused?32:!pref.motion||['pause','plan','restart'].includes(G.scene)?250:G.scene==='home'?40:65
  if(quiet&&now-(G.lastScenePaint||0)<interval&&ui.firstChild===G.lastScreen)return requestAnimationFrame(frame)
@@ -263,10 +284,13 @@ function frame(now){
  }
  if($('demo'))demoFrame()
  simulation(dt)
- const scene=G.scene,arena=['play','results','pause','plan','restart'].includes(scene)
+ const scene=G.scene,arena=arenaScene(scene)
  const backdrop=sky(G.chapter-1)
  if(backdrop.ready)G.currentSky=backdrop
+ const cover=Math.max(world.width/1280,world.height/720)
+ ctx.setTransform(cover,0,0,cover,(world.width-1280*cover)/2,(world.height-720*cover)*.35)
  drawSky(ctx,G.currentSky||sky(11),{chapter:G.chapter,stage:arena?(G.level.boss?16:G.level.stage):1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low||G.light})
+ ctx.setTransform(1,0,0,1,G.view.x,G.view.y)
  if(arena)drawPlay(ctx,dt)
  else if(scene==='home')drawTitle()
  requestAnimationFrame(frame)

@@ -1,0 +1,14 @@
+.court.heroHelp{background:linear-gradient(110deg,#061325eb,#102138dc 55%,#090f21ef)}
+.heroHelp .courtBody{gap:10px}
+.heroHelp .helpSpread{width:1120px;display:grid;grid-template-columns:395px 1fr;align-items:center}
+.heroHelp .helpArt{position:relative;display:grid;justify-items:center;gap:4px}
+.heroHelp .helpArt:before{content:'';position:absolute;top:0;width:303px;height:303px;border:2px solid var(--heroGlow);outline:1px solid var(--heroGlow);outline-offset:7px;border-radius:50%;background:radial-gradient(circle,var(--heroGlow),transparent 72%);opacity:.55}
+.heroHelp .helpArt canvas{position:relative;filter:drop-shadow(0 9px 10px #040d20)}
+.heroHelp .helpArt h3{font:44px/1.1 serifA;color:var(--iv)}
+.heroHelp .helpGuide{padding:8px 35px 8px 45px;border-left:2px solid #edc78575;text-align:left}
+.heroHelp .helpGuide small{color:var(--heroGlow);font-size:26px}
+.heroHelp .helpGuide h3{font:53px/1.25 serifA;margin:4px 0 21px}
+.heroHelp .helpGuide strong{color:var(--heroGlow);font:30px/1.25 serifA}
+.heroHelp .helpGuide p{font:27px/1.29 sans;margin:8px 0 0}
+.heroHelp .helpGoal{width:1090px;display:flex;align-items:center;justify-content:center;gap:22px;padding:9px 30px;border-block:1px solid #d9a75a66;background:linear-gradient(90deg,transparent,#030e21ac 20% 80%,transparent);font-size:25px}
+.heroHelp .helpGoal b{color:var(--gold);font:30px serifA}

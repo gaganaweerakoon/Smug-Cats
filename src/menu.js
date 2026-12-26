@@ -18,13 +18,13 @@ window.addEventListener('portraitschange',()=>{for(const cv of ui.querySelectorA
 function renderScreen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
- const resize=isWideMenu(G.scene)!==isWideMenu(scene)
+ const resize=isWideMenu(G.scene)!==isWideMenu(scene)||arenaScene(G.scene)!==arenaScene(scene)
  G.scene=scene;if(resize)fit()
  guardBack()
  ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'')
  if(!$('demo'))G.lesson=null
  sceneAssets(()=>{paintHeads();demoFrame()})
- sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
+ sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare','heroHelp'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
 }
 const wrap=(s,cls='')=>'<div class="veil"><div class="panel '+cls+'">'+s+'</div></div>'
 const row=(...s)=>'<div class="row">'+s.join('')+'</div>'

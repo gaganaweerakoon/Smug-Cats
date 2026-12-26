@@ -1,5 +1,13 @@
 // Browser features are optional. File builds and embedded views keep every game control.
+let fullscreenAttempted=false
+function enterFullscreen(){
+ if(fullscreenAttempted||document.fullscreenElement||!document.fullscreenEnabled||
+    window.SmugFiles||!navigator.userActivation?.isActive||matchMedia('(display-mode: standalone)').matches)return
+ fullscreenAttempted=true
+ document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})
+}
 async function fullscreen(){
+ fullscreenAttempted=true
  try{
   if(document.fullscreenElement)return await document.exitFullscreen()
   if(!document.documentElement.requestFullscreen)return toast('Use your browser’s full screen or Add to Home Screen.')
@@ -14,14 +22,15 @@ function backInGame(){
  if(G.loading){home();return}
  switch(G.scene){
   case 'play':
-   if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}
+   if(G.assist&&G.sim.status==='ready'&&!G.drag)toggleAssist()
+   else if(G.aiming||G.drag){pointers.clear();G.aiming=G.drag=false}
    else if(G.manual)resetCamera()
    else if(!G.finish)pause()
    break
   case 'restart':case 'eraseSlot':cancelReset();break
   case 'select':worldMap();break
   case 'intro':case 'results':leave();break
-  case 'pause':hud();break
+  case 'heroHelp':case 'pause':hud();break
   case 'plan':case 'prepare':pause();break
   case 'timing':prepare();break
   case 'guide':options();break

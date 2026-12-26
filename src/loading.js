@@ -83,6 +83,10 @@
    setTimeout(()=>{
     title.remove() // The retained painting must not keep the splash canvases alive.
     panel.remove()
+    // Use the saved mixer before starting. Restricted browsers resume this
+    // same graph on the first pointer or keyboard gesture.
+    sound.tune(0,pref)
+    sound.init()
     home()
     if(profile.warning)toast(profile.warning,5000)
     requestAnimationFrame(frame)

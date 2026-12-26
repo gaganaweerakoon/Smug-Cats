@@ -3,7 +3,11 @@ package com.gaganaweerakoon.smugcats;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.DisplayCutout;
+import android.view.WindowInsetsController;
+import android.view.WindowManager.LayoutParams;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowInsets;
@@ -21,10 +25,26 @@ public final class GameActivity extends Activity {
     private WebView game;
     private ValueCallback<Uri[]> picker;
     private byte[] pending;
+    private int left, top, right, bottom;
+    private boolean pageReady;
+
+    private void updateSafeArea() {
+        if (!pageReady) return;
+        game.evaluateJavascript("(()=>{const s=document.documentElement.style,d=window.devicePixelRatio||1;" +
+            "s.setProperty('--native-left',"+left+"/d+'px');" +
+            "s.setProperty('--native-top',"+top+"/d+'px');" +
+            "s.setProperty('--native-right',"+right+"/d+'px');" +
+            "s.setProperty('--native-bottom',"+bottom+"/d+'px');" +
+            "window.dispatchEvent(new Event('resize'))})()", null);
+    }
 
     // A closed local origin gives the game persistent DOM storage and IndexedDB.
     // No network, arbitrary files, content providers or remote navigation.
     private final class LocalFiles extends WebViewClient {
+        @Override public void onPageFinished(WebView view, String url) {
+            pageReady = (ORIGIN + "index.html").equals(url);
+            updateSafeArea();
+        }
         @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             return true;
         }
@@ -50,6 +70,14 @@ public final class GameActivity extends Activity {
     }
 
     private void immerse() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                controller.hide(WindowInsets.Type.systemBars());
+            }
+            return;
+        }
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN |
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
@@ -62,7 +90,14 @@ public final class GameActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        immerse();
+        if (Build.VERSION.SDK_INT >= 28) {
+            LayoutParams layout = getWindow().getAttributes();
+            layout.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30
+                ? LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                : LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(layout);
+        }
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         game = new WebView(this);
         game.setBackgroundColor(0xff071322);
         game.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -72,14 +107,13 @@ public final class GameActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
         game.setWebViewClient(new LocalFiles());
         game.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> result, FileChooserParams params) {
                 if (picker != null || pending != null) return false;
                 picker = result;
                 String mime = "application/json";
-                for (String type : params.getAcceptTypes()) if (type.contains("png")) mime = "image/png";
                 try {
                     startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE).setType(mime), OPEN);
@@ -91,27 +125,32 @@ public final class GameActivity extends Activity {
             }
         });
         game.addJavascriptInterface(new Exporter(),"SmugFiles");
-        // Android 15 draws edge-to-edge. Avoid placing the sling or options under a notch.
-        if (android.os.Build.VERSION.SDK_INT >= 30) {
+        // Keep artwork edge-to-edge. Only the game's controls need cutout clearance.
+        if (Build.VERSION.SDK_INT >= 28) {
             game.setOnApplyWindowInsetsListener((view, insets) -> {
-                android.graphics.Insets safe = insets.getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout());
-                android.view.ViewGroup.MarginLayoutParams layout =
-                    (android.view.ViewGroup.MarginLayoutParams) view.getLayoutParams();
-                if (layout.leftMargin != safe.left || layout.rightMargin != safe.right ||
-                    layout.topMargin != safe.top || layout.bottomMargin != safe.bottom) {
-                    layout.setMargins(safe.left,safe.top,safe.right,safe.bottom);
-                    view.setLayoutParams(layout);
+                DisplayCutout cutout = insets.getDisplayCutout();
+                int l = cutout == null ? 0 : cutout.getSafeInsetLeft();
+                int t = cutout == null ? 0 : cutout.getSafeInsetTop();
+                int r = cutout == null ? 0 : cutout.getSafeInsetRight();
+                int b = cutout == null ? 0 : cutout.getSafeInsetBottom();
+                if (left != l || top != t || right != r || bottom != b) {
+                    left = l;
+                    top = t;
+                    right = r;
+                    bottom = b;
+                    updateSafeArea();
                 }
-                return insets;
+                return view.onApplyWindowInsets(insets);
             });
         }
         setContentView(game);
+        immerse();
         game.loadUrl(ORIGIN + "index.html");
     }
 
     public final class Exporter {
         @JavascriptInterface public void save(String name, String encoded) {
-            if (name == null || !name.matches("[A-Za-z0-9_-]{1,100}[.](json|png)") ||
+            if (name == null || !name.matches("[A-Za-z0-9_-]{1,100}[.]json") ||
                 encoded == null || encoded.length() > 6000000) return;
             final byte[] bytes;
             try { bytes = Base64.decode(encoded, Base64.DEFAULT); }
@@ -122,7 +161,7 @@ public final class GameActivity extends Activity {
                 try {
                     startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType(name.endsWith(".png") ? "image/png" : "application/json")
+                        .setType("application/json")
                         .putExtra(Intent.EXTRA_TITLE,name), SAVE);
                 } catch (android.content.ActivityNotFoundException e) {
                     pending = null;

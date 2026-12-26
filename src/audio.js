@@ -1,4 +1,4 @@
-// One gesture-unlocked Web Audio graph for the score, effects and ambience.
+// One Web Audio graph for the score, effects and ambience.
 const sound=(()=>{
 let ac,noise,bus,effects,debris,element,air,music,song,scoreMeter,fxMeter,airMeter,loading,scoreReady,want=0,prefs={},gates={},visible=!document.hidden,problem=false
 function channel(){
@@ -7,7 +7,7 @@ function channel(){
  return [gain,meter]
 }
 function label(){
- return prefs.mute||!prefs.music&&!prefs.sfx&&!prefs.ambience||ac?.state!=='running'?'Enable sound':'Mute sound'
+ return prefs.mute||!prefs.music&&!prefs.sfx&&!prefs.ambience||!ac?'Enable sound':'Mute sound'
 }
 function refresh(){
  for(const el of document.querySelectorAll('[data-act="sound"]')){
@@ -104,8 +104,7 @@ function tune(n,opt){
  const m=opt.mute||!visible?0:1
  effects.gain.value=m*opt.sfx*.8;air.gain.value=m*opt.ambience*.19
  music.gain.value=m*opt.music
- // The first click unlocks audio and can change scene in the same task.
- // Defer only the download, so First flight skips the unused title track.
+ // Collapse multiple scene changes during one interaction.
  if(m&&opt.music)queueMicrotask(()=>{
   if(visible&&!prefs.mute&&prefs.music&&want===n)startScore(n)
  })

@@ -6,14 +6,17 @@ const productionArt=require('./tools/production-art.cjs')
 require('./src/cast.js')
 process.chdir(__dirname)
 const read=f=>fs.readFileSync(f,'utf8')
-const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','hero-art','demons','studio','signatures','arena','scenery','audio','play','coach','menu','modes','hud','showcase','mobile','runtime','loading']
+const scripts=['ratings','levels','hunt-ratings','hunts','keeps','sim','profile','cast','hero-art','demons','studio','signatures','arena','scenery','audio','play','coach','assist','hero-help','menu','modes','hud','showcase','mobile','runtime','loading']
 const script=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>'
 // Preserve shared names, arithmetic and license notices in the engine and client.
 const minify=source=>minify_sync(source,{
  compress:{passes:2,unsafe:false},mangle:{toplevel:false},format:{comments:/^!|@license|copyright|@preserve/i}
 }).code
 const engine=script(minify(read('node_modules/planck/dist/planck.min.js')))
-const client=scripts.map(f=>script(minify(read('src/'+f+'.js')))).join('')
+// Compact existing solution inputs for the optional next-move preview.
+const routes={...require('./docs/solutions.json'),...require('./docs/hunts.json')}
+const guides=Object.fromEntries(Object.entries(routes).map(([id,r])=>[id,r.moves.map(m=>[m.hero,m.angle,m.power,m.taps||[]])]))
+const client=script('const throwGuides='+JSON.stringify(guides)+';')+scripts.map(f=>script(minify(read('src/'+f+'.js')))).join('')
 const uri=(bytes,type)=>'data:'+type+';base64,'+bytes.toString('base64')
 fs.mkdirSync('assets/overrides',{recursive:true})
 const overrides=Object.fromEntries(fs.readdirSync('assets/overrides').filter(n=>/^(hero|boss)\d+\.png$/.test(n))
@@ -57,7 +60,7 @@ function build(hosted,art){
   [pack.bg[11],portraits[0],portraits[1],portraits[3]].map(url=>'<link rel="preload" as="image" href="'+url+'">').join(''):''
  const html=read('src/index.html').trim().replace(/>\s+</g,'><').replace('</head>',head+'</head>')
   .replace(/<style>([\s\S]*?)<\/style>/,(_,inline)=>{
-   const css=inline.replace('/*CSS*/',()=>read('src/ui.css')+read('src/showcase.css')+read('src/loading.css'))
+   const css=inline.replace('/*CSS*/',()=>read('src/ui.css')+read('src/showcase.css')+read('src/loading.css')+read('src/assist.css')+read('src/hero-help.css'))
     .replace(/@(serif|sans|brush)@/g,(_,n)=>asset(n+'.woff2'))
    return '<style>'+transform({filename:'game.css',code:Buffer.from(css),minify:true}).code.toString()+'</style>'
   }).replace('<!--JS-->',()=>engine+init+client)

@@ -6,6 +6,8 @@ The dawn bell is missing. The village has missed breakfast. Launch a squad of sm
 
 [Play on ChatGPT Sites](https://smug-cats-thirteen-moons.bountifulchant16.chatgpt.site) · Access follows the existing Site sharing settings. Use the slot menu to export before switching sites.
 
+**Aim assist** previews the next shot. Tap **Launch** to fire or adjust your aim manually. **Help** pauses the action and explains your current cat. Sound starts automatically where supported and respects saved mute settings.
+
 ## Android
 
 [Download the signed APK](https://github.com/gaganaweerakoon/Smug-Cats/raw/refs/heads/main/android/Smug-Cats.apk) · [Android setup and build](android/README.md)
@@ -22,7 +24,7 @@ Choose **First flight** and **To sling**. Drag the loaded head left and slightly
 - **Moon gates** open after the preceding boss when you have enough campaign moons. Chapters 4, 7, 10 and 13 require 24, 54, 90 and 132 respectively. Replay earlier levels to improve your best ratings. Your moons stay with you.
 - **Heroes** shows all 13 cats in action. Choose **Replay lesson** to practice at your own pace. The lesson waits at each ring for a tap. **Challenges** leads to trials, duels and score runs. **Challenges → Classic road** keeps all 208 original levels, replays and scores. The shorter campaign tracks progress separately.
 - **Options** includes help, trajectory length, separate volume controls and motion settings. The paw at the top left opens saves. The speaker and gear at the top right control sound and options. Export before moving the game, switching browsers or clearing site data. The preview and downloaded game have separate storage.
-- The workshop edits device-local portraits. Revert a portrait to see the supplied version. The game uses all 13 supplied portraits, including the corrected Inosuke with two floating swords. Each hero has a distinct sound effect. Each supplied opponent has identical decoded pixels in the lossless WebP build.
+- The portrait gallery is read-only. Previously saved local portraits are retained. The game uses all 13 supplied portraits, including the corrected Inosuke with two floating swords. Each hero has a distinct sound effect. Each supplied opponent has identical decoded pixels in the lossless WebP build.
 
 This update preserves the save format and origin of the Thirteen Moons Site. To transfer from a different origin such as Moon Road, export a slot there and import into an empty slot here. Choose **Options → Keep offline** on the hosted game for the full download. See [mobile setup](docs/MOBILE.md).
 
