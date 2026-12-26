@@ -49,13 +49,28 @@ function sceneAssets(done,workshop=false){
   }
  })
 }
+const portraitScreen=matchMedia('(orientation: portrait)')
 function fit(){
  const el=$('stage'),b=getComputedStyle(document.body)
  const l=parseFloat(b.paddingLeft),r=parseFloat(b.paddingRight),u=parseFloat(b.paddingTop),d=parseFloat(b.paddingBottom)
- const scale=Math.min((innerWidth-l-r)/1280,(innerHeight-u-d)/720)
- el.style.transform='scale('+scale+')';el.style.left=(innerWidth+l-r-1280*scale)/2+'px';el.style.top=(innerHeight+u-d-720*scale)/2+'px'
+ const w=innerWidth-l-r,h=innerHeight-u-d
+ const title=G.scene==='home'
+ // Keep the arena at 16:9. Only the menu extends into the extra space.
+ const width=title?clamp(720*w/h,1280,1720):1280
+ const height=title?clamp(1280*h/w,720,1000):720
+ const scale=Math.min(w/width,h/height)
+ el.classList.toggle('wideTitle',title)
+ el.inert=portraitScreen.matches
+ el.style.width=width+'px';el.style.height=height+'px'
+ el.style.transform='scale('+scale+')';el.style.left=(innerWidth+l-r-width*scale)/2+'px';el.style.top=(innerHeight+u-d-height*scale)/2+'px'
 }
-addEventListener('resize',()=>{pointers.clear();G.aiming=G.drag=false;fit()});fit()
+function resizeStage(){
+ pointers.clear();G.aiming=G.drag=false;fit()
+ if(portraitScreen.matches&&!G.loading&&G.scene==='play'&&!G.finish)pause()
+}
+addEventListener('resize',resizeStage)
+portraitScreen.addEventListener('change',resizeStage)
+fit()
 function point(e){
  const b=world.getBoundingClientRect(),c=G.camera
  return [c.x+((e.clientX-b.left)*1280/b.width-640)/c.z,c.y+((e.clientY-b.top)*720/b.height-360)/c.z]
@@ -119,7 +134,7 @@ world.onpointerup=e=>{
 }
 world.onpointercancel=world.onlostpointercapture=e=>{if(pointers.delete(e.pointerId)){G.gesture=null;G.aiming=G.drag=false}}
 document.addEventListener('keydown',e=>{
- if(G.loading||$('cat-studio')?.open)return
+ if(portraitScreen.matches||G.loading||$('cat-studio')?.open)return
  const k=e.key
  if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
@@ -173,7 +188,28 @@ function controller(now){
  }
  previousButtons=pressed
 }
+// Keep the trio proportional when the menu extends across a wide phone.
+function drawTitle(){
+ const surface=$('castArt')
+ if(!surface)return
+ const c=surface.getContext('2d'),t=pref.motion?G.anim:0
+ const main=G.titleHero,flanks=[1,3,2,0].filter(i=>i!==main)
+ c.clearRect(0,0,surface.width,surface.height)
+ const pose=(i,x,y,r,tilt,beat)=>{
+  const bob=pref.motion?Math.sin(t*1.8+beat):0
+  y+=bob*7
+  c.save()
+  c.translate(x,y);c.rotate(tilt+.025*bob)
+  signature(c,i,0,0,r*.84,t,{...pref,quiet:beat!==0})
+  drawHead(c,'hero',i,0,0,r,t)
+  c.restore()
+ }
+ pose(flanks[0],152,354,86,-.19,2)
+ pose(flanks[1],545,351,84,.18,4)
+ pose(main,348,226,128,-.06,0)
+}
 function frame(now){
+ if(portraitScreen.matches){last=now;return requestAnimationFrame(frame)}
  if(G.loading||pref.low&&now-last<32)return requestAnimationFrame(frame)
  if(!pref.low&&G.scene==='play'&&last){
   G.debt=clamp((G.debt||0)+(now-last>30?2:-1),0,70)
@@ -198,12 +234,7 @@ function frame(now){
  if(backdrop.complete&&backdrop.naturalWidth)G.currentSky=backdrop
  drawSky(ctx,G.currentSky||sky(11),{chapter:G.chapter,stage:arena?(G.level.boss?16:G.level.stage):1,phase:arena?G.sim.phase:1,time:G.anim,motion:pref.motion,panX:arena?(G.camera.x-300)/680:.5,panY:arena?G.camera.y/720:.5,menu:!arena,flash:pref.flash,low:pref.low||G.light})
  if(arena)drawPlay(ctx,dt)
- else if(scene==='home'){
-  const g=ctx.createLinearGradient(0,0,950,0);g.addColorStop(0,'#05122aea');g.addColorStop(.52,'#061629be');g.addColorStop(1,'#04112500');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720)
-  const i=G.titleHero??0,y=290+8*Math.sin(G.anim*2)
-  signature(ctx,i,917,y,119,G.anim,pref)
-  drawHead(ctx,'hero',i,917,y,119,G.anim,-.09)
- }
+ else if(scene==='home')drawTitle()
  requestAnimationFrame(frame)
 }
 Promise.all([art.hero.decode(),demonsReady,portraitsReady,document.fonts.ready,sky(11).decode()]).then(()=>{

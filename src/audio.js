@@ -10,7 +10,11 @@ function label(){
  return prefs.mute||!prefs.music&&!prefs.sfx&&!prefs.ambience||ac?.state!=='running'?'Enable sound':'Mute sound'
 }
 function refresh(){
- for(const el of document.querySelectorAll('[data-act="sound"]'))el.textContent=label()
+ for(const el of document.querySelectorAll('[data-act="sound"]')){
+  if(el.closest('.utilities')){
+   el.title=label();el.setAttribute('aria-label',el.title)
+  }else el.textContent=label()
+ }
 }
 function resume(){
  if(!ac||!visible||prefs.mute)return

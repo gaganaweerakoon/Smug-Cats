@@ -18,7 +18,9 @@ window.addEventListener('portraitschange',()=>{for(const cv of ui.querySelectorA
 function screen(scene,s){
  document.body.classList.toggle('noMotion',!pref.motion)
  if(scene!=='play'&&!profile.warning)toast('')
- G.scene=scene;ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
+ const resize=(G.scene==='home')!==(scene==='home')
+ G.scene=scene;if(resize)fit()
+ ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');sceneAssets(()=>{paintHeads();demoFrame()})
  sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
 }
 const wrap=(s,cls='')=>'<div class="veil"><div class="panel '+cls+'">'+s+'</div></div>'
@@ -30,15 +32,42 @@ const record=l=>data.records[l.id]
 const best=l=>record(l)?scoreText(record(l).score)+' pts · '+record(l).remaining+' spare'+(record(l).time?' · '+record(l).time+' s':''):'No record yet'
 const heroIcon=(i,n=100)=>portrait(i,n,'hero')
 const stageButton=(n,label='Next stage')=>gated(available(hunts[n]),label,'start:'+n,'prime')
+// The title uses the same photographs and brush lettering as the arena.
+// Icons share a 64-unit grid, with one silhouette per destination.
+const menuArt={
+ map:'<path fill="#ffcb78" d="M5 17 23 9 41 16 59 8V47L41 56 23 49 5 57Z"/><path fill="#cf7338" d="M23 9 41 16V56L23 49Z"/><path stroke="#76373b" stroke-dasharray="3 5" fill="none" d="M11 44Q12 24 27 34T49 27"/><path fill="#f24c33" d="M50 8C36 5 33 21 47 32 60 24 64 10 50 8Z"/><circle cx="49" cy="17" r="4" fill="#ffedaf" stroke="none"/>',
+ heroes:'<path fill="#ffac53" d="M9 28 7 7 23 16Q32 13 41 16L57 7 55 28C76 65 -12 65 9 28Z"/><path fill="#fff2c9" stroke="none" d="M10 39Q18 32 24 39L32 35 40 39Q51 31 55 40C54 57 11 57 10 39"/><path stroke-width="4" d="m16 28 9 3m14 0 9-3M30 37h4"/><path fill="none" d="M26 43q5 2 6-3 2 5 6 3M3 35l10 2M2 43l10-2M51 37l10-2M52 41l10 2"/>',
+ modes:'<g id="sword"><path fill="#caecff" d="m8 5 11 3 31 34-8 7L10 16Z"/><path stroke="#7398be" stroke-width="2" d="m15 13 28 30"/><path fill="#d93c38" d="m43 49 6-6 12 12-6 6Z"/><path stroke-width="10" d="m37 51 14-14"/><path stroke="#ffd262" stroke-width="5" d="m37 51 14-14"/></g><use href="#sword" transform="translate(64) scale(-1 1)"/>',
+ practice:'<circle cx="29" cy="35" r="25" fill="#f26242"/><circle cx="29" cy="35" r="17" fill="#fff1bd"/><circle cx="29" cy="35" r="9" fill="#df3827"/><path fill="#ffd262" d="M30 35 48 17 49 9 59 3 58 12 63 15 54 23 47 22Z"/>',
+ badges:'<path stroke-width="7" stroke="#ef903f" fill="none" d="M17 17H6Q7 35 24 34M47 17H58Q57 35 40 34"/><path fill="#ffc441" d="M26 37H38L36 48 46 52V57H18V52L28 48Z"/><path fill="#ffcb4e" d="M12 8H52Q51 42 32 43 13 42 12 8Z"/><path fill="none" stroke="#fff2ae" stroke-width="4" d="M16 12H46M19 18Q20 26 23 30"/><path stroke="none" fill="#c55e21" d="M38 16A10 10 0 1 0 43 31Q28 33 38 16"/>',
+ options:'<path fill="#ffe2a3" d="M26 5H38L40 12 46 15 53 13 59 23 54 29V35L59 41 53 51 46 49 40 52 38 59H26L24 52 18 49 11 51 5 41 10 35V29L5 23 11 13 18 15 24 12Z"/><circle cx="32" cy="32" r="11" fill="#18233b"/>',
+ sound:'<path fill="#ffe2a3" d="M6 24H17L32 10V54L17 40H6Z"/><g fill="none" stroke="#ffe2a3" stroke-width="5"><path class="waves" d="M41 22Q50 32 41 42M49 13Q66 32 49 51"/><path class="silent" d="m42 24 15 16m0-16L42 40"/></g>',
+ saves:'<g fill="#ffdf91" stroke="none"><ellipse cx="12" cy="24" rx="7" ry="9" transform="rotate(-25 12 24)"/><ellipse cx="26" cy="14" rx="7" ry="10"/><ellipse cx="42" cy="15" rx="7" ry="10"/><ellipse cx="54" cy="26" rx="7" ry="9" transform="rotate(25 54 26)"/><path d="M32 26C22 26 7 44 14 53S25 54 32 54 47 61 51 52 42 26 32 26"/></g>'
+}
+function menuIcon(key){
+ return '<svg aria-hidden="true" viewBox="0 0 64 64" width="56" height="56" stroke="#271724" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+menuArt[key]+'</svg>'
+}
 function home(){
  G.chapter=12;G.sim=null;G.replay=null;toast('')
- const n=Math.min(77,frontier()),done=frontier()===78
- G.titleHero=frontier()?joins.filter(v=>v<=n).length-1:0
- screen('home','<div class="home"><h1 class="logo">Smug Cats</h1><div class="subtitle">THE THIRTEEN MOONS</div>'+
- (done?button('Return to the road','map','prime'):stageButton(n,frontier()?'Continue':'First flight'))+
- '<div class="loc">'+(done?'Dawn restored · '+total()+' / 234 moons':hunts[n].id+' · '+hunts[n].name)+'</div></div>'+
- '<div class="corner">'+button(sound.label(),'sound','textBtn')+button('Slot '+profile.slot+'   /   '+total()+' moons','saves','textBtn')+'</div><div class="nav">'+
- button('Moon road','map')+button('Heroes','heroes')+button('Challenges','modes')+button('Practice','practice')+button('Honors','badges')+button('Options','options')+'</div>')
+ const next=frontier(),done=next===hunts.length,l=hunts[Math.min(next,hunts.length-1)]
+ G.titleHero=next?joins.filter(v=>v<=next).length-1:0
+ const playLabel=done?'Moon road':next?'Continue':'First flight'
+ const note=done?'Dawn restored':('Level '+l.chapter+'–'+pad(l.stage)+' · '+l.name)
+ const nav=[['map','Moon road'],['heroes','Heroes'],['modes','Challenges'],['practice','Practice'],['badges','Honors']]
+ screen('home',`<div class="home">
+ <canvas id="castArt" width="700" height="550" aria-hidden="true"></canvas>
+ <div class="wordmark">
+ <h1 aria-label="Smug Cats"><span>Smug</span><span>Cats</span></h1>
+ <svg class="whiskers" viewBox="0 0 560 82" aria-hidden="true"><path id="whisker" d="M77 40 6 5 15 22ZM67 54 0 46 12 59ZM83 65 27 72 23 82Z"/><use href="#whisker" transform="translate(560) scale(-1 1)"/></svg>
+ <div class="subtitle">The Thirteen Moons</div></div>
+ <div class="launchMenu">
+ <button data-act="${done?'map':'start:'+next}" class="prime launchGame"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#fff0b7" d="M8 7Q8 1 14 5L42 21Q47 24 42 27L14 44Q8 47 8 41Z"/></svg>${playLabel}</button>
+ <div class="loc">${note}</div>
+ </div>
+ <button class="profileBadge" data-act="saves" aria-label="Saves, slot ${profile.slot}, ${total()} moons"><span>${menuIcon('saves')}</span>Slot ${profile.slot}<i class="crescent"></i>${total()}</button>
+ <div class="utilities"><button data-act="sound" aria-label="${sound.label()}" title="${sound.label()}">${menuIcon('sound')}</button><button data-act="options" aria-label="Options" title="Options">${menuIcon('options')}</button></div>
+ <nav class="destinations" aria-label="Game menu">${nav.map(([key,label])=>button(menuIcon(key)+label,key,'destination')).join('')}</nav>
+ </div>`)
  if(profile.warning)toast(profile.warning,6000)
 }
 const regions=['Village','Web forest','Marsh','Cliffs','Caverns','Railway','Lanterns','River','Temple','Courtyard','Lotus','Fortress','Sunrise']
