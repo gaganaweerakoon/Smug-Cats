@@ -370,7 +370,7 @@ function stage(row,chapter,number,hero=-1,material){
  const available=hero>=0?1:unlocks.filter(v=>v<=index).length;
  const teach=unlocks.indexOf(index);
  const seed=173*chapter+317*number+71;
- const fixed=hero>=0||teach>=0||index<3;
+ const fixed=hero>=0;
  const choices=[...Array(available).keys()];
  let rand=seed;
  const random=()=>((rand=rand*16807%2147483647)/2147483647);
@@ -400,5 +400,5 @@ function practice(hero,material,preset){
  const l=stage('Practice|'+layouts[preset],1,1,hero,material);
  return {...l,id:'practice',squad:Array(10).fill(hero)};
 }
-Object.assign(globalThis,{levels,chapters,unlocks,practice,trials,extras});
+Object.assign(globalThis,{levels,chapters,unlocks,practice,trials,extras,makeStage:stage});
 })();

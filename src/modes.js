@@ -1,27 +1,26 @@
 // Challenge pools contain unchanged encounters with verified input paths.
 function dailyLevel(date){
- const cap=authoring?208:frontier()
- // Keep today's draw stable when a new chapter opens. Start with the
- // first four stages (all Tanjiro), then extend using the day's saved pool.
- const key='pool-'+date
+ const cap=authoring?78:frontier()
+ // Keep today's draw stable when a new chapter opens.
+ const key='hunt-pool-'+date
  const size=data.challenges[key]||Math.max(1,cap)
- const pool=levels.slice(0,Math.min(size,Math.max(1,cap))).filter(l=>!l.boss&&available(l))
+ const pool=hunts.slice(0,Math.min(size,Math.max(1,cap))).filter(l=>!l.boss&&available(l))
  let seed=2311
  for(const ch of date)seed=(seed*31+ch.charCodeAt(0))%2147483647
  return pool[seed%pool.length]
 }
 function modes(){
  G.chapter=6;G.sim=null
- const date=dateKey(),daily=dailyLevel(date),rush=levels.filter(l=>l.boss&&available(l))
+ const date=dateKey(),daily=dailyLevel(date),rush=hunts.filter(l=>l.boss&&available(l))
  const tile=(name,sub,cmd,enabled=true)=>gated(enabled,'<h3>'+name+'</h3><span>'+sub+'</span>',cmd,'tile')
  screen('modes','<div class="veil"><div>'+heading('Challenge hall',button('Home','home'),button('Honors','badges'))+
  '<div class="modegrid">'+tile('Demon duels','Replay a finale or meet two visiting challengers.','duels')+
  tile('Mastery','Solo trials · '+trials.filter(record).length+' / 13 stamps','trials')+
  tile('Daily bell',date+' · '+daily.name+'<br>Local best '+scoreText(data.daily[date]||0),'daily')+
- tile('Boss rush',rush.length?rush.length+' unlocked · Best streak '+(data.challenges.rushCount||0):'Reach 01-16 to enter','rush',rush.length)+
- tile('Endless','One loss ends the run · Best streak '+(data.challenges.endlessCount||0)+(frontier()<16&&!authoring?'<br>Clear Chapter 1':''),'endless',authoring||frontier()>=16)+
+ tile('Boss rush',rush.length?rush.length+' unlocked · Best streak '+(data.challenges.rushCount||0):'Reach 01-06 to enter','rush',rush.length)+
+ tile('Endless','One loss ends the run · Best streak '+(data.challenges.endlessCount||0)+(frontier()<6&&!authoring?'<br>Clear Chapter 1':''),'endless',authoring||frontier()>=6)+
  tile('Practice','Choose a hero, a material and an arena.','practice')+'</div>'+
- row(button('Moon road','map'),button('Heroes','heroes'),button('Local records','history'))+'</div></div>')
+ row(button('Moon road','map'),button('Heroes','heroes'),button('Classic road','classic'),button('Local records','history'))+'</div></div>')
 }
 function history(){
  const d=Object.entries(data.daily).sort().reverse().slice(0,7)
@@ -31,7 +30,7 @@ function history(){
 }
 function challenge(type){
  G.mode=type;G.seq=G.run=0;G.date=dateKey()
- G.series=levels.filter(l=>available(l)&&(type==='rush'?l.boss:!l.boss))
+ G.series=hunts.filter(l=>available(l)&&(type==='rush'?l.boss:!l.boss))
  if(type==='endless'){
   // Rise through target count, moving devices and enemy pressure.
   const weight=l=>l.chapter*.4+l.phases[0].objects.reduce((s,o)=>s+Number(!!o.target)*3+Number(!!o.ai)+Number(!!o.move)+Number(!!o.motor),0)
@@ -48,8 +47,8 @@ function challenge(type){
 function startRun(hard){
  G.hard=!!hard
  if(G.mode==='daily'){
-  const k='pool-'+G.date
-  if(!data.challenges[k]){data.challenges[k]=authoring?208:Math.max(1,frontier());save()}
+  const k='hunt-pool-'+G.date
+  if(!data.challenges[k]){data.challenges[k]=authoring?78:Math.max(1,frontier());save()}
   enter(dailyLevel(G.date),'daily')
  }else enter(G.series[0],G.mode)
 }
@@ -82,22 +81,22 @@ function yard(){
 function honors(){
  screen('badges',wrap(heading('Hall of honors',button('Home','home'),button('Heroes','heroes'))+
  '<div class="badges">'+badges.map(([n,d,check])=>'<div class="'+(check()?'gold':'muted')+'"><b>'+(check()?'◆':'◇')+' '+n+'</b><small>'+d+'</small></div>').join('')+'</div>'+
- '<p>'+badges.filter(([,,check])=>check()).length+' / 12 seals · '+total()+' / 624 moons · '+trials.filter(record).length+' / 13 mastery stamps</p>'+
- row(button('Challenges','modes'),button('Credits','credits'),gated(frontier()===208,'Ending','ending')),'large'))
+ '<p>'+badges.filter(([,,check])=>check()).length+' / 12 seals · '+total()+' / 234 moons · '+trials.filter(record).length+' / 13 mastery stamps</p>'+
+ row(button('Challenges','modes'),button('Credits','credits'),gated(frontier()===78,'Ending','ending')),'large'))
 }
 function options(){
  screen('options',wrap(heading('Options',button('Home','home'),button('Saves','saves'))+'<div class="form">'+Object.entries({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Slower ability timing'}).map(([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(typeof pref[k]==='boolean'?'type="checkbox" '+(pref[k]?'checked':''):'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"')+'></label>').join('')+'</div>'+
  row(button('Aim · '+['Off','Short','Long'][pref.aim],'aim'),button('How to play','guide'),button('Portraits','studio')),'large'))
 }
 function guide(){
- screen('guide',wrap(cap('Field notes')+'<h1>The art of flying</h1><p>Pull left and release. Drag back to cancel. Dots predict open air. Strike gold marks, spare cyan shields. Warning triangles count down to a defense.</p><p>Tap a point in flight to aim your ability. The skill button fires forward. Pinch or scroll to zoom. Drag empty space to inspect.</p><p>Arrows set angle and power. Shift makes fine changes. Enter fires, Space casts, 1–9 select, R retries. Escape cancels or pauses.</p><small>Controller · D-pad to aim or navigate, A to launch or select, X to cast, B to cancel, Start to pause.</small>'+
+ screen('guide',wrap(cap('Field notes')+'<h1>The art of flying</h1><p>Pull left and release. Drag back to cancel. Dots predict open air. Strike gold marks, spare cyan shields. Hit the required number of winged imps. Each spare cat adds 1,500 points on the Moon road.</p><p>Tap a cat to swap. When time slows, tap the ring to aim your ability. The skill button fires forward. Pinch or scroll to zoom. Drag empty space to inspect.</p><p>Arrows set angle and power. Shift makes fine changes. Enter fires, Space casts, 1–9 select, R retries. Escape cancels or pauses.</p><small>Controller · D-pad to aim or navigate, A to launch or select, X to cast, B to cancel, Start to pause.</small>'+
  row(button('Options','options'),button('Tutorial','lesson'),button('Practice','practice','prime')),'large'))
 }
 function saves(){
  if(authoring)return toast('Temporary session. Reopen without #authoring for saves.')
  screen('saves',wrap(heading('Local saves',button('Home','home'),button('Options','options'))+
  row(...[1,2,3].map(j=>button('Slot '+j+' · '+Object.keys((j===profile.slot?data:new Profile(j).data).records).length+' wins','slot:'+j,profile.slot===j?'prime':'br')))+
- '<p>Slot '+profile.slot+' · '+frontier()+' / 208 stages · '+total()+' moons</p><small>Keep this file in the same place and browser. Export a copy before moving or updating. Import replaces only the selected slot.</small>'+
+ '<p>Slot '+profile.slot+' · '+frontier()+' / 78 stages · '+total()+' moons</p><small>Keep this file in the same place and browser. Export a copy before moving or updating. Import replaces only the selected slot.</small>'+
  '<p id="saveState" class="gold"></p><input hidden type="file" accept=".json,application/json" id="saveFile">'+
  row(button('Export','export'),button('Import','import'),button('Restore previous','restore'),button('Reset','reset')),'large'))
  $('saveState').textContent=profile.warning||'Local autosave'

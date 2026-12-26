@@ -5,7 +5,7 @@ function hud(){
  const queue=ready?group.map(i=>'<button data-act="choose:'+i+'" aria-label="'+heroes[i][0]+'" '+(G.replay||l.fixed&&s.squad[0]!==i?'disabled':'')+' class="'+(G.selected===i?'on':'')+'">'+heroIcon(i,58)+'<b>'+s.squad.filter(v=>v===i).length+'</b></button>').join('')+(q.length>8?button(G.queuePage?'‹ 1':'2 ›','more','square'):''):'<span id="castHint"></span>'
  const label=G.replay?'Replay':G.mode==='campaign'?l.id:G.mode+(G.mode==='rush'||G.mode==='endless'?' '+(G.seq+1):'')
  screen('play','<div class="hud"><div class="hudtop">'+button('<span aria-label="Pause" style="height:24px;width:19px;border-inline:6px solid currentColor"></span>','pause','square')+button('<span aria-label="Restart">↻</span>','retry','square')+
- '<div class="ink goal">'+cap(label+' · '+l.name+(l.boss?' · Phase '+s.phase+' / '+l.phases.length:''))+'<div>'+phase.objective+'</div></div><div class="ink" id="score"></div>'+
+ '<div class="ink goal">'+cap(label+' · '+l.name+(l.boss?' · Phase '+s.phase+' / '+l.phases.length:''))+'<div id="tasks"></div></div><div class="ink gauge">'+meter(l)+'</div>'+
  button('<span aria-label="Inspect or reset camera">⌖</span>','camera','square')+'</div>'+
  '<div class="queue">'+queue+'</div>'+
  '<button class="skill '+(ready?'br':'prime')+'" id="power" data-act="skill"></button><div class="stats" id="info"></div>'+
@@ -13,22 +13,36 @@ function hud(){
  updateDock()
  ui.querySelector('.queue .on')?.scrollIntoView({block:'nearest',inline:'nearest'})
 }
+function meter(l){
+ return '<div class="meter"><strong id="score"></strong><div class="scale"><div class="track"><div id="fill"></div></div>'+
+ l.medals.map((v,i)=>'<div class="stop" style="left:'+((i+1)*33.3333)+'%"><i class="moon"></i>'+scoreText(v)+'</div>').join('')+'</div></div>'
+}
 function updateDock(){
  if(!$('power'))return
  const s=G.sim,h=s.hero,ready=s.status==='ready',i=ready?G.selected:G.active
- const use=h?.uses&&!h.cd&&!G.replay
- const desc=G.replay?'Watching':ready?'Squad & tips':h?.ghost?'Return':i===7&&use?'Detonate':i===12?'Bends · '+(h?.uses||0):use?'Activate':h?.active?'Active':'Used'
+ const use=h?.uses&&!h.cd&&!G.replay,cue=castCue(s),l=s.level,p=l.phases[s.phase-1]
+ const desc=G.replay?'Watching':ready?'Squad & timing':!use?h?.active?'Active':'Used':h.ghost?'Tap to return':i===7&&h.active?'Detonate':i===12?'Bends · '+h.uses:cue?.now?'TAP NOW':'Cast forward'
  const set=(id,v)=>{if($(id)&&$(id).textContent!==v)$(id).textContent=v}
  set('score',scoreText(s.score)+' pts')
+ if($('fill').dataset.score!==String(s.score)){
+  const m=[0,...l.medals],n=m.filter(v=>v<=s.score).length-1
+  $('fill').style.width=(n===3?100:(n+(s.score-m[n])/(m[n+1]-m[n]))*100/3)+'%'
+  $('fill').dataset.score=s.score
+  ui.querySelectorAll('.stop .moon').forEach((el,j)=>el.classList.toggle('full',j<n))
+ }
+ const left=s.items.filter(o=>o.target).length
+ set('tasks','Gold marks · '+left+(p.quota?'     Imps · '+(p.quota-s.need)+' / '+p.quota:'')+(p.objects.some(o=>o.protect)?'     Spare cyan':''))
  if($('power').dataset.desc!==desc){
   $('power').innerHTML=heroes[i][1]+'<small>'+desc+'</small>'
   $('power').dataset.desc=desc
  }
  $('power').disabled=G.replay!=null||!ready&&!use
- set('info',s.linkedTimer?'Linked · '+(s.linkedTimer/60).toFixed(1)+'s':G.manual?'⌖ to reset':ready?s.level.fixed?'Fixed order':'Pick a head':'Heads left · '+s.squad.length)
+ $('power').classList.toggle('now',!!(use&&cue?.now))
+ set('info',s.linkedTimer?'Linked · '+(s.linkedTimer/60).toFixed(1)+'s':G.manual?'⌖ to reset':ready?(s.level.fixed?'Solo':'Swap cats')+' · +'+scoreText(l.spare||1000)+' per spare':s.squad.length+(s.squad.length===1?' cat left':' cats left'))
  if(!ready){
   const guard=s.items.find(o=>o.state==='alert')||s.fields().filter(f=>f.warning).map(f=>({ai:f.type,timer:30-f.tick}))[0]
-  set('castHint',guard?'!  '+guard.ai.toUpperCase()+'  ·  '+(guard.timer/60).toFixed(2)+' s':G.replay?'Best run':use?'Tap a target to cast':h?.active?'Power in motion':'')
+  set('castHint',G.replay?'Best run':use?(cue?.now?'TAP NOW  ·  ':'Get ready  ·  ')+(cue?.action||'Aim ahead'):guard?'!  '+guard.ai.toUpperCase()+'  ·  '+(guard.timer/60).toFixed(2)+' s':h?.active?'Power in motion':'')
+  $('castHint').classList.toggle('lit',!!(use&&cue?.now))
  }
 }
 function pause(){
@@ -37,6 +51,7 @@ function pause(){
  row(button('Home','home'),button('Exit','leave'),button('Restart','retry'),button('Resume','resume','prime')),'large'))
 }
 function leave(){
+ if(G.mode==='classic')return classic(G.level.chapter)
  if(G.mode==='campaign')return selectStage(G.level.chapter)
  if(G.mode==='practice')return playground()
  if(G.mode==='trial')return collection(G.level.squad[0],true)
@@ -62,17 +77,17 @@ function applyShot(fire){
 }
 function results(){
  const s=G.sim,l=G.level,practice=G.mode==='practice',series=['rush','endless'].includes(G.mode)
- const won=G.won,finished=G.index===207&&G.mode==='campaign'&&won
+ const won=G.won,finished=G.index===77&&G.mode==='campaign'&&won
  const title=G.replay?won?'Run replayed':'Replay diverged':!won?'One more throw?':finished?'The bell rings':practice?'A clean hit':series?'Arena '+(G.seq+1)+' clear':'Unreasonably smug'
- const next=finished?button('Sunrise','ending','prime'):G.mode==='campaign'&&won?stageButton(G.index+1):series&&won&&(G.mode==='endless'||G.seq+1<G.series.length)?button('Next fight','nextRun','prime'):won?button('Challenges','modes','prime'):''
- const bonus=won?1000*s.squad.length:0
+ const next=finished?button('Sunrise','ending','prime'):G.mode==='campaign'&&won?stageButton(G.index+1):G.mode==='classic'&&won&&levels.indexOf(l)<207?gated(available(levels[levels.indexOf(l)+1]),'Next stage','old:'+(levels.indexOf(l)+1),'prime'):series&&won&&(G.mode==='endless'||G.seq+1<G.series.length)?button('Next fight','nextRun','prime'):won?button('Challenges','modes','prime'):''
+ const spare=l.spare||1000,bonus=won?spare*s.squad.length:0
  const details=series?'Run · '+scoreText(G.run)+' pts':G.mode==='daily'?'Daily best · '+scoreText(data.daily[G.date]||0):practice?'Practice · No record saved':'Best · '+best(l)
  const intro=G.newHero>=0&&!G.replay
  if(intro||G.mastered.length)sound.effect({type:'unlock'})
- screen('results',wrap(cap(l.name+' · '+s.phase+' / '+l.phases.length+' phases')+'<h1>'+title+'</h1>'+
+ screen('results',wrap(cap(l.name+' · '+s.phase+' / '+l.phases.length+(l.phases.length===1?' wave':' waves'))+'<h1>'+title+'</h1>'+
  (won?row(heroIcon(G.active,112),practice?'':'<div class="medals">'+marks(G.moons)+'</div>')+'<small>'+s.level.phases[s.phase-1].objective+' ✓</small>':
  '<p>'+s.reason+'</p><p>'+l.hint+'</p>'+(G.fail[l.id]>=2?'<small>'+heroes[l.squad[0]][3]+' Try Aim to fine-tune your shot.</small>':''))+
- '<p>'+scoreText(s.score-bonus)+' pts + '+s.squad.length+' spare × '+(won?'1,000':'0')+' = <b class="gold">'+scoreText(s.score)+'</b></p><small>'+details+'</small>'+
+ '<p>'+scoreText(s.score-bonus)+' pts + '+s.squad.length+(s.squad.length===1?' cat × ':' cats × ')+(won?scoreText(spare):'0')+' = <b class="gold">'+scoreText(s.score)+'</b></p><small>'+details+'</small>'+
  (!practice?'<p>Two moons · '+scoreText(l.medals[1])+' &nbsp; Three · '+scoreText(l.medals[2])+'</p>':'')+
  (intro?row(heroIcon(G.newHero,108),'<div><h3>'+heroes[G.newHero][0]+' joins!</h3><small>'+joinLines[G.newHero]+'</small></div>'):'')+
  (G.mastered.length?'<small>Star charm earned · '+G.mastered.map(i=>heroes[i][0]).join(', ')+'</small>':'')+
@@ -81,9 +96,9 @@ function results(){
  record(l)?.moves.length&&!practice&&!series&&G.mode!=='daily'?button('Watch best','watch:'+l.id):'',next),'wide result'))
 }
 function watch(id){
- const l=[...levels,...trials,...extras].find(v=>v.id===id)
+ const l=[...hunts,...levels,...trials,...extras].find(v=>v.id===id)
  if(!available(l)||!record(l)?.moves.length)return
- enter(l,levels.includes(l)?'campaign':trials.includes(l)?'trial':'extra',false,record(l).moves)
+ enter(l,levels.includes(l)?'classic':hunts.includes(l)?'campaign':trials.includes(l)?'trial':'extra',false,record(l).moves)
 }
 ui.onclick=e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return
@@ -92,13 +107,14 @@ ui.onclick=e=>{
  const [key,arg]=b.dataset.act.split(':'),i=Number(arg)
  const actions={
   more:()=>{G.queuePage=1-G.queuePage;hud()},home,duels,options,map:()=>i?selectStage(i):worldMap(),studio:()=>openStudio(),
-  start:()=>enter(levels[i],'campaign',!authoring),trial:()=>enter(trials[i],'trial',true),duel:()=>pickDuel(i),
-  pause,resume:hud,retry,choose:()=>choose(i),skill:()=>G.sim.status==='ready'?prepare():activate(),
-  aim:()=>{pref.aim=(pref.aim+1)%3;save();options()},begin,prepare,lead:()=>{G.selected=i;prepare()},
-  heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>{G.demo=G.anim;sound.effect({type:'ability',index:G.focus})},
+  classic:()=>classic(i||Math.min(13,1+Math.floor(classicFront()/16))),old:()=>enter(levels[i],'classic'),
+  start:()=>enter(hunts[i],'campaign',!authoring),trial:()=>enter(trials[i],'trial',true),duel:()=>pickDuel(i),
+  timing:()=>lessonScreen(G.selected),demoTap,pause,resume:hud,retry,choose:()=>choose(i),skill:()=>G.sim.status==='ready'?prepare():activate(),
+  aim:()=>{pref.aim=(pref.aim+1)%3;save();options()},begin,prepare,lead:()=>{G.selected=i;sound.effect({type:'pick',index:i});prepare()},
+  heroes:()=>collection(i||0),trials:()=>collection(i||0,true),preview:()=>{G.lesson.start=performance.now();G.lesson.wait=G.lesson.pressed=0;sound.effect({type:'ability',index:G.focus})},
   stars:()=>{data.cosmetics[i]=!data.cosmetics[i];save();collection(i)},
   badges:honors,modes,history,practice:playground,yard,daily:()=>challenge(key),rush:()=>challenge(key),endless:()=>challenge(key),
-  run:()=>startRun(i),nextRun,ending,credits,guide,lesson:()=>{enter(levels[0]);intro()},leave,watch:()=>watch(arg),live:()=>enter(G.level,G.mode),
+  run:()=>startRun(i),nextRun,ending,credits,guide,lesson:()=>{enter(hunts[0]);intro()},leave,watch:()=>watch(arg),live:()=>enter(G.level,G.mode),
   camera:()=>{if(G.manual)resetCamera();else zoom(1.55,890,360);updateDock()},
   plan:planner,fire:()=>applyShot(true),adjust:()=>applyShot(false),
   saves,slot:()=>{if(i!==profile.slot)useProfile(new Profile(i))},export:exportSave,import:()=>$('saveFile').click(),

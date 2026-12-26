@@ -1,5 +1,13 @@
 # Smug Cats · private build test report
 
+## Short campaign
+
+The current offline HTML has SHA-256 `db7378a73ef7f930db5e26052c9cf1d224f2dbb298c47069d4e36ec6cb07c71a`. Node verified all 78 new three-moon records and all 223 legacy, trial and special records. No encounter cleared by repeatedly launching with the default angle and power without casting. A near-vertical miss preserved the targets in every wave. See tests/hunt-balance.cjs.
+
+Chromium 158 completed all 78 encounters in order with 234 moons, 13 trials, two special duels, all 13 rush fights and 18 endless fights using recorded inputs and a virtual frame clock. See evidence/hunt-journey.json and hunts.json. Touch emulation covered all 17 rehearsal taps, swapping at the sling, the live cue and the Classic road. Client tests exercised save-slot recovery, replays, retry and controls. The last boss showed a 23-pixel gap between queue and bonus in the 1280 × 720 test. No physical-device or human difficulty study was conducted.
+
+## Original Classic road report
+
 Base main 84e2bcaf72138f8d4ddad5f7fac81c4f61890445. Linux x86-64, Node 24.22.3, npm 11.19.1, headless Chromium 158.0.8127.0. Playwright used offline contexts and disposable profiles. The delivery HTML is 11,106,228 bytes with SHA-256 `221465a4415e93ac0b6a0c01554f05dbe5a7cacf7585547a04fb60931e90a6bf`.
 
 ## Outcome

@@ -10,8 +10,8 @@ Open **Smug-Cats.html** from the playable download in a modern Chromium browser.
 
 Choose **First flight** and **Skip to sling**. Drag the loaded head left and slightly down. Release to launch. Tap a target in flight to curve the water arc. Aim for gold marks and protect cyan shields. Drag back to the cradle to cancel. The **Aim** button also accepts numbers and an optional timed ability.
 
-- **Continue** resumes at the first unfinished stage. **Moon road** shows the route and individual stage records. The first hero is Tanjiro.
-- **Heroes** shows each signature in motion, training advice and star charms. **Challenges** leads to trials, duels and score runs.
+- **Continue** resumes at the first unfinished stage. **Moon road** shows the route and individual stage records. The Moon road now has six encounters per chapter, including a multi-wave boss. Start with Tanjiro and Nezuko. Tap a hopping reserve or its portrait to switch. Hit the winged imp quota as well as the gold marks. Each unused cat earns 1,500 points on victory. The bar shows the three moon thresholds.
+- **Heroes** lets you rehearse all 13 abilities. The demo waits at each ring for a tap. **Challenges** leads to trials, duels and score runs. **Challenges → Classic road** keeps all 208 original levels, replays and scores. The shorter campaign tracks progress separately.
 - **Options** includes help, trajectory length, separate volume controls and motion settings. The top-right slot button handles saves. Export before moving the game, switching browsers or clearing site data. The preview and downloaded game have separate storage.
 - The workshop edits device-local portraits. Revert a portrait to see the supplied version. Original photos and drawings are bundled.
 

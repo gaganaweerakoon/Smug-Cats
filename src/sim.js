@@ -47,6 +47,8 @@ globalThis.Sim=class Sim{
   load(){
     const phase=this.level.phases[this.phase-1];
     this.status='ready'; this.tick=0; this.clock=0; this.linkedTimer=0; this.hero=null;
+    this.swarm=(phase.swarm||[]).map(o=>({...o,sx:o.x,sy:o.y}));
+    this.need=phase.quota||0;
     this.items=[]; this.contacts=[]; this.linked=!!phase.linked; this.revive=[];
     const world=this.world=new P.World(vec(0,680));
     const base=this.base=world.createBody();
@@ -231,7 +233,7 @@ globalThis.Sim=class Sim{
       case 6:h.active=34;h.radiusFX=88;vel(h,dx*1310,dy*1310);break;
       case 7:h.active=47;h.uses=1;for(let i=-1;i<=1;i++)shoot('charge',i,8,670,.28);break;
       case 8:{
-        const aim=Number.isFinite(x+y)?{x,y}:{x:h.x+dx*210,y:h.y+dy*210};
+        const aim=Number.isFinite(x)&&Number.isFinite(y)?{x,y}:{x:h.x+dx*210,y:h.y+dy*210};
         const t=this.items.filter(o=>!o.shot&&o.mat!=='portal'&&distance(h,o)<410).sort((a,b)=>distance(a,aim)-distance(b,aim))[0];
         if(!t){h.uses++;this.events.pop();return false;}
         h.link=t;h.active=43;
@@ -458,6 +460,20 @@ globalThis.Sim=class Sim{
     this.status=win?'won':'lost';this.reason=reason;
     this.emit(this.status,{x:640,y:315});
   }
+  sweep(){
+    if(!this.swarm.length)return;
+    const h=this.hero;
+    const shots=this.items.filter(o=>o.mat==='needle'||o.mat==='charge');
+    this.swarm=this.swarm.filter(o=>{
+      const t=this.clock/24+o.sx;
+      o.x=o.sx+12*Math.sin(t);o.y=o.sy+19*Math.sin(t*1.5);
+      const reach=h?.active?[58,132,54,84,100,22,88,22,50,22,65,136,42][h.index]:22;
+      if((!h||h.ghost||distance(o,h)>reach+19)&&!shots.some(b=>distance(o,b)<b.r+19))return true;
+      const points=o.type===3?400:200;
+      this.score+=points;this.need=Math.max(0,this.need-1);
+      this.emit('imp',o,{points});return false;
+    });
+  }
   step(){
     if(this.status!=='flight')return;
     this.tick++;this.clock++;this.time++;
@@ -466,14 +482,15 @@ globalThis.Sim=class Sim{
     if(this.level.boss)this.crossFields(this.hero);
     this.world.step(1/60,8,4);
     for(const o of this.items)sync(o);
+    this.sweep();
     for(const [a,b,s,j] of this.contacts){this.collide(a,b,s,j);this.collide(b,a,s,j);}
     this.contacts.length=0;
     for(const o of this.items)if(o.hp<=0||o.x>1390||o.x< -110||o.y>735||o.y< -780)this.remove(o,true);
     this.items=this.items.filter(o=>!o.dead);
     if(this.status==='lost')return;
-    if(!this.items.some(o=>o.target)){
+    if(!this.need&&!this.items.some(o=>o.target)){
       this.score+=1000;
-      if(this.phase===this.level.phases.length){this.score+=1000*this.squad.length;this.finish(true);return;}
+      if(this.phase===this.level.phases.length){this.score+=(this.level.spare||1000)*this.squad.length;this.finish(true);return;}
       if(!this.squad.length){this.finish(false,'No heads left for the next phase');return;}
       this.phase++;this.load();this.emit('phase',{x:640,y:320});return;
     }

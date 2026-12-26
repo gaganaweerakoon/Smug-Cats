@@ -1,7 +1,7 @@
 // Offline UI journey. Synthetic DOM clicks & number fields, virtual RAF clock.
 // The client handles every launch, tick, transition and save. No model writes.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
-const records=require('../docs/solutions.json'),out='docs/evidence/'
+const records={...require('../docs/solutions.json'),...require('../docs/hunts.json')},out='docs/evidence/'
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
  const faults=[],log=[],start=Date.now()
@@ -24,7 +24,7 @@ const records=require('../docs/solutions.json'),out='docs/evidence/'
  await ready()
  const click=k=>p.evaluate(k=>{clickAction(k);frameStep()},k)
  const shot=async name=>p.screenshot({path:out+name+'.jpg',quality:89})
- assert.deepEqual(await p.evaluate(()=>[frontier(),heroes.filter((_,i)=>unlocked(i)).length,available(levels[1]),available(trials[1]),available(extras[0])]),[0,1,false,false,false])
+ assert.deepEqual(await p.evaluate(()=>[frontier(),heroes.filter((_,i)=>unlocked(i)).length,available(hunts[1]),available(trials[1]),available(extras[0])]),[0,2,false,true,false])
  await click('options')
  await p.evaluate(()=>{for(const k of ['mute','low'])document.querySelector('[data-opt="'+k+'"]').click()})
  await click('home')
@@ -50,47 +50,48 @@ const records=require('../docs/solutions.json'),out='docs/evidence/'
     }
     clickAction('fire')
     let count=0
-    do{frameStep();if(++count>150)throw Error('Stall '+id)}while(G.sim.status==='flight'||G.finish>0)
+    do{frameStep();if(++count>360)throw Error('Stall '+id)}while(G.sim.status==='flight'||G.finish>0)
     if(m.taps.length)casting.add(m.hero)
    }
    if(G.scene!=='results'||!G.won||G.sim.time!==r.ticks||G.sim.score!==r.score||G.sim.squad.length!==r.remaining||G.moons!==3||frontier()!==progress||profile.warning||phases.length!==G.level.phases.length)
     throw Error(JSON.stringify([id,G.scene,G.won,G.sim.time,r.ticks,G.sim.score,r.score,frontier(),profile.warning,phases]))
-   if(G.level.id==='07-16'&&G.level.phases[2].objects.filter(o=>o.boss).length!==2)throw Error('Twin fight')
+   if(G.level.id==='H07-06'&&G.level.phases[2].objects.filter(o=>o.boss).length!==2)throw Error('Twin fight')
    const count=heroes.filter((_,i)=>unlocked(i)).length
-   if(count!==unlocks.filter(v=>v<=progress).length)throw Error('Unlock mismatch')
+   if(count!==joins.filter(v=>v<=progress).length)throw Error('Unlock mismatch')
    return {id,phases:phases.length,ticks:G.sim.time,score:G.sim.score,remaining:G.sim.squad.length,roster:count,casts:[...casting]}
   },{id,key,r,progress})
   if(!series)log.push(result)
   if(log.length%8===0||log.length===1)console.log(log.length,id,Date.now()-start)
  }
- for(let n=0;n<208;n++){
-  const id=String(Math.floor(n/16)+1).padStart(2,0)+'-'+String(n%16+1).padStart(2,0)
+ for(let n=0;n<(+process.env.LIMIT||78);n++){
+  const id='H'+String(Math.floor(n/6)+1).padStart(2,0)+'-'+String(n%6+1).padStart(2,0)
   await play(id,'start:'+n,n+1)
-  if(n===3||n===15||n===207){await p.waitForTimeout(730);await shot('result-'+id)}
+  if(n===0||n===5||n===77){await p.waitForTimeout(730);await shot('result-'+id)}
   if([4,16,111,199].includes(n)){await p.reload();await ready();assert.equal(await p.evaluate(()=>frontier()),n+1)}
  }
+ if(process.env.LIMIT){assert.deepEqual(faults,[]);console.log(log);return}
  await click('ending');await shot('ending');await click('credits');await click('home')
  for(let i=0;i<13;i++){
-  await click('modes');await click('trials');await click('trials:'+i);await play('trial-'+i,'trial:'+i,208);await click('home')
+  await click('modes');await click('trials');await click('trials:'+i);await play('trial-'+i,'trial:'+i,78);await click('home')
  }
  for(let i=0;i<2;i++){
-  await click('modes');await click('duels');await play('extra-'+i,'duel:'+(14+i),208);await click('home')
+  await click('modes');await click('duels');await play('extra-'+i,'duel:'+(14+i),78);await click('home')
  }
  await click('heroes');await click('stars:0');await click('home')
  await click('modes');await click('rush')
- for(let n=1;n<=13;n++)await play(String(n).padStart(2,'0')+'-16',n===1?'run:1':'nextRun',208,true)
+ for(let n=1;n<=13;n++)await play('H'+String(n).padStart(2,'0')+'-06',n===1?'run:1':'nextRun',78,true)
  await click('home');await click('modes');await click('endless');await click('run:0')
  for(let n=0;n<18;n++){
   if(n)await click('nextRun')
-  await play(await p.evaluate(()=>G.level.id),null,208,true)
+  await play(await p.evaluate(()=>G.level.id),null,78,true)
  }
  await click('home')
  await p.reload();await ready()
  const challenges=await p.evaluate(()=>({...data.challenges,charm:data.cosmetics[0],badges:data.rewards}))
  assert.equal(challenges.rushCount,13);assert.equal(challenges.endlessCount,18);assert(challenges.charm)
  const final=await p.evaluate(()=>[frontier(),total(),Object.keys(data.records).length])
- assert.deepEqual(final,[208,624,223]);assert.deepEqual(faults,[])
+ assert.deepEqual(final,[78,234,93]);assert.deepEqual(faults,[])
  console.log('Offline journey passed',final)
- fs.writeFileSync(out+'journey.json',JSON.stringify({engine:browser.version(),durationMs:Date.now()-start,clock:'virtual RAF +80ms per paint',final,challenges,faults,log},null,2))
+ fs.writeFileSync(out+'hunt-journey.json',JSON.stringify({engine:browser.version(),durationMs:Date.now()-start,clock:'virtual RAF +80ms per paint',final,challenges,faults,log},null,2))
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

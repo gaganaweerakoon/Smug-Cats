@@ -1,0 +1,25 @@
+const {chromium}=require('playwright')
+;(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/tmp/chromium',args:['--no-sandbox']})
+ try{
+ const p=await b.newPage({viewport:{width:1280,height:720},offline:true,hasTouch:true})
+ p.on('pageerror',e=>console.log('ERROR',e.message,e.stack.slice(0,240)))
+ p.setDefaultTimeout(3500)
+ await p.goto('file://'+process.cwd()+'/dist/Smug-Cats.html')
+ const act=async k=>p.locator('[data-act="'+k+'"]').first().tap()
+ const pic=async n=>{await p.waitForTimeout(180);await p.screenshot({path:'dist/hunt-'+n+'.jpg',quality:89})}
+ await act('start:0');await p.waitForTimeout(1400);await pic('intro');await act('demoTap');await act('begin');await pic('arena')
+ await p.touchscreen.tap(117,562);console.log(await p.evaluate(()=>G.selected))
+ await p.mouse.move(190,455);await p.mouse.down();await p.mouse.move(65,500);await p.mouse.up()
+ await p.waitForTimeout(455);await pic('flight')
+ await p.touchscreen.tap(585,485)
+ console.log(await p.evaluate(()=>G.moves))
+ await p.evaluate(()=>collection(3));await pic('roster')
+ await p.evaluate(()=>selectStage(1));await pic('map1')
+ await p.evaluate(()=>worldMap());await pic('road')
+ await p.goto('file://'+process.cwd()+'/dist/Smug-Cats.html#authoring');await p.reload()
+ await p.waitForSelector('.home')
+ await p.evaluate(()=>enter(hunts[77]));await pic('bossqueue')
+ console.log('Queue gap',await p.evaluate(()=>$('info').getBoundingClientRect().left-document.querySelector('.queue').getBoundingClientRect().right))
+ }finally{await b.close()}
+})()

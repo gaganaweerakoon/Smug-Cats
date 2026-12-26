@@ -50,6 +50,7 @@ world.onpointerdown=e=>{
  if(pointers.size===2){G.gesture='pinch';G.drag=G.aiming=false;return}
  G.origin=local(e);G.gesture='pan'
  if(s.status==='flight'){G.gesture='cast';return}
+ if(s.status==='ready'){const q=reserves(s,pref.motion?G.anim:0).find(q=>Math.hypot(x-q.x,y-q.y)<q.r+9);if(q){choose(q.i);return}}
  if(s.status!=='ready'||Math.hypot(s.sling[0]-x,s.sling[1]-y)>76)return
  G.gesture='pull';G.drag=true;sound.effect({type:'pull'})
 }
@@ -78,7 +79,7 @@ world.onpointercancel=world.onlostpointercapture=e=>{if(pointers.delete(e.pointe
 document.addEventListener('keydown',e=>{
  if($('cat-studio')?.open)return
  const k=e.key
- if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
+ if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
  if(e.repeat&&['Enter',' ','r','R'].includes(k)){e.preventDefault();return}
  if(G.replay&&k!=='Escape'&&k!=='r')return
@@ -143,6 +144,7 @@ function frame(now){
  if(G.scene!=='pause'&&pref.motion&&now-(G.paintTime||0)>(pref.low?125:50)){
   G.paintTime=now;paintHeads();demoFrame()
  }
+ if(!pref.motion&&$('demo'))demoFrame()
  simulation(dt)
  const scene=G.scene,arena=['play','results','pause','plan'].includes(scene)
  const backdrop=sky(G.chapter-1)

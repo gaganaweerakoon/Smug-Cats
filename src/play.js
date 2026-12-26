@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), ui=$('ui'), world=$('world'), ctx=world.getContext('2d',{alpha:false})
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),pad=n=>String(n).padStart(2,'0')
-const scoreText=n=>n.toLocaleString('en-US'),chapterOf=n=>Math.floor(Math.min(n,207)/16)+1
+const scoreText=n=>n.toLocaleString('en-US'),chapterOf=n=>Math.floor(Math.min(n,77)/6)+1
 // Authoring is a separate, volatile game. A normal profile never sees its writes.
 const authoring=location.hash==='#authoring'
 function activeSlot(){try{return [1,2,3].includes(+localStorage.getItem('smug.slot'))?+localStorage.getItem('smug.slot'):1}catch{return 1}}
@@ -9,47 +9,54 @@ let profile=authoring?new Profile(1,{getItem:k=>scratchSave.get(k)??null,setItem
 let data=profile.data,pref=data.settings
 if(!profile._seen&&matchMedia('(prefers-reduced-motion:reduce)').matches)Object.assign(pref,{shake:false,flash:false,motion:false})
 const G={scene:'home',chapter:12,time:0,anim:0,sim:null,angle:25,power:.94,mode:'campaign',map:1,focus:0,step:0,camera:{x:640,y:360,z:1},aiming:false,queuePage:0,fail:{},seq:0,run:0}
-const frontier=()=>{let n=levels.findIndex(l=>!data.records[l.id]);return n<0?208:n}
-const total=(arr=levels)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
+const frontier=()=>{let n=hunts.findIndex(l=>!data.records[l.id]);return n<0?hunts.length:n}
+const total=(arr=hunts)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
 const dateKey=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-const unlocked=i=>authoring||unlocks[i]<=frontier(), beat=i=>!!data.records[levels[i].id]
+const classicFront=()=>{let n=levels.findIndex(l=>!data.records[l.id]);return n<0?208:n}
+const unlocked=i=>authoring||joins[i]<=frontier()||unlocks[i]<=classicFront(), beat=i=>!!data.records[hunts[i].id]
 const badges=[
  ['First dent','Win a campaign stage',()=>frontier()>0],
  ['Quiet paws','Leave two heads in reserve',()=>Object.values(data.records).some(r=>r.remaining>=2)],
  ['Moon collector','Collect 50 moons',()=>total()>=50],
- ['Bell keeper','Defeat Kamanue',()=>frontier()>=16],
- ['All aboard','Clear the Midnight Express',()=>frontier()>=96],
+ ['Bell keeper','Defeat Kamanue',()=>frontier()>=6],
+ ['All aboard','Clear the Midnight Express',()=>frontier()>=36],
  ['Full house','Unlock every hero',()=>unlocked(12)],
  ['Master stroke','Win a mastery trial',()=>trials.some(l=>data.records[l.id])],
  ['Dawn patrol','Win three different dailies',()=>Object.keys(data.daily).length>=3],
  ['Second wind','Win two bosses in a rush',()=>data.challenges.rushCount>=2],
  ['Demolition crew','Chain five endless victories',()=>data.challenges.endlessCount>=5],
- ['Breakfast time','Bring back the sun',()=>frontier()===208],
- ['Perfect orbit','Collect all 624 moons',()=>total()===624]
+ ['Breakfast time','Bring back the sun',()=>frontier()===78],
+ ['Perfect orbit','Collect all 234 moons',()=>total()===234]
 ]
 let toastTimer
 function toast(s,ms=2800){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').classList.toggle('show',!!s);if(s)toastTimer=setTimeout(()=>toast(''),ms)}
 function save(){profile.save();if(profile.warning)toast(profile.warning,6000)}
 function choose(i){
  if(G.sim.status!=='ready'||G.sim.level.fixed||!G.sim.squad.includes(i)||G.replay)return
+ if(G.selected!==i){
+  const from=reserves(G.sim,G.anim).find(q=>q.i===i)
+  if(from)G.hop={...from,start:G.anim}
+  sound.effect({type:'pick',index:i})
+ }
  G.selected=i;G.queuePage=Math.floor([...new Set(G.sim.squad)].indexOf(i)/7);G.aiming=false;hud()
 }
 function available(l){
  if(!l)return false
  if(authoring)return true
+ if(levels.includes(l))return levels.indexOf(l)<=classicFront()||l.chapter<=Math.floor(frontier()/6)
  if(!l.squad.every(unlocked))return false
  if(l.id==='practice')return true
- if(extras.includes(l))return frontier()>=(10+extras.indexOf(l))*16
+ if(extras.includes(l))return frontier()>=(10+extras.indexOf(l))*6
  if(trials.includes(l))return unlocked(trials.indexOf(l))
- const n=levels.indexOf(l)
+ const n=hunts.indexOf(l)
  return n>=0&&n<=frontier()
 }
 function enter(l,mode='campaign',preview=false,replay=null){
  if(!available(l))return toast("Finish the earlier stages first.")
- G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=levels.indexOf(l)
+ G.hop=null;G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=hunts.indexOf(l)
  Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
  G.camera={x:640,y:360,z:1};pointers.clear();toast('')
- if(preview&&!replay&&(l.stage===1||l.boss||unlocks.includes(G.index))&&!data.tutorials.includes(l.id))intro()
+ if(preview&&!replay&&(l.stage===1||l.boss||joins.includes(G.index))&&!data.tutorials.includes(l.id))intro()
  else hud()
 }
 function retry(){if(G.mode==='rush'||G.mode==='endless'){G.seq=0;G.run=0;enter(G.series[0],G.mode)}else enter(G.level,G.mode,false,G.replay)}
@@ -67,12 +74,12 @@ function activate(x=null,y=null){
 }
 function finish(){
  let l=G.level,s=G.sim,won=s.status==='won'
- G.finish=.76;G.old=data.records[l.id];G.won=won;G.earned=[];G.mastered=[];G.newHero=-1;G.moons=won?1+Number(s.score>=l.medals[1])+Number(s.score>=l.medals[2]):0
+ G.finish=1;G.old=data.records[l.id];G.won=won;G.earned=[];G.mastered=[];G.newHero=-1;G.moons=won?1+Number(s.score>=l.medals[1])+Number(s.score>=l.medals[2]):0
  if(G.replay)return
  if(!won){G.fail[l.id]=(G.fail[l.id]||0)+1;return}
  if(G.mode==='practice')return
  const score=s.score,remaining=s.squad.length,moons=G.moons,old=frontier()
- if(['campaign','trial','extra'].includes(G.mode)){
+ if(['campaign','classic','trial','extra'].includes(G.mode)){
   const r=G.old
   data.records[l.id]={score,remaining,time:Math.round(G.elapsed*100)/100,moons,moves:G.moves}
   if(r){
@@ -80,7 +87,7 @@ function finish(){
    if(r.score>score){q.moves=r.moves;q.score=r.score}
    q.moons=Math.max(moons,r.moons);q.remaining=Math.max(remaining,r.remaining);if(r.time>0)q.time=Math.min(r.time,q.time)
   }
-  if(frontier()>old)G.newHero=unlocks.indexOf(frontier())
+  if(frontier()>old)G.newHero=joins.indexOf(frontier())
  }
  if(G.mode==='daily')data.daily[G.date]=Math.max(data.daily[G.date]||0,score)
  if(['endless','rush'].includes(G.mode)){
@@ -106,7 +113,9 @@ function simulation(dt){
  }
  if(s.status!=='flight')return
  if(G.freeze>0){G.freeze-=dt;return}
- G.step+=dt*60*(pref.slow&&!G.replay&&s.hero?.uses? .58:1)
+ const cue=castCue(s)
+ const speed=!G.replay&&s.hero?.uses?(cue?.now?(pref.slow?.18:.33):pref.slow?.58:1):1
+ G.step+=dt*60*speed
  while(G.step>=1&&s.status==='flight'){
   if(G.timed&&G.timed[0]===s.tick){activate(G.timed[1],G.timed[2]);G.timed=null}
   if(G.replay){const m=G.replay[G.replayN-1];for(const [tick,x,y] of m.actions)if(s.tick===tick)activate(x,y)}
@@ -118,8 +127,12 @@ function simulation(dt){
    if(e.type==='phase')toast('Phase '+s.phase+'  ·  '+s.level.phases[s.phase-1].objective,2100)
   }
  }
- if(s.status==='ready'){G.queuePage=0;G.selected=s.squad[0];G.replayDelay=.84;G.step=0;hud()}
- else if(s.status==='won'||s.status==='lost'){finish();ui.innerHTML=''}
+ if(s.status==='ready'){G.hop={start:G.anim,x:117,y:562};G.queuePage=0;G.selected=s.squad[0];G.replayDelay=.84;G.step=0;hud()}
+ else if(s.status==='won'||s.status==='lost'){
+  finish();updateDock()
+  if($('castHint'))$('castHint').textContent=G.won&&s.squad.length?'Reserve bonus  +'+scoreText(s.squad.length*(s.level.spare||1000)):''
+  for(const b of ui.querySelectorAll('button'))b.disabled=true
+ }
  else updateDock()
 }
 function zoom(z,x=640,y=360){
@@ -150,6 +163,10 @@ function drawPlay(c,dt){
  c.save();c.translate(640-cam.x*cam.z+shake*Math.sin(t*157),360-cam.y*cam.z+shake*Math.cos(t*183));c.scale(cam.z,cam.z)
  const i=ready?G.selected:G.active,dir=G.angle*Math.PI/180,[sx,sy]=s.sling
  const p=G.aiming?G.power:0,cradle=[sx-p*145*Math.cos(dir),sy+p*145*Math.sin(dir)]
+ if(ready&&G.hop&&pref.motion&&!G.aiming){
+  const f=clamp((t-G.hop.start)/.26,0,1)
+  cradle[0]=G.hop.x+(sx-G.hop.x)*f;cradle[1]=G.hop.y+(sy-G.hop.y)*f-86*Math.sin(Math.PI*f)
+ }
  const assistance=G.mode==="practice"?G.practice.aim:pref.aim
  if(ready&&G.aiming&&assistance&&!(G.mode==='rush'&&G.hard)){
   const dots=s.preview(i,G.angle,G.power)
@@ -162,9 +179,24 @@ function drawPlay(c,dt){
   c.fillStyle='#0a1327e8';c.fillRect(sx-105,sy-175,210,42)
   c.font='23px sans';c.textAlign='center';c.fillStyle=p===1?'#ffd276':'#fff4db';c.fillText(G.angle.toFixed(1)+'°    '+(100*p).toFixed(1)+'%',sx,sy-146)
  }
- if(ready&&!G.aiming&&G.mode==='campaign'&&G.index===0&&!data.records['01-01']){
+ if(ready&&!G.aiming&&G.mode==='campaign'&&G.index===0&&!data.records['H01-01']){
   c.strokeStyle='#fff1b4';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';c.shadowColor='#241321';c.shadowBlur=5
   let k=15*Math.sin(t*4);c.beginPath();c.moveTo(sx-42+k,sy+22);c.lineTo(sx-106+k,sy+56);c.lineTo(sx-96+k,sy+33);c.moveTo(sx-106+k,sy+56);c.lineTo(sx-81+k,sy+60);c.stroke()
+ }
+ if((ready||s.status==='flight')&&!G.aiming){
+  for(const q of reserves(s,t)){
+   c.save();c.translate(q.x,q.y)
+   c.fillStyle='#100e1ac9';c.beginPath();c.ellipse(0,q.floor-q.y,q.r,5,0,0,2*Math.PI);c.fill()
+   c.strokeStyle=heroes[q.i][2];c.lineWidth=2;c.beginPath();c.arc(0,0,q.r+3,0,2*Math.PI);c.stroke()
+   c.fillStyle='#0b1424b3';c.fill();drawHead(c,'hero',q.i,0,0,q.r,t,q.tilt);c.restore()
+  }
+ }
+ const cue=castCue(s)
+ if(cue?.now&&cue.target&&!G.replay){
+  const {x,y}=cue.target,r=44+3*Math.sin(t*9)
+  c.save();c.translate(x,y);c.strokeStyle='#fff6c0';c.lineWidth=4;c.shadowColor='#542011';c.shadowBlur=5
+  for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.arc(0,0,r,-.4,.4);c.stroke();c.beginPath();c.moveTo(r-7,0);c.lineTo(r+6,0);c.stroke()}
+  c.restore()
  }
  if(h&&h.uses&&G.reticle){let [x,y]=G.reticle;c.beginPath();c.arc(x,y,16,0,Math.PI*2);c.strokeStyle='white';c.lineWidth=3;c.stroke()}
  c.restore()

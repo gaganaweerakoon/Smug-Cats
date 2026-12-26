@@ -575,6 +575,7 @@ globalThis.Arena=class Arena{
  }
  event(e){
    const {type,x,y,mat,index}=e
+   if(type==='imp'){this.fx.push({...e,age:0,end:.64});return}
    if(type==='phase'||type==='launch'){this.trail.length=0;this.bends=[]}
    if(type==='phase'){this.fx.length=this.bits.length=this.bursts.length=0}
    if(type==='ability'&&index===12&&this.bends?.length<3)this.bends.push([x,y])
@@ -639,6 +640,7 @@ globalThis.Arena=class Arena{
      if(o.rope||o.link)rivet(o.x,o.y,5)
      if(o.burn)burn(o,t)
    }
+   for(const o of sim.swarm||[])drawImp(c,o.x,o.y,17,o.type,t,false)
    shrine(sim,opt,t)
    if(opt.motion!==false)trails(this.trail,h,t,opt.low)
    if(typeof signature==='function'){
@@ -665,7 +667,8 @@ globalThis.Arena=class Arena{
        if(sim.level.id==='extra-0')i=14
        if(sim.level.id==='extra-1')i=15
        if(o.boss&&!opt.low)halo(x,y,70,'#dd3079ad')
-       renderHead(opt,o.kind,i,x,y,r,t,.17*sin(o.angle)+(o.state==='alert'?.06*sin(29*t):0))
+       if(!o.boss&&sim.level.spare)drawImp(c,x,y,r,({bomb:0,poison:2,shield:1,fear:3})[o.ai]??o.id%4,t,true)
+       else renderHead(opt,o.kind,i,x,y,r,t,.17*sin(o.angle)+(o.state==='alert'?.06*sin(29*t):0))
        if(o.burn)burn(o,t)
        telegraph(o,sim,t)
      }else if(mat==='needle'){
@@ -682,6 +685,10 @@ globalThis.Arena=class Arena{
    for(let n=this.fx.length-1;n>=0;n--){
      const a=this.fx[n];a.age+=dt
      if(a.age>=a.end){this.fx.splice(n,1);continue}
+     if(a.type==='imp'){
+       c.save();c.globalAlpha=1-a.age;c.font='bold 24px sans';c.textAlign='center';c.strokeStyle=ink;c.lineWidth=5;c.fillStyle=gold
+       const y=a.y-(opt.motion?72*a.age:0);c.strokeText('+'+a.points,a.x,y);c.fillText('+'+a.points,a.x,y);c.restore();continue
+     }
      if(opt.motion!==false||a.type==='chain')flare(a)
    }
    for(let n=this.bits.length-1;n>=0;n--){

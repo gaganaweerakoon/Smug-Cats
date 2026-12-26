@@ -1,7 +1,7 @@
 // Keep disabled controls and the simulation gate in agreement.
 const button=(label,cmd,cls='br')=>'<button class="'+cls+'" data-act="'+cmd+'">'+label+'</button>'
 const gated=(allowed,...args)=>allowed?button(...args):button(...args).replace('<button ','<button disabled ')
-const duelLevel=i=>i>=14?extras[i-14]:levels[(i===13?6:i)*16+15]
+const duelLevel=i=>i>=14?extras[i-14]:hunts[(i===13?6:i)*6+5]
 const portrait=(i,size=90,k='boss')=>'<canvas width="'+size+'" height="'+size+'" data-head="'+k+'" data-index="'+i+'" aria-label="'+(k==='hero'?heroes[i][0]:foes[i])+'"></canvas>'
 function paintHeads(){
  for(const cv of ui.querySelectorAll('[data-head]')){
@@ -29,14 +29,14 @@ const marks=n=>[1,2,3].map(j=>'<i class="moon '+(j<=n?'full':'')+'"></i>').join(
 const record=l=>data.records[l.id]
 const best=l=>record(l)?scoreText(record(l).score)+' pts · '+record(l).remaining+' spare'+(record(l).time?' · '+record(l).time+' s':''):'No record yet'
 const heroIcon=(i,n=100)=>portrait(i,n,'hero')
-const stageButton=(n,label='Next stage')=>gated(available(levels[n]),label,'start:'+n,'prime')
+const stageButton=(n,label='Next stage')=>gated(available(hunts[n]),label,'start:'+n,'prime')
 function home(){
  G.chapter=12;G.sim=null;G.replay=null;toast('')
- const n=Math.min(207,frontier()),done=frontier()===208
- G.titleHero=unlocks.filter(v=>v<=n).length-1
+ const n=Math.min(77,frontier()),done=frontier()===78
+ G.titleHero=frontier()?joins.filter(v=>v<=n).length-1:0
  screen('home','<div class="home"><h1 class="logo">Smug Cats</h1><div class="subtitle">THE THIRTEEN MOONS</div>'+
  (done?button('Return to the road','map','prime'):stageButton(n,frontier()?'Continue':'First flight'))+
- '<div class="loc">'+(done?'Dawn restored · '+total()+' / 624 moons':levels[n].id+' · '+levels[n].name)+'</div></div>'+
+ '<div class="loc">'+(done?'Dawn restored · '+total()+' / 234 moons':hunts[n].id+' · '+hunts[n].name)+'</div></div>'+
  '<div class="corner">'+button('Slot '+profile.slot+'   /   '+total()+' moons','saves','textBtn')+'</div><div class="nav">'+
  button('Moon road','map')+button('Heroes','heroes')+button('Challenges','modes')+button('Practice','practice')+button('Honors','badges')+button('Options','options')+'</div>')
  if(profile.warning)toast(profile.warning,6000)
@@ -56,9 +56,9 @@ function worldMap(){
  const points=[[117,204],[329,177],[550,236],[754,164],[966,202],[1155,315],[909,368],[672,392],[429,342],[182,427],[391,528],[637,547],[904,537]]
  screen('map','<div class="atlas"><div class="top">'+heading('The moon road',button('Home','home'),button('Demon duels','duels'))+'</div>'+
  road(points,i=>{
-  const open=available(levels[i*16]),won=beat(i*16+15)
+  const open=available(hunts[i*6]),won=open&&beat(i*6+5)
   return gated(open,'<canvas data-land="'+i+'" width="102" height="102"></canvas><strong>'+pad(i+1)+'</strong><span class="tag">'+regions[i]+(won?' ✓':open?'':' · Locked')+'</span>','map:'+(i+1),'pin island '+(i===ch-1?'here':'')+(open?'':' lock'))
- })+'<div class="foot spread">'+button('Challenges','modes')+'<div class="mapCount">'+frontier()+' / 208 cleared · '+Math.floor(frontier()*100/208)+'% · '+total()+' / 624 moons</div>'+button('Chapter '+pad(ch)+' ›','map:'+ch,'prime')+'</div></div>')
+ })+'<div class="foot spread">'+button('Challenges','modes')+'<div class="mapCount">'+frontier()+' / 78 cleared · '+Math.floor(frontier()*100/78)+'% · '+total()+' / 234 moons</div>'+button('Chapter '+pad(ch)+' ›','map:'+ch,'prime')+'</div></div>')
  for(const cv of ui.querySelectorAll('[data-land]')){
   const im=new Image();im.src=pack.bg[+cv.dataset.land]
   const draw=()=>cv.getContext('2d').drawImage(im,(im.naturalWidth-im.naturalHeight)/2,0,im.naturalHeight,im.naturalHeight,0,0,102,102)
@@ -66,17 +66,17 @@ function worldMap(){
  }
 }
 function selectStage(ch){
- const a=(ch-1)*16
- if(!available(levels[a]))return worldMap()
+ const a=(ch-1)*6
+ if(!available(hunts[a]))return worldMap()
  G.map=G.chapter=ch
- const l=levels.slice(a,a+16),boss=chapters[ch-1].boss
- const points=Array.from({length:16},(_,j)=>[114+((j<6?j:j<11?10.5-j:j-10.5))*199,194+Math.floor((j+(j>=11?1:0))/6)*153+22*Math.sin(j*1.75)])
+ const l=hunts.slice(a,a+6),boss=chapters[ch-1].boss
+ const points=[[104,332],[316,216],[532,372],[745,228],[951,396],[1150,238]]
  screen('select','<div class="atlas"><div class="top">'+heading(chapters[ch-1].name,button('‹ Road','map'),button('Home','home'))+'</div>'+
  road(points,j=>{
   const v=l[j],here=a+j===frontier(),open=available(v)
   return gated(open,(v.boss?portrait(ch-1,66)+(ch===7?portrait(13,60):''):pad(j+1))+
   '<span class="tag">'+v.name+'</span><span class="rating">'+(open?marks(record(v)?.moons||0):'Locked')+'</span>','start:'+(a+j),'pin '+(v.boss?'bossPin ':'')+(here?'here':'')+(open?'':' lock'))
- })+'<div class="foot spread">'+gated(ch>1,'‹ Prev','map:'+(ch-1))+'<div class="mapCount">Chapter '+pad(ch)+' · '+boss+' · '+total(l)+' / 48 moons</div>'+gated(ch<13&&available(levels[a+16]),'Next ›','map:'+(ch+1))+'</div></div>')
+ })+'<div class="foot spread">'+gated(ch>1,'‹ Prev','map:'+(ch-1))+'<div class="mapCount">Chapter '+pad(ch)+' · '+boss+' · '+total(l)+' / 18 moons</div>'+gated(ch<13&&available(hunts[a+6]),'Next ›','map:'+(ch+1))+'</div></div>')
 }
 function duels(){
  G.chapter=12
@@ -105,34 +105,22 @@ const joinLines=[
 const weak=['Keep away from thick iron.','Stone resists the flame.','A bad angle sends the dash wide.','Avoid flat stone faces.','The release takes a moment.','Aim past the wall, not at it.','Start close enough to reach timber.','Leave room for the charges to spread.','Get within 410 pixels of an anchor.','Return before passing your target.','Line up before diving.','Iron barely budges.','Leave four ticks between bends.']
 function collection(i=0,trial=false){
  const open=unlocked(i),l=trials[i],earned=!!record(l)||data.mastery[i]>=5
- G.focus=i;G.chapter=unlocks.filter((_,j)=>j<=i).length;G.demo=G.anim
+ G.focus=i;G.chapter=joins.filter((_,j)=>j<=i).length;G.demo=G.anim
  screen(trial?'trials':'heroes',wrap(heading(trial?'Mastery trials':'The headliners',button('Home','home'),button(trial?'Collection':'Mastery',trial?'heroes:'+i:'trials:'+i))+
  '<div class="spread roster"><div class="galleryGrid">'+heroes.map(([name],j)=>button(heroIcon(j,100)+name+(record(trials[j])?' ◆':''),(trial?'trials:':'heroes:')+j,'portrait '+(i===j?'on':'')+(unlocked(j)?'':'sealed'))).join('')+
- '</div><div class="bio"><canvas id="demo" width="500" height="186"></canvas><h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'<p>'+heroes[i][3]+' '+weak[i]+'</p>'+
+ '</div><div class="bio">'+lessonCanvas(i)+'<h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p>'+
  (open?'<small>'+(trial?l.name+' · '+best(l):data.mastery[i]+' mastery · '+(earned?'Star charm earned':'Earn a charm at 5 or clear a trial'))+'</small>'+
- row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?button('Preview','preview'):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+levels[unlocks[i]].id+'</p>')+
+ row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?button('Preview','preview'):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+hunts[joins[i]].id+'</p>')+
  '</div></div>'+row(button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide'))
-}
-function demoFrame(){
- const cv=$('demo');if(!cv)return
- const c=cv.getContext('2d'),i=G.focus,t=G.anim,u=(t-G.demo)%3.7
- c.clearRect(0,0,cv.width,cv.height)
- const shot=u>1.4&&u<2.4,q=clamp(u-1.4,0,1)
- const x=shot?90+273*q:u>=2.4?363-18*Math.sin((u-2.4)*3):250-160*clamp((u-1)*2.5,0,1)
- const y=96-34*Math.sin(q*Math.PI),r=shot||u>=2.4?27:41-14*clamp((u-1)*2.5,0,1)
- if(u>=2.4&&u<3.25)signature(c,i,363,96,25,t,{...pref,burst:(u-2.4)/.85})
- signature(c,i,x,y,r,t,{...pref,flight:shot?{vx:1,vy:-.37*Math.cos(q*Math.PI)}:null})
- drawHead(c,'hero',i,x,y,r,t)
-
 }
 function intro(){
  const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index
- const teach=unlocks.indexOf(n),kind=G.mode==='campaign'
+ const kind=G.mode==='campaign'
  G.focus=i;G.demo=G.anim
  screen('intro',wrap(cap((kind?'Chapter '+pad(l.chapter)+'   /   ':'')+l.name)+'<h1>'+(l.boss?ch.boss:kind&&l.stage===1?ch.name:heroes[i][1])+'</h1>'+
  (l.boss?row(portrait(l.chapter-1,126),l.chapter===7?portrait(13,126):'',heroIcon(i,134))+'<p>“'+ch.taunt+'” &nbsp; “'+ch.retort+'”</p>':
- '<canvas id="demo" width="500" height="186"></canvas>'+(kind&&l.stage===1?'<p>'+ch.intro+'</p>':''))+
- '<p class="gold">'+l.phases[0].objective+'</p><p>'+(teach>=0||!kind?l.hint:heroes[i][3])+'</p>'+
+ lessonCanvas(i)+(n===0?'<p>Pull left and release. Tap in flight when the ring appears.</p>':''))+
+ '<p class="gold">'+l.phases[0].objective+(l.phases[0].quota?' · Hit '+l.phases[0].quota+' flying imps':'')+'</p><p>'+(l.boss?l.hint:heroes[i][1]+' · '+lessons[i][0]+' · '+lessons[i][1])+'</p>'+
  '<small>'+(l.fixed?'Fixed order':'Choose any queued head before each throw')+' · Three moons at '+scoreText(l.medals[2])+'</small>'+
  row(button('Home','home'),button('Prepare','prepare'),button('Skip to sling','begin','prime')),'large'))
 }
@@ -145,7 +133,7 @@ function prepare(){
  screen('prepare',wrap(cap(l.id+' · '+l.name)+heading('Choose your lead',button('Home','home'),button('To sling','begin','prime'))+
  '<p>'+s.level.phases[s.phase-1].objective+'</p><small>'+(l.fixed?'Fixed order. The first head leads.':'Choose the next throw here or switch at the sling. Counts show reserves including the lead.')+'</small>'+
  '<div class="lineup">'+[...new Set(s.squad)].map(i=>gated(!l.fixed,heroIcon(i,91)+heroes[i][0]+' × '+s.squad.filter(j=>i===j).length,'lead:'+i,'portrait '+(i===G.selected?'on':''))).join('')+'</div>'+
- '<p class="gold">'+heroes[G.selected][1]+' · '+heroes[G.selected][3]+'</p><small>Best · '+best(l)+'</small>','wide'))
+ '<p class="gold">'+heroes[G.selected][1]+' · '+lessons[G.selected].slice(0,2).join(' · ')+'</p>'+button('Try the timing','timing','br'),'wide'))
 }
 function ending(){
  G.chapter=1
@@ -157,4 +145,21 @@ function credits(){
  screen('credits',wrap(cap('The Thirteen Moons')+'<h1>Smug Cats</h1>'+heroIcon(3,154)+
  '<p>Original concept, photographic references and demon portraits supplied by the game creator.</p><p>Physics by Planck.js · Original instrumental score made with Sound · Landscapes made with GPT Images</p><small>Permanent Marker · Alegreya · Nunito Sans</small>'+
  row(button('Home','home'),button('Challenges','modes','prime'))))
+}
+
+function classic(ch=1){
+ G.chapter=ch
+ const a=(ch-1)*16
+ const points=Array.from({length:16},(_,j)=>[114+((j<6?j:j<11?10.5-j:j-10.5))*199,194+Math.floor((j+(j>=11?1:0))/6)*153+22*Math.sin(j*1.75)])
+ screen('classic','<div class="atlas"><div class="top">'+heading('Classic · '+chapters[ch-1].name,button('‹ Back','modes'),button('Home','home'))+'</div>'+
+ road(points,j=>{
+  const l=levels[a+j]
+  return gated(available(l),pad(j+1)+'<span class="tag">'+l.name+'</span><span class="rating">'+marks(record(l)?.moons||0)+'</span>','old:'+(a+j),'pin '+(a+j===classicFront()?'here':''))
+ })+'<div class="foot spread">'+gated(ch>1,'‹ Prev','classic:'+(ch-1))+'<div class="mapCount">Classic records · '+total(levels)+' / 624 moons</div>'+gated(ch<13&&available(levels[a+16]),'Next ›','classic:'+(ch+1))+'</div></div>')
+}
+
+function lessonScreen(i){
+ screen('timing',wrap(cap(heroes[i][0])+'<h1>'+heroes[i][1]+'</h1>'+lessonCanvas(i)+
+ '<p>'+lessons[i][0]+' · '+lessons[i][1]+'</p><small>Tap a target in flight to aim, or use the skill button to cast forward.</small>'+
+ row(button('Squad','prepare'),button('To sling','begin','prime')),'large'))
 }

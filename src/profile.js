@@ -43,7 +43,7 @@ function validate(data){
   shape(data,Object.keys(template),'profile');check(data.version===2,'version');
   object(data.records,'records');
   for(const [id,r] of Object.entries(data.records)){
-    check(/^(?:(?:0[1-9]|1[0-3])-(?:0[1-9]|1[0-6])|trial-(?:[0-9]|1[0-2])|extra-[01])$/.test(id),'stage ID');
+    check(/^(?:(?:0[1-9]|1[0-3])-(?:0[1-9]|1[0-6])|H(?:0[1-9]|1[0-3])-0[1-6]|trial-(?:[0-9]|1[0-2])|extra-[01])$/.test(id),'stage ID');
     shape(r,['score','remaining','time','moons','moves'],'record');
     num(r.score,0,1e9,'score',true);num(r.remaining,0,128,'remaining',true);
     num(r.time,0,1e8,'time');num(r.moons,1,3,'moons',true);

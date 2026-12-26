@@ -59,7 +59,18 @@ function effect(e){
  switch(type){
  case 'menu':tone(720,380,.115,.14);break
  case 'pull':tone(210,330,.23,.14,'triangle');tone(300,1200,.2,.16,'noise');break
- case 'launch':tone(315,65,.27,.36,'triangle');tone(1900,330,.38,.31,'noise');meow(510+index*26);break
+ case 'imp':tone(1140,e.points===400?2280:1520,.15,.13);break
+ case 'pick':case 'launch':{
+  const [start,peak,end,pace,wave]=[
+   [305,640,390,.11,0],[780,930,420,.085,1],[410,1680,240,.042,2],[145,236,81,.16,2],
+   [287,370,293,.21,0],[915,1360,960,.062,0],[202,560,124,.13,2],[403,805,604,.085,1],
+   [655,986,492,.145,0],[810,620,240,.18,0],[172,108,53,.19,1],[350,923,555,.095,2],[740,410,877,.105,1]
+  ][index],kind=['sine','triangle','sawtooth'][wave],v=wave===2?.075:.22
+  tone(start,peak,pace*1.6,v,kind);tone(peak,end,pace*2.7,v,kind,pace)
+  if(type==='launch'){tone(315,65,.27,.28,'triangle');tone(1200+peak,140,.32,.23,'noise')}
+  if(index===3)tone(260,86,.41,.36,'noise')
+  break
+ }
  case 'ability':{
   const [notes,pace,wave,hiss]=[
    [[320,528,420],.066,'sine',1700],[[214,321,642,856],.09,'triangle',660],

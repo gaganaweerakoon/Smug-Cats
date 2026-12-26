@@ -19,6 +19,7 @@ Run in a disposable checkout. Checks regenerate evidence. The Linux dependency s
 export CHROMIUM_PATH="$(node -e "import('@sparticuz/chromium').then(m=>m.default.executablePath()).then(console.log)")"
 sha256sum -c docs/sprites.sha256
 npm run test:browser
+npm run test:hunts
 node tests/gallery.cjs dist/Smug-Cats-Portraits.html
 node tests/portraits.cjs
 ARENA_PORTRAITS=1 node tests/arena.cjs
