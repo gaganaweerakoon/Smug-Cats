@@ -14,76 +14,130 @@ function paintHeads(){
 }
 window.addEventListener('portraitschange',paintHeads)
 function screen(scene,s){
- G.scene=scene;ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');paintHeads()
- sound.tune(scene==='home'?0:G.level?.boss&&scene==='play'?1:[0,2,3][G.chapter%3],pref)
+ document.body.classList.toggle('noMotion',!pref.motion)
+ if(scene!=='play'&&!profile.warning)toast('')
+ G.scene=scene;ui.innerHTML=s+(authoring?'<small class="dev">Authoring · temporary progress</small>':'');paintHeads();demoFrame()
+ sound.tune(scene==='home'||scene==='options'?0:G.level?.boss&&['play','pause','plan','intro','prepare'].includes(scene)?1:[0,2,3][G.chapter%3],pref)
 }
+const wrap=(s,cls='')=>'<div class="veil"><div class="panel '+cls+'">'+s+'</div></div>'
+const row=(...s)=>'<div class="row">'+s.join('')+'</div>'
+const cap=s=>'<div class="cap">'+s+'</div>'
+const heading=(name,left=button('Home','home'),right='')=>'<div class="spread">'+left+'<h2>'+name+'</h2>'+right+'</div>'
+const marks=n=>[1,2,3].map(j=>'<i class="moon '+(j<=n?'full':'')+'"></i>').join('')
+const record=l=>data.records[l.id]
+const best=l=>record(l)?scoreText(record(l).score)+' pts · '+record(l).remaining+' spare'+(record(l).time?' · '+record(l).time+' s':''):'No record yet'
+const heroIcon=(i,n=100)=>portrait(i,n,'hero')
+const stageButton=(n,label='Next stage')=>gated(available(levels[n]),label,'start:'+n,'prime')
 function home(){
- G.chapter=12;G.sim=null;toast('')
- const n=Math.min(207,frontier())
+ G.chapter=12;G.sim=null;G.replay=null;toast('')
+ const n=Math.min(207,frontier()),done=frontier()===208
+ G.titleHero=unlocks.filter(v=>v<=n).length-1
  screen('home','<div class="home"><h1 class="logo">Smug Cats</h1><div class="subtitle">THE THIRTEEN MOONS</div>'+
- button(frontier()?'Continue':'First flight','start:'+n,'prime')+
- '<div class="loc">'+levels[n].id+' · '+levels[n].name+'</div></div><div class="nav">'+
- button('Chapters','map')+button('Demon duels','duels')+button('Mastery','trials')+button('Portraits','studio')+button('Options','options')+'</div>')
+ (done?button('Return to the road','map','prime'):stageButton(n,frontier()?'Continue':'First flight'))+
+ '<div class="loc">'+(done?'Dawn restored · '+total()+' / 624 moons':levels[n].id+' · '+levels[n].name)+'</div></div>'+
+ '<div class="corner">'+button('Slot '+profile.slot+'   /   '+total()+' moons','saves','textBtn')+'</div><div class="nav">'+
+ button('Moon road','map')+button('Heroes','heroes')+button('Challenges','modes')+button('Practice','practice')+button('Honors','badges')+button('Options','options')+'</div>')
+ if(profile.warning)toast(profile.warning,6000)
 }
-function selectStage(ch=G.map){
+const regions=['Village','Web forest','Marsh','Cliffs','Caverns','Railway','Lanterns','River','Temple','Courtyard','Lotus','Fortress','Sunrise']
+function road(points,items){
+ let d='M'+points[0]
+ for(let j=1;j<points.length;j++){
+  const [x,y]=points[j-1],[a,b]=points[j]
+  d+=' C'+[(x+a)/2,y,(x+a)/2,b,a,b]
+ }
+ return '<svg width="1280" height="720" class="route" aria-hidden="true"><path id="trail" d="'+d+'" fill="none" stroke="#1a1529" stroke-width="12"/><path d="'+d+'" stroke="#f6c379" stroke-width="4" stroke-dasharray="6 6" fill="none"/></svg>'+
+ points.map(([x,y],j)=>items(j).replace('<button ','<button style="left:'+x+'px;top:'+y+'px" ')).join('')
+}
+function worldMap(){
+ const ch=chapterOf(frontier());G.chapter=ch
+ const points=[[117,204],[329,177],[550,236],[754,164],[966,202],[1155,315],[909,368],[672,392],[429,342],[182,427],[391,528],[637,547],[904,537]]
+ screen('map','<div class="atlas"><div class="top">'+heading('The moon road',button('Home','home'),button('Demon duels','duels'))+'</div>'+
+ road(points,i=>{
+  const open=available(levels[i*16]),won=beat(i*16+15)
+  return gated(open,'<canvas data-land="'+i+'" width="102" height="102"></canvas><strong>'+pad(i+1)+'</strong><span class="tag">'+regions[i]+(won?' ✓':open?'':' · Locked')+'</span>','map:'+(i+1),'pin island '+(i===ch-1?'here':'')+(open?'':' lock'))
+ })+'<div class="foot spread">'+button('Challenges','modes')+'<div class="mapCount">'+frontier()+' / 208 cleared · '+Math.floor(frontier()*100/208)+'% · '+total()+' / 624 moons</div>'+button('Chapter '+pad(ch)+' ›','map:'+ch,'prime')+'</div></div>')
+ for(const cv of ui.querySelectorAll('[data-land]')){
+  const im=skies[+cv.dataset.land]
+  const draw=()=>cv.getContext('2d').drawImage(im,(im.naturalWidth-im.naturalHeight)/2,0,im.naturalHeight,im.naturalHeight,0,0,102,102)
+  im.decode().then(draw).catch(()=>{})
+ }
+}
+function selectStage(ch){
+ const a=(ch-1)*16
+ if(!available(levels[a]))return worldMap()
  G.map=G.chapter=ch
- if(!available(levels[(ch-1)*16]))return selectStage(chapterOf(frontier()))
- const a=(ch-1)*16,l=levels.slice(a,a+16)
- screen('select','<div class="veil"><div class="panel large"><div class="spread">'+button('‹ Prev','map:'+(ch===1?13:ch-1))+
- '<div><div class="cap">Chapter '+pad(ch)+' · '+total(l)+' / 48 moons</div><h3>'+chapters[ch-1].name+'</h3></div>'+button('Next ›','map:'+(ch%13+1))+
- '</div><div class="stageList">'+l.map((v,i)=>gated(available(v),(v.boss?portrait(ch-1,64)+(ch===7?portrait(13,64):''):'<b>'+pad(i+1)+'</b>')+
- '<span>'+v.name+(data.records[v.id]?' · '+data.records[v.id].moons+'★':'')+'</span>','start:'+(a+i),'stageEntry')).join('')+
- '</div><div class="spread">'+button('Home','home')+'<small>'+chapters[ch-1].boss+' · Campaign</small>'+button('Duels','duels')+'</div></div></div>')
-}
-function pickDuel(i){
- const l=i>=14?extras[i-14]:levels[(i===13?6:i)*16+15]
- enter(l,i>=14?'extra':'campaign')
+ const l=levels.slice(a,a+16),boss=chapters[ch-1].boss
+ const points=Array.from({length:16},(_,j)=>[114+((j<6?j:j<11?10.5-j:j-10.5))*199,194+Math.floor((j+(j>=11?1:0))/6)*153+22*Math.sin(j*1.75)])
+ screen('select','<div class="atlas"><div class="top">'+heading(chapters[ch-1].name,button('‹ Road','map'),button('Home','home'))+'</div>'+
+ road(points,j=>{
+  const v=l[j],here=a+j===frontier(),open=available(v)
+  return gated(open,(v.boss?portrait(ch-1,66)+(ch===7?portrait(13,60):''):pad(j+1))+
+  '<span class="tag">'+v.name+'</span><span class="rating">'+(open?marks(record(v)?.moons||0):'Locked')+'</span>','start:'+(a+j),'pin '+(v.boss?'bossPin ':'')+(here?'here':'')+(open?'':' lock'))
+ })+'<div class="foot spread">'+gated(ch>1,'‹ Prev','map:'+(ch-1))+'<div class="mapCount">Chapter '+pad(ch)+' · '+boss+' · '+total(l)+' / 48 moons</div>'+gated(ch<13&&available(levels[a+16]),'Next ›','map:'+(ch+1))+'</div></div>')
 }
 function duels(){
  G.chapter=12
- screen('duels','<div class="veil"><div class="panel large"><div class="spread">'+button('Home','home')+'<h2>The moon court</h2>'+button('Chapters','map')+'</div>'+
- '<div class="duelGrid">'+[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15].map(i=>gated(available(duelLevel(i)),portrait(i,103)+'<span>'+foes[i]+'</span>','duel:'+i,'duel')).join('')+
- '</div><small>Daki and Gyutaro share one duel. Kaigaku and Nakime are special encounters.</small></div></div>')
+ screen('duels',wrap(heading('The moon court',button('Home','home'),button('Moon road','map'))+
+ '<div class="duelGrid">'+[0,1,2,3,4,5,6,13,7,8,9,10,11,12,14,15].map(i=>{
+ const l=duelLevel(i)
+ return gated(available(l),portrait(i,97)+'<span>'+foes[i]+'<small>'+(!available(l)?(i>=14?'Clear Ch. '+(i-4):'Reach '+l.id):record(l)?scoreText(record(l).score):'Challenge')+'</small></span>','duel:'+i,'duel')
+ }).join('')+'</div><small>Daki and Gyutaro share one duel. The last two encounters are optional.</small>','large'))
 }
-function mastery(){
- screen('trials','<div class="veil"><div class="panel large"><div class="spread">'+button('Home','home')+'<h2>Mastery trials</h2>'+button('Portraits','studio')+'</div><div class="galleryGrid" style="width:100%;margin:40px 0">'+heroes.map(([name],i)=>gated(unlocked(i),portrait(i,95,'hero')+name,'trial:'+i,'portrait')).join('')+'</div><small>Select a hero for a solo challenge.</small></div></div>')
+function pickDuel(i){enter(duelLevel(i),i>=14?'extra':'campaign',!authoring)}
+const weak=['Keep away from thick iron.','Stone resists the flame.','A bad angle sends the dash wide.','Avoid flat stone faces.','The release takes a moment.','Aim past the wall, not at it.','Start close enough to reach timber.','Leave room for the charges to spread.','Get within 410 pixels of an anchor.','Return before passing your target.','Line up before diving.','Iron barely budges.','Leave four ticks between bends.']
+function collection(i=0,trial=false){
+ const open=unlocked(i),l=trials[i],earned=!!record(l)||data.mastery[i]>=5
+ G.focus=i;G.chapter=unlocks.filter((_,j)=>j<=i).length;G.demo=G.anim
+ screen(trial?'trials':'heroes',wrap(heading(trial?'Mastery trials':'The headliners',button('Home','home'),button(trial?'Collection':'Mastery',trial?'heroes:'+i:'trials:'+i))+
+ '<div class="spread roster"><div class="galleryGrid">'+heroes.map(([name],j)=>button(heroIcon(j,100)+name+(record(trials[j])?' ◆':''),(trial?'trials:':'heroes:')+j,'portrait '+(i===j?'on':'')+(unlocked(j)?'':'sealed'))).join('')+
+ '</div><div class="bio"><canvas id="demo" width="500" height="186"></canvas><h2>'+heroes[i][0]+'</h2>'+cap(heroes[i][1])+'<p>'+heroes[i][3]+' '+weak[i]+'</p>'+
+ (open?'<small>'+(trial?l.name+' · '+best(l):data.mastery[i]+' mastery · '+(earned?'Star charm earned':'Earn a charm at 5 or clear a trial'))+'</small>'+
+ row(button('Solo trial','trial:'+i,'prime'),trial&&record(l)?.moves.length?button('Replay','watch:trial-'+i):trial?button('Preview','preview'):gated(earned,'Stars '+(data.cosmetics[i]?'on':'off'),'stars:'+i)):'<p class="gold">Join at '+levels[unlocks[i]].id+'</p>')+
+ '</div></div>'+row(button('Practice','practice'),button('Portraits','studio'),button('Honors','badges'),button('Challenges','modes')),'wide'))
 }
-function options(){
- screen('options','<div class="veil"><div class="panel"><h2>Options</h2><div class="form">'+Object.entries({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute',low:'Low detail',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast',slow:'Slower abilities'}).map(([k,v])=>'<label>'+v+'<input data-opt="'+k+'" '+(typeof pref[k]==='boolean'?'type="checkbox" '+(pref[k]?'checked':''):'type="range" min="0" max="1" step=".05" value="'+pref[k]+'"')+'></label>').join('')+'</div><div class="row">'+button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Portraits','studio')+button('Home','home')+'</div></div></div>')
+function demoFrame(){
+ const cv=$('demo');if(!cv)return
+ const c=cv.getContext('2d'),i=G.focus,t=G.anim,u=(t-G.demo)%3.7
+ c.clearRect(0,0,cv.width,cv.height)
+ const shot=u>1.4&&u<2.4,q=clamp(u-1.4,0,1)
+ const x=shot?90+273*q:u>=2.4?363-18*Math.sin((u-2.4)*3):250-160*clamp((u-1)*2.5,0,1)
+ const y=96-34*Math.sin(q*Math.PI),r=shot||u>=2.4?27:41-14*clamp((u-1)*2.5,0,1)
+ if(u>=2.4&&u<3.25)signature(c,i,363,96,25,t,{...pref,burst:(u-2.4)/.85})
+ signature(c,i,x,y,r,t,{...pref,flight:shot?{vx:1,vy:-.37*Math.cos(q*Math.PI)}:null})
+ drawHead(c,'hero',i,x,y,r,t)
+
 }
-function intro(){hud()}
-function hud(){
- const s=G.sim,l=s.level,ready=s.status==='ready',q=Array.from(new Set(s.squad))
- const objective=l.phases[s.phase-1].objective
- screen('play','<div class="hud"><div class="hudtop">'+button('<span aria-label="Pause" style="height:26px;width:20px;border-inline:7px solid currentColor"></span>','pause','square')+button('↻','retry','square')+
- '<div class="ink" style="width:840px"><div class="cap">'+l.id+' · '+l.name+(l.boss?' · Phase '+s.phase+' / '+l.phases.length:'')+'</div><div style="font-size:20px">'+objective+'</div></div><div class="ink" id="score"></div></div>'+
- '<div class="queue">'+(ready?q.map(i=>'<button data-act="choose:'+i+'" aria-label="'+heroes[i][0]+'" '+(l.fixed&&s.squad[0]!==i?'disabled':'')+' class="'+(G.selected===i?'on':'')+'">'+portrait(i,58,'hero')+'<b>'+s.squad.filter(v=>v===i).length+'</b></button>').join(''):'<span>Tap in flight to aim your ability</span>')+'</div>'+
- '<button class="skill '+(ready?'br':'prime')+'" id="power" data-act="skill"></button><div class="stats" id="info"></div></div>')
- updateDock()
+function intro(){
+ const l=G.level,ch=chapters[l.chapter-1],i=G.selected,n=G.index
+ const teach=unlocks.indexOf(n),kind=G.mode==='campaign'
+ G.focus=i;G.demo=G.anim
+ screen('intro',wrap(cap((kind?'Chapter '+pad(l.chapter)+'   /   ':'')+l.name)+'<h1>'+(l.boss?ch.boss:kind&&l.stage===1?ch.name:heroes[i][1])+'</h1>'+
+ (l.boss?row(portrait(l.chapter-1,126),l.chapter===7?portrait(13,126):'',heroIcon(i,134))+'<p>“'+ch.taunt+'” &nbsp; “'+ch.retort+'”</p>':
+ '<canvas id="demo" width="500" height="186"></canvas>'+(kind&&l.stage===1?'<p>'+ch.intro+'</p>':''))+
+ '<p class="gold">'+l.phases[0].objective+'</p><p>'+(teach>=0||!kind?l.hint:heroes[i][3])+'</p>'+
+ '<small>'+(l.fixed?'Fixed order':'Choose any queued head before each throw')+' · Three moons at '+scoreText(l.medals[2])+'</small>'+
+ row(button('Home','home'),button('Prepare','prepare'),button('Skip to sling','begin','prime')),'large'))
 }
-function updateDock(){
- if(!$('power'))return
- const s=G.sim,h=s.hero,ready=s.status==='ready',i=ready?G.selected:G.active
- $('score').textContent=scoreText(s.score)+' pts'
- $('power').innerHTML=heroes[i][1]+'<small>'+(ready?'How to play':h?.uses?'Activate · '+h.uses:'Used')+'</small>'
- $('power').disabled=!ready&&!h?.uses
- $('info').textContent=s.linkedTimer?'Linked · '+(s.linkedTimer/60).toFixed(1)+'s':ready?'Drag left and release':'Heads left · '+s.squad.length
+function begin(){
+ if(!authoring&&!data.tutorials.includes(G.level.id)&&['campaign','trial','extra'].includes(G.mode)){data.tutorials.push(G.level.id);save()}
+ hud()
 }
-function pause(){
- G.aiming=G.drag=false;pointers.clear()
- screen('pause','<div class="veil"><div class="panel"><h1>'+G.level.name+'</h1><p>'+G.level.hint+'</p><p>'+heroes[G.selected][3]+'</p><small>Pull the head back and release. Tap a target mid-flight to aim your power. Arrow keys adjust aim and strength. Enter launches, Space activates, R retries.</small><div class="row">'+button('Home','home')+button('Restart','retry')+button('Resume','resume','prime')+'</div></div></div>')
+function prepare(){
+ const l=G.level,s=G.sim
+ screen('prepare',wrap(cap(l.id+' · '+l.name)+heading('Choose your lead',button('Home','home'),button('To sling','begin','prime'))+
+ '<p>'+s.level.phases[s.phase-1].objective+'</p><small>'+(l.fixed?'Fixed order. The first head leads.':'Choose the next throw here or switch at the sling. Counts show reserves including the lead.')+'</small>'+
+ '<div class="lineup">'+[...new Set(s.squad)].map(i=>gated(!l.fixed,heroIcon(i,91)+heroes[i][0]+' × '+s.squad.filter(j=>i===j).length,'lead:'+i,'portrait '+(i===G.selected?'on':''))).join('')+'</div>'+
+ '<p class="gold">'+heroes[G.selected][1]+' · '+heroes[G.selected][3]+'</p><small>Best · '+best(l)+'</small>','wide'))
 }
-function results(){
- const s=G.sim
- screen('results','<div class="veil"><div class="panel"><div class="cap">'+G.level.name+'</div><h1>'+(G.won?'Unreasonably smug':'One more throw?')+'</h1>'+
- (G.won?'<div class="medals">'+[1,2,3].map(i=>'<i class="moon '+(G.moons>=i?'full':'')+'"></i>').join('')+'</div>':'<p>'+s.reason+'</p><p>'+G.level.hint+'</p>')+
- '<p>'+scoreText(s.score)+' points · '+s.squad.length+' heads left</p><div class="row">'+button('Home','home')+button('Retry','retry')+(G.won&&G.index>=0&&G.index<207?button('Next stage','start:'+(G.index+1),'prime'):button('Duels','duels'))+'</div></div></div>')
+function ending(){
+ G.chapter=1
+ screen('ending','<div class="dawn"><div class="choir">'+heroes.map((_,i)=>heroIcon(i,140)).join('')+'</div>'+
+ '<h1>At last, breakfast.</h1><p>The bell rings. The sun returns. Thirteen heroes settle into the very same patch of light.</p><p>By unanimous vote, breakfast is postponed until after the nap.</p>'+
+ row(button('Moon road','map'),button('Credits','credits','prime'))+'</div>')
 }
-ui.onclick=e=>{
- const b=e.target.closest('button[data-act]');if(!b)return
- sound.init();sound.effect({type:'menu'})
- const [key,arg]=b.dataset.act.split(':'),i=Number(arg)
- const actions={home,duels,trials:mastery,options,map:()=>selectStage(i||G.map),studio:()=>openStudio(),start:()=>enter(levels[i]),trial:()=>enter(trials[i],'trial'),duel:()=>pickDuel(i),pause,resume:hud,retry,choose:()=>choose(i),skill:()=>G.sim.status==='ready'?pause():activate(),aim:()=>{pref.aim=(pref.aim+1)%3;save();options()}}
- actions[key]?.()
+function credits(){
+ screen('credits',wrap(cap('The Thirteen Moons')+'<h1>Smug Cats</h1>'+heroIcon(3,154)+
+ '<p>Original concept, photographic references and demon portraits supplied by the game creator.</p><p>Physics by Planck.js · Original instrumental score made with Sound · Landscapes made with GPT Images</p><small>Permanent Marker · Alegreya · Nunito Sans</small>'+
+ row(button('Home','home'),button('Challenges','modes','prime'))))
 }
-ui.onchange=e=>{const el=e.target,k=el.dataset.opt;if(k){pref[k]=el.type==='checkbox'?el.checked:+el.value;save();sound.tune(0,pref)}}

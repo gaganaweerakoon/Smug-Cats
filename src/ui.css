@@ -53,3 +53,79 @@ select{font:22px sans;border:1px solid var(--edge);color:var(--iv);background:va
 .queue:has(button:nth-of-type(10)) button canvas{width:47px;height:47px}
 .stats{font-size:19px}
 .dev{position:absolute;bottom:0;left:0;background:#4b112c;font-size:14px}button:disabled{opacity:.58}
+.nav{left:50%;transform:translateX(-50%);gap:7px;padding:12px 18px;white-space:nowrap}
+.nav button{font-size:27px;min-width:164px;padding:8px 22px}
+.corner{position:absolute;top:16px;right:24px}
+.textBtn,.mapCount,.queue span,.stats{color:#fff4d6;text-shadow:0 2px 4px #000;background:#101b2ade;padding:8px 18px;border-radius:4px}
+.textBtn{font:23px serifA;min-height:47px;border-bottom:2px solid var(--edge)}
+.atlas,.dawn{position:absolute;inset:0;background:linear-gradient(#060b1d99,#080d2215 50%,#080f24ba);text-align:center}
+.route{position:absolute;inset:0;pointer-events:none}
+.top>div{width:100%}
+.top h2{background:#0f192bc9;padding:6px 30px;font-size:41px;border-block:1px solid #f5c470}
+.pin{margin:-42px 0 0 -42px;font-family:serifA}
+.pin.island{margin:-51px 0 0 -51px;isolation:isolate}
+.pin.island canvas{position:absolute;width:100%;height:100%;border-radius:50%;z-index:-1}
+.pin.island strong{font:30px brush;text-shadow:0 2px 3px #000,0 0 5px #000}
+.pin .tag{top:77px;line-height:1.06;font-size:19px;white-space:nowrap;max-width:200px;text-overflow:ellipsis;overflow:hidden;font-family:sans}
+.pin.island .tag{top:87px}
+.pin .rating{bottom:-54px;font:16px sans;background:#101c2edb;border-radius:4px;padding:2px 8px}
+.pin.lock{opacity:1;color:#b5b9c6}
+.pin.lock canvas{opacity:.47}
+.pin.here{z-index:2}
+.bossPin{gap:0}
+.bossPin canvas+canvas{margin-left:-16px}
+.bossPin:has(canvas+canvas) canvas{width:45px}
+.duel small,.badges small{display:block;font-size:18px}
+.duel{min-height:110px;text-align:left}
+.duel:disabled{opacity:.76}
+.wide{width:1180px;padding:25px 34px}
+.bio{width:485px}
+.bio p,.bio small{font-size:21px;line-height:1.2}
+.bio .cap{margin:7px 0}
+.bio .br{font-size:22px}
+.roster{height:463px}
+.roster .galleryGrid{gap:12px;width:600px}
+.sealed canvas{opacity:.55}
+.lineup{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:945px;margin:22px auto}
+.lineup .portrait{width:130px;font-size:18px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:left;margin-top:20px}
+.badges div{border-bottom:1px solid #faeabd44;padding-bottom:5px;font-size:22px}
+.dawn{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#ffd48488,#ffe4b431,#120f24da 62%);text-shadow:1px 2px 5px #121323}
+.dawn h1{font:62px brush;margin:15px 0}
+.dawn p{font:29px serifA;margin-bottom:16px}
+.choir{display:flex;flex-wrap:wrap;justify-content:center;width:985px}
+.choir canvas{animation:bob 3s infinite ease-in-out}
+.choir canvas:nth-child(even){animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(-13px)}}
+.modegrid{margin-top:35px}
+.modegrid button{padding:12px 30px}
+.modegrid button h3{color:var(--gold);font-size:38px}
+.modegrid button:disabled{opacity:.8}
+.modegrid button span{color:var(--iv)}
+.goal{width:802px}
+.hudtop .ink{padding:9px 18px;display:flex;flex-direction:column;justify-content:center;line-height:1.12}
+.hudtop .goal{font-size:20px}
+#score{flex:1;text-align:center;font-size:21px}
+.hudtop .cap{font-size:18px;letter-spacing:2px;margin-bottom:3px}
+.queue{max-width:666px;bottom:12px;left:14px;gap:7px}
+.queue button,.queue:has(button:nth-of-type(10)) button{width:72px;height:72px;min-width:72px}
+.queue button canvas,.queue:has(button:nth-of-type(10)) button canvas{width:58px;height:58px}
+.queue b{font-size:17px;right:-3px}
+.queue span{font-size:23px}
+.queue span:empty{display:none}
+.stats{right:385px;bottom:28px;font-size:19px}
+.aimBtn{position:absolute;right:302px;bottom:19px;font-size:21px}
+.skill{width:266px;padding:5px 9px}
+.result p{margin:6px auto}
+.result .row{margin-top:8px}
+.result .medals{margin:0}
+input[type=number]{background:#07162b;color:#fff0cd;border:2px solid var(--edge);font:24px sans;padding:8px;width:120px}
+#demo{display:block;margin:0 auto;max-width:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.roster .galleryGrid{display:grid;grid-template-columns:repeat(5,108px);gap:15px 10px}
+.roster .portrait{min-width:0}
+.lineup{max-width:1060px;margin:12px auto}
+.lineup .portrait{width:136px}
+.island .tag{font-size:17px;max-width:217px}
+.pin .tag{font-size:17px}
+.foot{bottom:13px}

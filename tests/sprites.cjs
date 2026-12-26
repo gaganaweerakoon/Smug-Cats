@@ -25,11 +25,11 @@ async function check(){
  await p.goto(pathToFileURL(path.resolve('dist/Smug-Cats.html')).href+'#authoring')
  const click=async cmd=>p.locator('[data-act="'+cmd+'"]').first().click()
  const shot=async n=>{if(process.env.EVIDENCE)await p.screenshot({path:path.join(process.env.EVIDENCE,n+'.jpg'),quality:88})}
- await p.waitForSelector('[data-act="duels"]')
- await shot('menu');await click('duels');await shot('duels')
+ await p.waitForSelector('[data-act="map"]')
+ await shot('menu');await click('modes');await click('duels');await shot('duels')
  const selected=await p.evaluate(()=>seenHeads.splice(0))
  for(const n of names)assert(selected.some(a=>a.file===n+'.png'&&a.canvas?.toLowerCase()===n&&a.ratio&&a.positive),n+' selection')
- await click('map');await shot('stages');await click('home');await click('duels')
+ await click('map');await click('map:1');await shot('stages');await click('home');await click('modes');await click('duels')
  for(let i=0;i<16;i++){
   await p.evaluate(()=>seenHeads.length=0)
   await click('duel:'+i)
@@ -46,7 +46,7 @@ async function check(){
   const rows=await p.evaluate(()=>seenHeads.filter(x=>x.canvas==='world'))
   assert(rows.some(a=>a.file===names[i]+'.png'&&a.ratio&&a.positive),names[i]+' arena')
   if([0,6,12,14,15].includes(i))await shot(names[i])
-  await click('pause');await click('home');await click('duels')
+  await click('pause');await click('home');await click('modes');await click('duels')
  }
  await click('home');await click('start:0')
  await p.mouse.move(190,455);await p.mouse.down();await p.mouse.move(51,510,{steps:5});await shot('aim');await p.mouse.up()

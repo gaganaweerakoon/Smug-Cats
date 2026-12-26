@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path')
 process.chdir(__dirname)
 const read=f=>fs.readFileSync(f,'utf8'),uri=(n,type)=>'data:'+type+';base64,'+fs.readFileSync('assets/'+n).toString('base64')
-let files=['ratings','levels','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','menu','runtime']
+let files=['ratings','levels','sim','profile','cast','heads','demons','studio','signatures','arena','scenery','audio','play','menu','modes','hud','runtime']
 const embedded={hero:uri('hero.jpg','image/jpeg'),demon:uri('demon.jpg','image/jpeg'),bg:Array.from({length:13},(_,i)=>uri('bg'+(i+1)+'.webp','image/webp')),tracks:fs.readdirSync('assets').filter(n=>/^theme\d.mp3$/.test(n)).sort().map(n=>uri(n,'audio/mpeg'))}
 fs.mkdirSync('assets/overrides',{recursive:true})
 const overrides=Object.fromEntries(fs.readdirSync('assets/overrides').filter(n=>/^(hero|boss)\d+\.png$/.test(n)).map(n=>[n.slice(0,-4),uri('overrides/'+n,'image/png')]))

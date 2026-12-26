@@ -32,7 +32,7 @@ function toast(s,ms=2800){clearTimeout(toastTimer);$('toast').textContent=s;$('t
 function save(){profile.save();if(profile.warning)toast(profile.warning,6000)}
 function choose(i){
  if(G.sim.status!=='ready'||G.sim.level.fixed||!G.sim.squad.includes(i)||G.replay)return
- G.selected=i;G.aiming=false;hud()
+ G.selected=i;G.queuePage=Math.floor([...new Set(G.sim.squad)].indexOf(i)/7);G.aiming=false;hud()
 }
 function available(l){
  if(!l)return false
@@ -46,7 +46,7 @@ function available(l){
 }
 function enter(l,mode='campaign',preview=false,replay=null){
  if(!available(l))return toast("Finish the earlier stages first.")
- G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=levels.indexOf(l)
+ G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=levels.indexOf(l)
  Object.assign(G,{aiming:false,drag:false,angle:25,power:.94,step:0,moves:[],shake:0,freeze:0,queuePage:0,elapsed:0,finish:0,active:0,replay,replayN:0,replayDelay:.62,breaking:0,hitCount:0,phaseLabel:'',reticle:null})
  G.camera={x:640,y:360,z:1};pointers.clear();toast('')
  if(preview&&!replay&&(l.stage===1||l.boss||unlocks.includes(G.index))&&!data.tutorials.includes(l.id))intro()
@@ -54,6 +54,7 @@ function enter(l,mode='campaign',preview=false,replay=null){
 }
 function retry(){if(G.mode==='rush'||G.mode==='endless'){G.seq=0;G.run=0;enter(G.series[0],G.mode)}else enter(G.level,G.mode,false,G.replay)}
 function launch(i=G.selected,a=G.angle,p=G.power){
+ G.timed=null
  if(!G.sim.launch(i,a,p))return false
  G.angle=a;G.power=p;G.active=i;G.moves.push({i,a,p,actions:[]});G.aiming=G.drag=false;G.reticle=null;G.queuePage=0;G.manual=false;G.camera={x:640,y:360,z:1}
  hud();return true
@@ -66,7 +67,7 @@ function activate(x=null,y=null){
 }
 function finish(){
  let l=G.level,s=G.sim,won=s.status==='won'
- G.finish=.76;G.moons=0;G.old=data.records[l.id];G.won=won;G.earned=[];G.newHero=-1
+ G.finish=.76;G.moons=0;G.old=data.records[l.id];G.won=won;G.earned=[];G.newHero=-1;G.moons=won?1+Number(s.score>=l.medals[1])+Number(s.score>=l.medals[2]):0
  if(G.replay)return
  if(!won){G.fail[l.id]=(G.fail[l.id]||0)+1;return}
  if(G.mode==='practice')return
@@ -106,6 +107,7 @@ function simulation(dt){
  if(G.freeze>0){G.freeze-=dt;return}
  G.step+=dt*60*(pref.slow&&!G.replay&&s.hero?.uses? .58:1)
  while(G.step>=1&&s.status==='flight'){
+  if(G.timed&&G.timed[0]===s.tick){activate(G.timed[1],G.timed[2]);G.timed=null}
   if(G.replay){const m=G.replay[G.replayN-1];for(const [tick,x,y] of m.actions)if(s.tick===tick)activate(x,y)}
   s.step();G.step--
   for(const e of s.events.splice(0)){
@@ -142,9 +144,10 @@ function drawPlay(c,dt){
  c.save();c.translate(640-cam.x*cam.z+shake*Math.sin(t*157),360-cam.y*cam.z+shake*Math.cos(t*183));c.scale(cam.z,cam.z)
  const i=ready?G.selected:G.active,dir=G.angle*Math.PI/180,[sx,sy]=s.sling
  const p=G.aiming?G.power:0,cradle=[sx-p*145*Math.cos(dir),sy+p*145*Math.sin(dir)]
- if(ready&&G.aiming&&pref.aim&&!(G.mode==='rush'&&G.hard)){
+ const assistance=G.mode==="practice"?G.practice.aim:pref.aim
+ if(ready&&G.aiming&&assistance&&!(G.mode==='rush'&&G.hard)){
   const dots=s.preview(i,G.angle,G.power)
-  for(let n=0;n<dots.length&&n<(pref.aim===1?11:30);n++){
+  for(let n=0;n<dots.length&&n<(assistance===1?11:30);n++){
    const d=dots[n];c.beginPath();c.arc(d.x,d.y,Math.max(3,6-n*.13),0,Math.PI*2);c.fillStyle='#fff6ca';c.fill();c.lineWidth=2;c.strokeStyle='#201c34';c.stroke()
   }
  }
