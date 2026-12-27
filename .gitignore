@@ -8,3 +8,7 @@ dist/
 *.keystore
 *.p12
 *.apk.idsig
+
+src-tauri/target/
+src-tauri/gen/
+windows/Notices.txt

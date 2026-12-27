@@ -35,19 +35,17 @@ const record=l=>data.records[l.id]
 const best=l=>record(l)?scoreText(record(l).score)+' pts · '+record(l).remaining+' spare'+(record(l).time?' · '+record(l).time+' s':''):'No record yet'
 const heroIcon=(i,n=100)=>portrait(i,n,'hero')
 const moonGap=n=>n+' more '+(n===1?'moon':'moons')
-// A clear always earns one moon. Extra moons can come from any earlier stage.
 function nextGoal(n=frontier()){
  const level=hunts[n],next=hunts[n+1]
  if(!level)return 'Moon Road complete'
- const blocked=missingMoons(level.chapter)
+ const blocked=levelGap(n)
  if(blocked)return moonGap(blocked)+' for Chapter '+pad(level.chapter)
- if(!next)return '1 moon to finish Moon Road'
- const need=missingMoons(next.chapter)
- if(need>1)return moonGap(need)+' across levels'
- return '1 moon for Level '+next.chapter+'–'+pad(next.stage)
+ if(!next)return 'Clear the final boss'
+ const need=levelGap(n+1),name=next.stage===1?'Chapter '+pad(next.chapter):'Level '+next.chapter+'–'+pad(next.stage)
+ return need?moonGap(need)+' for '+name:'Clear '+level.chapter+'–'+pad(level.stage)+' for '+name
 }
 function stageButton(n){
- const current=frontier(),need=missingMoons(chapterOf(current))
+ const current=frontier(),need=levelGap(current)
  if(need)return button('Earn '+moonGap(need),'map','prime')
  if(G.openedChapter&&current<hunts.length)n=current
  return gated(available(hunts[n]),'Next stage','start:'+n,'prime')
@@ -74,7 +72,7 @@ function home(){
  G.chapter=12;G.arena=G.sim=G.replay=null;toast('')
  const next=frontier(),done=next===hunts.length,l=hunts[Math.min(next,hunts.length-1)]
  G.titleHero=next?joins.filter(v=>v<=next).length-1:0
- const need=missingMoons(l.chapter)
+ const need=levelGap(next)
  const playLabel=done||need?'Moon road':next?'Continue':'First flight'
  const note=done?'Dawn restored':need?nextGoal(next):('Level '+l.chapter+'–'+pad(l.stage)+' · '+l.name)
  const nav=[['map','Moon road'],['heroes','Heroes'],['modes','Challenges'],['practice','Practice'],['badges','Honors']]
@@ -89,7 +87,7 @@ function home(){
  <div class="loc">${note}</div>
  </div>
  <button class="profileBadge" data-act="saves" aria-label="Saves, slot ${profile.slot}, ${total()} moons"><span>${menuIcon('saves')}</span>Slot ${profile.slot}<i class="crescent"></i>${total()}</button>
- <div class="utilities"><button data-act="sound" aria-label="${sound.label()}" title="${sound.label()}">${menuIcon('sound')}</button><button data-act="options" aria-label="Options" title="Options">${menuIcon('options')}</button></div>
+ <div class="utilities">${desktopWindow?button('F1 · Controls','pcControls','pcButton'):''}<button data-act="sound" aria-label="${sound.label()}" title="${sound.label()}">${menuIcon('sound')}</button><button data-act="options" aria-label="Options" title="Options">${menuIcon('options')}</button>${desktopWindow?button('Quit','quit','pcButton'):''}</div>
  <nav class="destinations" aria-label="Game menu">${nav.map(([key,label])=>button(menuIcon(key)+label,key,'destination')).join('')}</nav>
  </div>`)
  if(profile.warning)toast(profile.warning,6000)
@@ -138,19 +136,19 @@ function moonReplay(){
  return hunts.find(l=>record(l)?.moons===1)||hunts.find(l=>record(l)?.moons===2)
 }
 function worldMap(){
- const n=frontier(),ch=chapterOf(n),need=missingMoons(ch),earned=total()
+ const n=frontier(),ch=chapterOf(n),need=levelGap(n),earned=total()
  const replay=need?moonReplay():null,here=replay?.chapter||ch
  G.chapter=here
  const points=[[112,238],[288,193],[464,234],[640,192],[816,231],[992,188],[1168,232],
   [1090,426],[900,468],[715,422],[530,464],[345,422],[155,464]]
  const islands=road(points,i=>{
-  const a=i*6,open=available(hunts[a]),won=beat(a+5),gate=moonGates[i+1]
+  const a=i*6,open=available(hunts[a]),won=beat(a+5),gate=levelMoons[a],need=levelGap(a,earned)
   const count=total(hunts.slice(a,a+6))
-  const quota=gate&&!open,progress=Math.min(earned,gate||0)
-  const cost=quota?progress+' of '+gate+' moons, finish previous chapters':open?count+' of 18 moons':'Locked'
+  const cost=gate+' campaign moons required, '+(open?'open, '+count+' of 18 collected':need?moonGap(need)+', clear earlier chapters':'moons met, clear previous boss')
   const face='<canvas data-land="'+i+'" width="144" height="144"></canvas>'
-  const status=quota||open?'<span class="sealCount">'+crescent+(quota?progress+'/'+gate:count+'/18')+'</span>':''
-  const seal='<span class="seal">'+face+(!open?roadLock:won?'<b>✓</b>':'')+'<strong>'+pad(i+1)+'</strong></span>'
+  const status='<span class="sealCount '+(need?'':'met')+'">Unlock '+crescent+gate+(need?'':' ✓')+'</span>'
+  const tally=open?'<span class="sealTally">'+count+'/18</span>':''
+  const seal='<span class="seal">'+face+(!open?roadLock:won?'<b>✓</b>':'')+tally+'<strong>'+pad(i+1)+'</strong></span>'
   return gated(open,seal+'<span class="place">'+regions[i]+'</span>'+status,'map:'+(i+1),'stop '+(here===i+1?'current':won?'cleared':''))
    .replace('<button ','<button aria-label="Chapter '+(i+1)+', '+regions[i]+', '+cost+'" ')
  })
@@ -165,26 +163,29 @@ function selectStage(ch){
  const a=(ch-1)*6
  if(!available(hunts[a]))return worldMap()
  G.map=G.chapter=ch
- const list=hunts.slice(a,a+6),next=ch+1,n=frontier(),blocked=missingMoons(chapterOf(n))
+ const list=hunts.slice(a,a+6),next=ch+1,n=frontier(),blocked=levelGap(n),earned=total()
  const cards=list.map((l,j)=>{
   const open=available(l),here=a+j===n||!!blocked&&l===moonReplay(),score=record(l)?.moons||0
-  const label='Level '+(j+1)+', '+l.name+(l.boss?', boss':'')+', '+(open?score+' of 3 moons':'locked')
+  const gate=levelMoons[a+j],need=levelGap(a+j,earned)
+  const state=open?'✓':need?moonGap(need):'Clear '+pad(j)
+  const requirement='<span class="levelCost '+(need?'':'met')+'">'+crescent+gate+' total · '+state+'</span>'
+  const label='Level '+(j+1)+', '+l.name+(l.boss?', boss':'')+', '+gate+' campaign moons required, '+(open?'open, '+score+' of 3 moons':'locked, '+state)
   const boss=l.boss?'<div class="rival">'+portrait(ch-1,116)+(ch===7?portrait(13,116):'')+'</div>':''
   const thumb='<canvas class="fort" data-fort="'+(a+j)+'" width="480" height="216"></canvas>'
   const gain=score&&score<3&&blocked
   const tag=l.boss?'<span class="bossFlag">BOSS</span>':gain?'<span class="bossFlag">+'+(3-score)+' ☾</span>':''
   return gated(open,'<div class="postcard" style="--crop:'+j*20+'%">'+thumb+boss+'</div>'+
-   '<strong>'+pad(j+1)+'</strong>'+tag+(open?'':roadLock)+
+   '<strong>'+pad(j+1)+'</strong>'+tag+requirement+(open?'':roadLock)+
    '<div class="caption">'+l.name+'<span class="grade">'+marks(score)+'</span></div>',
    'start:'+(a+j),'encounter '+(l.boss?'showdown ':'')+(here?'current':'')).replace('<button ','<button aria-label="'+label+'" ')
  }).join('')
- const nextOpen=available(hunts[a+6]),need=missingMoons(next)
+ const nextOpen=available(hunts[a+6])
  const goal=blocked||ch===chapterOf(n)?nextGoal(n):''
- const quota=need&&!blocked?total()+' / '+moonGates[next]+' moons for Chapter '+pad(next)+' · Beat the boss':''
+ const quota=ch<13&&!nextOpen?'Chapter '+pad(next)+' · '+levelMoons[a+6]+' moons + boss clear':''
  const target=goal+(quota?'<small>'+quota+'</small>':'')
  const prev=gated(ch>1,roadArrow+'Previous','map:'+(ch-1),'roadAlt')
  const forward=ch<13?gated(nextOpen,'Next'+(nextOpen?roadArrow:roadLock),'map:'+next,'roadAlt forward'):button('Moon road','map','roadAlt')
- renderScreen('select','<section class="journey chapter">'+roadHeader(chapters[ch-1].name,ch,roadTotal(total(list),18))+
+ renderScreen('select','<section class="journey chapter">'+roadHeader(chapters[ch-1].name,ch,'<div class="chapterTotals">'+roadTotal(earned,234)+'<small>Chapter · '+total(list)+' / 18</small></div>')+
   '<div class="encounters">'+cards+'</div><footer>'+prev+'<div class="roadProgress">'+(target||chapters[ch-1].boss)+'</div>'+forward+'</footer></section>')
  const board=ui.querySelector('.encounters'),im=sky(ch-1)
  const decorate=()=>{if(board.isConnected)board.style.setProperty('--scene','url("'+im.src+'")')}

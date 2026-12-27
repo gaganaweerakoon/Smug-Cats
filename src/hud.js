@@ -78,7 +78,7 @@ function hud(){
  if(ready&&q.length>8&&G.queuePage>=Math.ceil(q.length/7))G.queuePage=0
  const group=q.length>8?q.slice(G.queuePage*7,G.queuePage*7+7):q
  const queue=group.map(i=>'<button data-act="choose:'+i+'" aria-label="'+heroes[i][0]+'" aria-pressed="'+(ready&&G.selected===i)+'" '+(!ready||G.replay||l.fixed&&s.squad[0]!==i?'disabled':'')+' class="'+(ready&&G.selected===i?'on':'')+'">'+heroIcon(i,88)+'<b>'+s.squad.filter(v=>v===i).length+'</b></button>').join('')+(ready&&q.length>8?button(G.queuePage?'‹ 1':'2 ›','more','square'):'')
- renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div></div>')
+ renderScreen('play','<div class="hud">'+battleUI.panel()+'<div class="queue '+(ready?'':'reserves')+'">'+queue+'</div>'+(desktopWindow?button('F1 · Controls','pcControls','pcButton'):'')+'</div>')
  updateDock()
 }
 function updateDock(){
@@ -157,7 +157,7 @@ function results(){
  const news=[]
  if(G.mode==='campaign'&&!finished&&!G.replay&&!opened){
   const stage=hunts[G.index+1]
-  if(won&&available(stage)&&!missingMoons(chapterOf(frontier())))news.push('Level '+stage.chapter+'–'+pad(stage.stage)+' open · No more moons needed')
+  if(won&&available(stage)&&!levelGap(frontier()))news.push('Level '+stage.chapter+'–'+pad(stage.stage)+' open · No more moons needed')
   else news.push(nextGoal())
  }
  if(opened)news.push('Chapter '+pad(opened)+' unlocked · '+regions[opened-1])
@@ -201,6 +201,7 @@ ui.onclick=e=>{
  sound.init();sound.effect({type:'menu'})
  const [key,arg]=b.dataset.act.split(':'),i=Number(arg)
  const actions={
+  pcControls,closeControls,quit:()=>desktopWindow?.close().catch(()=>toast('Use Alt + F4 to quit.')),
   offline:keepOffline,fullscreen:()=>fullscreen(),demoRestart:()=>restartShowcase(),
   more:()=>{G.queuePage=1-G.queuePage;hud()},home,duels,options,map:()=>i?selectStage(i):worldMap(),studio:()=>sceneAssets(openStudio,true),
   classic:()=>classic(i||Math.min(13,1+Math.floor(classicFront()/16))),old:()=>enter(levels[i],'classic'),

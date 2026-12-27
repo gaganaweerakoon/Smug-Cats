@@ -13,6 +13,13 @@
   'Aim for a barrel near other barrels to start a chain reaction.',
   'Use the paw menu to export your save before switching devices.'
  ]
+ if(desktopWindow){
+  tips[1]='Click a target in flight to cast. Use H for the current hero’s hint.'
+  tips[3]='Cycle through your squad with Q and E before launching.'
+  tips[4]='Scroll to zoom, drag to pan and middle-click to reset the view.'
+  tips[7]='Aim with WASD, hold Shift to fine-tune and press Enter to launch.'
+  tips.push('Press F1 for controls or F11 to switch between full screen and windowed play.')
+ }
  let next=Math.floor(Math.random()*tips.length)
  globalThis.gameTip=()=>tips[next++%tips.length]
  const panel=$('loading'),fill=$('loadFill'),track=$('loadTrack'),pct=$('loadPct')

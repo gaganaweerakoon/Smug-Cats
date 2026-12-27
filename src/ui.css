@@ -182,7 +182,13 @@ body{
 .seal b{left:auto;right:-16px;background:#185053}
 .stop .place,.sealCount{display:flex;align-items:center;justify-content:center;z-index:1;flex:none;border-radius:8px;min-width:147px;margin-top:-21px;padding:1px 10px 4px;font:26px/1.18 serifA;color:#fff0d1;background:linear-gradient(#223451,#0d162c);border:2px solid #bf9058;box-shadow:0 4px 0 #25172b}
 .stop .sealCount{position:absolute;top:153px;min-width:80px;margin:0;gap:7px;font:22px/1.2 sans;padding:5px 10px 3px;z-index:0;border-top:0;color:#ffe194}
-.sealCount .crescent{margin:0;width:21px;height:21px}
+.sealCount .crescent,.levelCost .crescent{margin:0;width:21px;height:21px;flex:none}
+.stop .sealCount.met,.levelCost.met{color:#b8f7d6}
+.sealTally{position:absolute;bottom:16px;font:20px/1.15 sans;background:#081225eb;border-radius:12px;color:#ffdf94;padding:1px 10px}
+.chapterTotals{display:grid;justify-items:center;gap:4px}
+.chapterTotals .roadTotal{min-height:60px;font-size:27px}
+.chapterTotals small{font:21px/1 sans;color:#ffdf94}
+.levelCost{position:absolute;bottom:66px;left:6px;display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #ba925d;border-radius:10px;background:#081225ed;color:#ffe194;white-space:nowrap;font:22px/1.1 sans}
 .stop.current .seal{border-color:#fff0a4;box-shadow:0 0 0 3px #c05722,0 0 0 7px #ffdb6f,0 0 30px 7px #ffad21}
 .current .place,.current strong,.roadAction.prime:before,.encounter.current .caption,.bossFlag{background:linear-gradient(165deg,#ff753d,#dd371f 50%,#9d1727);border-color:#ffd671}
 .journey footer{height:108px;bottom:0;background:linear-gradient(#0a1225e8,#111d34fa 55%,#080f20);border-top:3px solid #c58a47;box-shadow:0 -5px 22px #07132790,inset 0 3px #311723,inset 0 4px #ffda91}
@@ -360,3 +366,12 @@ body{
  .journey .roadBack{min-height:90px}
  .chapter .homeLink{width:90px}
 }
+
+/* Desktop controls use the same landscape stage as the game. */
+.utilities .pcButton,.hud .pcButton{width:auto;padding:0 23px;min-height:56px;border-radius:28px;align-self:center;font:26px serifA;white-space:nowrap}
+.hud .pcButton{position:absolute;right:22px;bottom:18px;border:2px solid #e5b364;background:linear-gradient(#233857,#0b1326);box-shadow:0 3px 0 #140e1a;font-size:23px}
+.pcKeys{display:grid;grid-template-columns:repeat(3,1fr);width:1230px;gap:20px}
+.pcKeys>div{border-radius:22px;background:linear-gradient(#203354e6,#0b1326f2);border:2px solid #9b7045;padding:14px}
+.pcKeys h3{margin:2px 0 10px}
+.pcKeys p{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;min-height:60px;text-align:right;font:21px/1.15 sans;border-top:1px solid #ffc76833}
+.pcKeys kbd{flex:none;padding:5px 10px;border:1px solid #ffe18c;border-radius:8px;color:#ffdf94;background:#0d172b;box-shadow:0 3px #78552e;font:22px/1.2 sans}

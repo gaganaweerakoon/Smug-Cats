@@ -140,6 +140,20 @@ function pan(dx,dy){
  const c=G.camera;c.x-=dx/c.z;c.y-=dy/c.z;boundCamera()
 }
 world.oncontextmenu=e=>e.preventDefault()
+if(desktopWindow){
+ // A second mouse button during a left drag fires mousedown, not pointerdown.
+ world.addEventListener('mousedown',e=>{
+  if(e.button===0||G.loading||G.scene!=='play'||G.replay||G.finish)return
+  e.preventDefault()
+  if(e.button===1){resetCamera();updateDock();return}
+  if(e.button!==2)return
+  if(G.drag||G.aiming){
+   G.gesture=null;G.drag=G.aiming=false
+   for(const id of pointers.keys())if(world.hasPointerCapture(id))world.releasePointerCapture(id)
+   pointers.clear()
+  }else if(G.sim.status==='flight'&&!pointers.size)activate(...point(e))
+ })
+}
 world.onwheel=e=>{
  if(G.loading||G.scene!=='play'||G.drag||G.replay)return
  e.preventDefault();zoom(G.camera.z*Math.exp(-e.deltaY*.0014),...local(e))
@@ -180,9 +194,39 @@ world.onpointerup=e=>{
  if(G.manual&&G.camera.z===1)resetCamera()
 }
 world.onpointercancel=world.onlostpointercapture=e=>{if(pointers.delete(e.pointerId)){G.gesture=null;G.aiming=G.drag=false}}
+// Use native Tab navigation for form fields, and shortcuts on game screens.
+function desktopMenu(e,key){
+ if(key==='Escape'){backInGame();return true}
+ if(e.target.matches?.('input,select,textarea'))return false
+ const options=[...ui.querySelectorAll('button:enabled,input:enabled:not([hidden]),select:enabled')]
+ const focused=options.indexOf(document.activeElement)
+ const primary=ui.querySelector('.current:enabled,.here:enabled')||ui.querySelector('.prime:enabled')||options[0]
+ if(key==='Enter'&&focused<0){primary?.click();return true}
+ if(!key.startsWith('Arrow')||!options.length)return false
+ const step=key==='ArrowRight'||key==='ArrowDown'?1:-1
+ const target=focused<0?primary:options[(focused+step+options.length)%options.length]
+ target.focus()
+ return true
+}
 document.addEventListener('keydown',e=>{
+ if(desktopWindow&&e.key==='F11'){e.preventDefault();if(!e.repeat)fullscreen();return}
  if($('loading')||portraitScreen.matches||G.loading||$('cat-studio')?.open)return
- const k=e.key
+ let k=e.key
+ if(desktopWindow){
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.repeat&&['enter',' ','escape','f1','h','r','p','q','e'].includes(k.toLowerCase())){e.preventDefault();return}
+  if(k==='F1'){
+   e.preventDefault()
+   if(G.scene==='pcControls')closeControls()
+   else pcControls()
+   return
+  }
+  if(G.scene!=='play'){
+   if(desktopMenu(e,k))e.preventDefault()
+   return
+  }
+  k=({KeyW:'ArrowUp',KeyS:'ArrowDown',KeyA:'ArrowLeft',KeyD:'ArrowRight'})[e.code]||k
+ }
  if(k==='Escape'&&['restart','eraseSlot'].includes(G.scene))return cancelReset()
  if(G.scene!=='play'){if(k==='Escape')(['pause','plan','prepare','timing','heroHelp'].includes(G.scene)?hud():G.scene==='intro'?begin():home());return}
  if(G.finish)return
@@ -203,6 +247,10 @@ document.addEventListener('keydown',e=>{
  else if(k.startsWith('Arrow')&&G.sim.status==='flight'){
   const [x,y]=G.reticle||[850,375],n=e.shiftKey?5:40
   G.reticle=[clamp(x+(k==='ArrowRight'?n:k==='ArrowLeft'?-n:0),0,1280),clamp(y+(k==='ArrowDown'?n:k==='ArrowUp'?-n:0),0,720)]
+ }
+ else if(desktopWindow&&['KeyQ','KeyE'].includes(e.code)&&!G.drag&&G.sim.status==='ready'){
+  const choices=[...new Set(G.sim.squad)],step=e.code==='KeyQ'?-1:1
+  if(choices.length)choose(choices[(choices.indexOf(G.selected)+step+choices.length)%choices.length])
  }
  else if(k==='Enter'&&!G.drag)launch()
  else if(k.startsWith('Arrow')&&G.sim.status==='ready'){

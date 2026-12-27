@@ -8,6 +8,12 @@ The dawn bell is missing. The village has missed breakfast. Launch a squad of sm
 
 Aiming dots stay visible on every pull. Tap **?** beside the camera at the top for a suggested angle and power, plus tips for your current cat. Sound starts automatically where supported and respects saved mute settings.
 
+## Windows PC
+
+[Windows x64 installer](https://github.com/gaganaweerakoon/Smug-Cats/raw/refs/heads/main/windows/Smug-Cats-Setup.exe) · [PC controls](windows/Readme.txt) · [Build instructions](windows/README.md)
+
+The Rust and Tauri app starts in full screen and bundles the game for offline play. It requires Windows 10 or 11 and Microsoft Edge WebView2. The Windows build is unsigned. Press **F1** for controls or **F11** for windowed mode. Use the mouse to drag and release, or aim with WASD and press Enter. Click in flight or press Space to cast.
+
 ## Android
 
 [Download the signed APK](https://github.com/gaganaweerakoon/Smug-Cats/raw/refs/heads/main/android/Smug-Cats.apk) · [Android setup and build](android/README.md)
@@ -21,7 +27,7 @@ Open **Smug-Cats.html** from the playable download in a modern Chromium browser.
 Choose **First flight** and **To sling**. Drag the loaded head left and slightly down. Release to launch. Tap a target in flight to curve the water arc. Aim for the guards inside the towers. Drag back to the cradle to cancel. Open **Pause → Precision aim** for a numeric launch and an optional timed ability.
 
 - **Continue** resumes at the first unfinished stage. **Moon road** shows the route and individual stage records. The Moon road now has six encounters per chapter, ending in a boss fight. Start with Tanjiro and Nezuko. Tap a hopping reserve or its portrait to switch. Clear each room. Watch for blue eyes and the health bar below injured guards. Each unused cat earns 1,500 points on victory. The bar shows the three moon thresholds.
-- **Moon gates** open after the preceding boss when you have enough campaign moons. Chapters 4, 7, 10 and 13 require 20, 40, 60 and 80 respectively. A clear earns at least one moon. Earn the extras on any campaign levels. Three-moon ratings are optional. The map and gameplay display show how many more moons you need.
+- **Moon requirements** use your campaign total. Clear the preceding level and meet the total on the next card. Chapter starts require 0, 6, 12, 20, 26, 32, 40, 46, 52, 60, 66, 72 and 80 moons. Each subsequent card in a chapter adds one. A clear always pays at least one moon, and replaying can raise a level’s best rating. Moons are never spent. Three-moon clears are optional.
 - **Heroes** shows all 13 cats in action. Choose **Replay lesson** to practice at your own pace. The lesson waits at each ring for a tap. **Challenges** leads to trials, duels and score runs. **Challenges → Classic road** keeps all 208 original levels, replays and scores. The shorter campaign tracks progress separately.
 - **Options** includes help, trajectory length, separate volume controls and motion settings. The paw at the top left opens saves. The speaker and gear at the top right control sound and options. Export before moving the game, switching browsers or clearing site data. The preview and downloaded game have separate storage.
 - The portrait gallery is read-only. Previously saved local portraits are retained. The game uses all 13 supplied portraits, including the corrected Inosuke with two floating swords. Each hero has a distinct sound effect. Each supplied opponent has identical decoded pixels in the lossless WebP build.

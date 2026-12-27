@@ -91,14 +91,37 @@ function options(){
  court('options','Options','<div class="preferences">'+
  group({music:'Music',sfx:'Effects',ambience:'Ambience',mute:'Mute'},button('Test sound','testSound'))+
  group({low:'Low detail · 30 fps',motion:'Motion',flash:'Flashes',shake:'Shake',contrast:'High contrast'})+
- group({slow:'Extra slow flight',haptics:'Haptics'},button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button('Full screen','fullscreen')+button('Portraits','studio'))+'</div>',
- row(button('How to play','guide'),canCache?button('Keep offline','offline'):'',button('Practice','practice','prime')),button('Saves','saves','roadBack'))
+ group({slow:'Extra slow flight',haptics:'Haptics'},button('Aim · '+['Off','Short','Long'][pref.aim],'aim')+button(desktopWindow?'Full screen · F11':'Full screen','fullscreen')+button('Portraits','studio'))+'</div>',
+ row(button('How to play','guide'),desktopWindow?button('PC controls','pcControls'):'',canCache?button('Keep offline','offline'):'',button('Practice','practice','prime')),button('Saves','saves','roadBack'))
 }
 function guide(){
- court('guide','How to play','<div class="notes"><div>'+menuIcon('practice')+'<h3>Launch</h3><p>Pull left, follow the dots and release to launch.</p><p>Tap ? at the top for a hint and your cat’s ability. Tap a target in flight to cast. Pinch to zoom.</p></div>'+
+ court('guide','How to play','<div class="notes"><div>'+menuIcon('practice')+'<h3>Launch</h3><p>Pull left, follow the dots and release to launch.</p><p>' + (desktopWindow?'Click ? for a hint and your cat’s ability. Click a target in flight to cast. Scroll to zoom.':'Tap ? at the top for a hint and your cat’s ability. Tap a target in flight to cast. Pinch to zoom.') + '</p></div>'+
  '<div>'+menuIcon('modes')+'<h3>Strike</h3><p>Break guards inside towers. Hit gold marks and spare cyan shields.</p><p>On Moon Road, each cat left in reserve adds 1,500 points.</p></div>'+
  '<div>'+menuIcon('options')+'<h3>Controls</h3><p>Arrows aim. Shift fine-tunes. Enter fires, Space casts, 1–9 select. R retries, Esc cancels or pauses.</p><p>Use the D-pad to aim, A to fire, X to cast, B to cancel and Start to pause.</p></div></div>',
  row(button('Options','options'),button('Tutorial','lesson'),button('Practice','practice','prime')))
+}
+// Keep the current throw intact while the desktop bindings are visible.
+function pcControls(){
+ if(!desktopWindow||!['home','options','pause','play'].includes(G.scene)||G.scene==='play'&&G.finish)return
+ G.controlsFrom=G.scene
+ if(G.drag){G.aiming=G.drag=false;G.gesture=null;pointers.clear()}
+ const column=(title,bindings)=>'<div><h3>'+title+'</h3>'+bindings.map(([key,action])=>'<p><kbd>'+key+'</kbd>'+action+'</p>').join('')+'</div>'
+ court('pcControls','PC controls','<div class="pcKeys">'+
+  column('Mouse',[
+   ['Drag the cat','Pull left, release to fire'],['Click in flight','Cast at the pointer'],
+   ['Right click','Cancel aim or cast in flight'],['Scroll','Zoom at the pointer'],
+   ['Drag the view','Pan while zoomed'],['Middle click','Reset the camera']
+  ])+column('Keyboard',[
+   ['W A S D / arrows','Aim or move target'],['Shift','Fine adjustment'],
+   ['Enter','Launch'],['Space','Cast ability'],['Q / E','Cycle cats'],['1 – 9','Select a cat']
+  ])+column('Shortcuts',[
+   ['H','Hero help and hint'],['P','Precision aim'],['R','Restart prompt'],
+   ['Esc','Cancel, pause or go back'],['F11','Toggle full screen'],['Tab / Enter','Navigate menus']
+  ])+'</div>',row(button(G.controlsFrom==='play'?'Resume':'Back','closeControls','prime')),'','closeControls')
+}
+function closeControls(){
+ const back={play:hud,pause,options,home}
+ ;(back[G.controlsFrom]||home)()
 }
 function saves(){
  if(authoring)return toast('Temporary session. Reopen without #authoring for saves.')

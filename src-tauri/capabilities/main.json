@@ -1,0 +1,10 @@
+{
+  "identifier": "game-window",
+  "description": "Only the bundled game can toggle fullscreen and close its own window.",
+  "windows": ["main"],
+  "permissions": [
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-close"
+  ]
+}

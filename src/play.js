@@ -11,14 +11,21 @@ if(!profile._seen&&matchMedia('(prefers-reduced-motion:reduce)').matches)Object.
 const G={scene:'home',chapter:12,time:0,anim:0,sim:null,angle:25,power:.94,mode:'campaign',map:1,focus:0,step:0,camera:{x:640,y:360,z:1},aiming:false,queuePage:0,fail:{},seq:0,run:0}
 const frontier=()=>{let n=hunts.findIndex(l=>!data.records[l.id]);return n<0?hunts.length:n}
 const total=(arr=hunts)=>arr.reduce((n,l)=>n+(data.records[l.id]?.moons||0),0)
-// Gates check the player's best campaign moons. Preserve access when an
-// older slot already contains a clear or a first visit in that chapter.
-const moonGates={4:20,7:40,10:60,13:80}
-function missingMoons(ch){
- const required=moonGates[ch],first=hunts[(ch-1)*6]
- if(authoring||!required||data.records[first.id]||data.tutorials.includes(first.id))return 0
- return Math.max(0,required-total())
+// Campaign totals are never spent. Each clear pays for the next step,
+// with two extra moons every three chapters, as on the original Moon Road.
+const chapterMoons=[0,6,12,20,26,32,40,46,52,60,66,72,80]
+const levelMoons=hunts.map(l=>chapterMoons[l.chapter-1]+l.stage-1)
+function levelGap(n,earned=total()){
+ if(authoring||!hunts[n])return 0
+ const gap=levelMoons[n]-earned
+ if(gap<=0)return 0
+ // Older slots may have entered a milestone before it had a quota.
+ // Keep those players moving one clear at a time until the next milestone.
+ const first=hunts[n-n%18]
+ if(data.records[first.id]||data.tutorials.includes(first.id))return Math.min(gap,Math.max(0,n-frontier()))
+ return gap
 }
+const missingMoons=ch=>levelGap((ch-1)*6)
 const dateKey=()=>{let d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 const classicFront=()=>{let n=levels.findIndex(l=>!data.records[l.id]);return n<0?208:n}
 const unlocked=i=>authoring||joins[i]<=frontier()||unlocks[i]<=classicFront(), beat=i=>!!data.records[hunts[i].id]
@@ -57,12 +64,12 @@ function available(l){
  if(extras.includes(l))return frontier()>=(10+extras.indexOf(l))*6
  if(trials.includes(l))return unlocked(trials.indexOf(l))
  const n=hunts.indexOf(l)
- return n>=0&&n<=frontier()&&!missingMoons(l.chapter)
+ return n>=0&&n<=frontier()&&!levelGap(n)
 }
 function enter(l,mode='campaign',preview=false,replay=null){
  if(!available(l)){
-  const need=l&&missingMoons(l.chapter)
-  return toast(need?'Earn '+need+' more '+(need===1?'moon':'moons')+' to open Chapter '+l.chapter+'.':'Finish the earlier stages first.')
+  const need=levelGap(hunts.indexOf(l))
+  return toast(need?'Earn '+moonGap(need)+' for Level '+l.chapter+'–'+pad(l.stage)+'.':'Finish the earlier stages first.')
  }
  if(!replay)enterFullscreen()
  G.openedChapter=null;G.repeatCoach=false;G.hop=null;G.manual=false;G.timed=null;G.level=l;G.mode=mode;G.chapter=l.chapter;G.sim=new Sim(l);G.arena=new Arena();G.selected=l.squad[0];G.index=hunts.indexOf(l)

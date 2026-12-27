@@ -6,6 +6,12 @@ Read the [mobile report](docs/MOBILE_SIZE.md) and [build guide](docs/BUILD.md). 
 
 The [Android APK](android/README.md) is committed under android alongside the native wrapper and adaptive launcher artwork. Rebuild it separately after future game changes. Keep the signing key private. Android installation and gameplay remain unverified for version 1.0.
 
+## Windows and Android 1.1.3
+
+The 78 level cards and 13 chapter seals show cumulative Moon Road requirements. Each new stage within a chapter adds one moon. Preserve the four existing milestones and grandfathered chapter visits. The Classic scorebook remains independent.
+
+Use [the Windows guide](windows/README.md) for Tauri and [the Android guide](android/README.md) for version code 5. Desktop controls use the Tauri window API, while browser and Android players retain their touch controls. No runtime or gameplay tests were requested for this release. Windows setup and Android installation still need device validation.
+
 ## Android 1.1.2
 
 Version code 4 lowers the chapter requirements to 20, 40, 60 and 80 campaign moons. The HUD, map, briefing and results use the current save to show the next goal. Existing chapter visits and best ratings still count. The regression suite was skipped at the owner’s request.
